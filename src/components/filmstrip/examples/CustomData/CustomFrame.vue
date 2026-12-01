@@ -65,7 +65,7 @@ defineProps<Props>();
   }
 
   &__category {
-    @include cdr-text-utility-sans-strong-200;
+    @include cdr-text-utility-sans-200;
     color: $cdr-color-text-secondary;
     text-transform: uppercase;
     letter-spacing: 0.04em;
