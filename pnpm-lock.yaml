@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@rei/cdr-tokens':
-        specifier: 15.0.0-alpha.5
-        version: 15.0.0-alpha.5
+        specifier: 15.0.0-alpha.7
+        version: 15.0.0-alpha.7
       '@vueuse/core':
         specifier: ^14.1.0
         version: 14.1.0(vue@3.5.26(typescript@5.9.3))
@@ -1700,8 +1700,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@rei/cdr-tokens@15.0.0-alpha.5':
-    resolution: {integrity: sha512-z6KahfAXCOM7qIePvd0tgWYRTwPQ5JkT6YTc9rPOKxIAi4Kd9jNkIDi6qKhHYvh9ANIk76rsFSr20ihhmxS5vA==}
+  '@rei/cdr-tokens@15.0.0-alpha.7':
+    resolution: {integrity: sha512-0bmDgtvf+k4325D7CH//ptC6PllY5f6RpRhKwrbA18emGFAzClDN5aCKYU5Ka21VUSp4u7sgs0BkeEjxUjGaFw==}
     engines: {node: '>= 24.0.0', pnpm: '>= 10.0.0'}
 
   '@rei/cedar-icons@2.6.1':
@@ -6761,7 +6761,7 @@ snapshots:
     dependencies:
       playwright: 1.57.0
 
-  '@rei/cdr-tokens@15.0.0-alpha.5':
+  '@rei/cdr-tokens@15.0.0-alpha.7':
     dependencies:
       semver: 7.8.6
 
