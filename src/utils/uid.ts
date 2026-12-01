@@ -20,7 +20,7 @@
  * // <input :id="inputId" />
  */
 export default function generateUid(): string {
-  const uid = Math.floor((1 + Math.random()) * 0x1000000)
+  const uid = Math.floor((1 + Math.random()) * 0x1000000000000)
     .toString(16)
     .substring(1);
   return `cdr-id-${uid}`;
