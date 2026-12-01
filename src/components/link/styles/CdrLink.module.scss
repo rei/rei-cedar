@@ -1,6 +1,9 @@
 /* ==========================================================================
   # CdrLink
 
+  Base values and colors come from the generated maps in
+  styles/vars/CdrLink.maps.scss (source: CdrLink.tokens.ts).
+
   TOC:
 
     :Base Styles
@@ -8,21 +11,30 @@
     :Modifiers
       :Style variants
         :Standalone
+        :Inherit color
+        :Neutral
 ========================================================================== */
+@use 'sass:map';
+@use './vars/CdrLink.maps' as maps;
 @use './vars/CdrLink.vars' as vars;
 
 .cdr-link {
   @include vars.cdr-link-base-mixin;
-}
 
-.cdr-link--standalone {
-  @include vars.cdr-link-standalone-mixin;
-}
+  // Every base variable comes from the generated contract map.
+  @each $key, $value in maps.$link-defaults {
+    --cdr-link-#{$key}: #{$value};
+  }
 
-.cdr-link--inherit-color {
-  @include vars.cdr-link-inherit-color-mixin;
-}
+  &--standalone {
+    @include vars.cdr-link-standalone-mixin;
+  }
 
-.cdr-link--neutral {
-  @include vars.cdr-link-neutral-mixin;
+  &--inherit-color {
+    @include vars.cdr-link-inherit-color-mixin;
+  }
+
+  &--neutral {
+    @include vars.cdr-link-neutral-mixin;
+  }
 }

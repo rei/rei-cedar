@@ -1,17 +1,21 @@
 /* ==========================================================================
   # CdrCaption
 
-  All values should map to variables in
-  vars/CdrCaption.vars.pcss
-  in order to allow for theming
+  Base values and colors come from the generated maps in
+  styles/vars/CdrCaption.maps.scss (source: CdrCaption.tokens.ts).
 
   TOC:
 
     :Base - CdrCaption
 ========================================================================== */
+@use './vars/CdrCaption.maps' as maps;
 @use './vars/CdrCaption.vars' as vars;
 
 .cdr-caption {
+  @each $key, $value in maps.$caption-defaults {
+    --cdr-caption-#{$key}: #{$value};
+  }
+
   @include vars.cdr-caption-container-mixin;
 
   cite {

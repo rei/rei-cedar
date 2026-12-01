@@ -1,6 +1,12 @@
+@use 'sass:map';
+@use './vars/CdrChip.maps' as maps;
 @use './vars/CdrChip.vars' as vars;
 
 .cdr-chip {
+  @each $key, $value in maps.$chip-defaults {
+    --cdr-chip-#{$key}: #{$value};
+  }
+
   @include vars.cdr-chip-base-mixin;
 }
 

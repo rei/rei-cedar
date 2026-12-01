@@ -1,7 +1,8 @@
 import type { Preview } from '@storybook/vue3';
 import { cedarTheme } from './cedar-theme';
 
-// Import Cedar tokens CSS (provides CSS variables)
+// Import Cedar tokens CSS (provides CSS variables, including the semantic
+// foundations)
 import '@rei/cdr-tokens/css';
 
 // Import Cedar styles
@@ -27,7 +28,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Release Notes', '*'],
+        order: ['Introduction', 'Release Notes', 'Foundations', 'Guides', 'Components'],
       },
     },
     backgrounds: {

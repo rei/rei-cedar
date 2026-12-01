@@ -1,3 +1,5 @@
+import '@rei/cdr-tokens/css';
+
 import { createRouter, createWebHashHistory } from 'vue-router';
 import { createApp } from 'vue';
 import routes from './router';

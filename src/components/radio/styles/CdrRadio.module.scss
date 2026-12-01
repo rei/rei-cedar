@@ -1,7 +1,21 @@
+@use './vars/CdrRadio.maps' as maps;
 @use './vars/CdrRadio.vars' as vars;
 @use '../../labelWrapper/styles/CdrLabelWrapper.module';
 
+/* ==========================================================================
+  # CdrRadio
+
+  Base values and colors come from the generated maps in
+  styles/vars/CdrRadio.maps.scss (source: CdrRadio.tokens.ts). Semantic values
+  come from @rei/cdr-tokens.
+  ========================================================================== */
+
 .cdr-radio {
+  // Every base variable comes from the generated contract map.
+  @each $key, $value in maps.$radio-defaults {
+    --cdr-radio-#{$key}: #{$value};
+  }
+
   /* Figure
   ========== */
 
