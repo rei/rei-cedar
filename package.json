@@ -1,6 +1,6 @@
 {
   "name": "@rei/cedar",
-  "version": "17.1.0",
+  "version": "17.1.1-rc.0",
   "private": false,
   "description": "REI Cedar Component Library",
   "homepage": "https://rei.github.io/rei-cedar/",
@@ -50,6 +50,8 @@
     "dev": "vite",
     "storybook": "pnpm run storybook:release-notes && storybook dev -p 6006",
     "build-storybook": "pnpm run storybook:release-notes && storybook build && touch storybook-static/.nojekyll",
+    "chromatic": "chromatic --build-script-name chromatic:build",
+    "chromatic:build": "pnpm run storybook:release-notes && storybook build",
     "validate-storybook": "tsx build/validate-storybook-assets.ts",
     "build": "pnpm run build:entrypoints && pnpm run build:icons && vue-tsc -p tsconfig.build.json --noEmit && vite build && pnpm run build:entrypoint-types && pnpm run build:umd && pnpm run build:docgen && pnpm run build:copycss && pnpm run validate-package",
     "build:entrypoints": "tsx build/generate-entrypoints.ts",
@@ -94,7 +96,7 @@
     "docs:release-notes": "node scripts/generate-release-notes.mjs"
   },
   "dependencies": {
-    "@rei/cdr-tokens": "15.0.0-alpha.4",
+    "@rei/cdr-tokens": "15.0.0-alpha.7",
     "@vueuse/core": "^14.1.0",
     "radix-vue": "^1.9.17",
     "tabbable": "^6.4.0"
@@ -120,6 +122,7 @@
     "autoprefixer": "^10.4.23",
     "c8": "^10.1.3",
     "chalk": "^5.6.2",
+    "chromatic": "18.5.0",
     "concat": "^1.0.3",
     "cross-env": "^10.1.0",
     "cz-conventional-changelog": "^3.3.0",
