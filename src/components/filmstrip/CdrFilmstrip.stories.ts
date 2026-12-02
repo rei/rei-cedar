@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrFilmstrip from './CdrFilmstrip.vue';
 import LifestyleExample from './examples/Lifestyle/Example.vue';
 import ProductRecommendationExample from './examples/ProductRecommendation/Example.vue';
+import CustomDataExample from './examples/CustomData/Example.vue';
 
 const meta: Meta = {
   title: 'Components/Filmstrip',
@@ -12,7 +13,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Filmstrip provides a shared horizontal-navigation engine. Adapters translate consumer models into frame components and responsive behavior.',
+          'Filmstrip provides a shared horizontal-navigation engine. Adapters translate consumer models into frame components and responsive behavior. See the "Custom data pattern" story for a step-by-step guide.',
       },
     },
   },
@@ -73,6 +74,27 @@ export const ProductRecommendations: Story = {
       description: {
         story:
           'A product recommendation rail composed with a separate model, adapter, frame component, and local placeholder image.',
+      },
+    },
+  },
+};
+
+export const CustomData: Story = {
+  name: 'Custom data pattern',
+  render: () => ({
+    components: { CustomDataExample },
+    template: '<CustomDataExample />',
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "An adapter converts your app's data into Cedar's frame contract, so your data keeps its own shape.\n\n" +
+          '1. Define your model in `types.ts`.\n' +
+          '2. Map each item to a frame with a stable `key` and the props your frame needs in `adapter.ts`.\n' +
+          '3. Return layout, accessibility, and focus settings from the adapter.\n' +
+          '4. Pass your model and the adapter to `CdrFilmstrip`.\n\n' +
+          'The adapter lives in your app, not in Cedar. See `examples/CustomData/` for the full commented example.',
       },
     },
   },
