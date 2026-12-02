@@ -61,10 +61,12 @@ const contract: ComponentTokenContract = {
   variants: {
     frame: {
       identity: 'neutral',
+      element: '',
       rest: { border: 'neutral-faint' },
     },
     header: {
       identity: 'neutral',
+      element: 'label',
       rest: { text: 'neutral-prominent', icon: 'neutral-prominent' },
       hover: {
         surface: 'neutral-faint',
@@ -81,12 +83,11 @@ const contract: ComponentTokenContract = {
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
-      // Transparent rest surface documented as --cdr-color-accordion-header-surface.
       extras: { surface: literal('var(--cdr-accordion-header-surface)') },
     },
     content: {
       identity: 'neutral',
-      // User-confirmed: the content text uses the Control palette too.
+      element: 'content',
       rest: { text: 'neutral-prominent' },
       extras: { surface: literal('var(--cdr-accordion-content-surface)') },
     },

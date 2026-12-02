@@ -52,7 +52,7 @@ export const Overview: Story = {
   render: () => ({
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>What the Variable API is</h2>
+        <h2>What the Custom properties is</h2>
         <p>
           CdrButton is styled entirely through a set of <code>--cdr-button-*</code> CSS custom
           properties. The component's own stylesheet never hardcodes a color, so you can re-theme
@@ -62,9 +62,9 @@ export const Overview: Story = {
         <p>
           Properties follow the pattern <code>--cdr-button-&lt;property&gt;</code> for the resting
           state, and <code>--cdr-button-&lt;property&gt;-&lt;state&gt;</code> for
-          <code>hover</code>, <code>focus-visible</code>, <code>active</code>, and
-          <code>disabled</code>. For example: <code>--cdr-button-background</code> and
-          <code>--cdr-button-background-hover</code>.
+          <code>hover</code>, <code>focus</code>, <code>active</code>, and
+          <code>disabled</code>. For example: <code>--cdr-button-surface</code> and
+          <code>--cdr-button-surface-hover</code>.
         </p>
 
         <h2>Resolution order (lowest → highest precedence)</h2>
@@ -72,7 +72,7 @@ export const Overview: Story = {
           <div><span class="step-num">1</span>Component defaults — set once on <code>.cdr-button</code> (layout, typography, transitions)</div>
           <div><span class="step-num">2</span>Variant class — <code>.cdr-button--primary</code> / <code>--secondary</code> / <code>--dark</code> / <code>--sale</code> set color + elevation per state</div>
           <div><span class="step-num">3</span>Size class — <code>.cdr-button--small</code> / <code>--medium</code> / <code>--large</code> (and responsive <code>@xs/@sm/@md/@lg</code> variants) set typography + spacing</div>
-          <div><span class="step-num">4</span>Pseudo-class state — <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, <code>[disabled]</code> read the <code>-hover</code> / <code>-focus-visible</code> / <code>-active</code> / <code>-disabled</code> suffixed variable, falling back to the resting value if unset</div>
+          <div><span class="step-num">4</span>Pseudo-class state — <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, <code>[disabled]</code> read the <code>-hover</code> / <code>-focus</code> / <code>-active</code> / <code>-disabled</code> suffixed variable, falling back to the resting value if unset</div>
           <div><span class="step-num">5</span>Inline style override — anything you set via the <code>style</code> attribute on the rendered element wins over all of the above</div>
         </div>
         <p>
@@ -86,8 +86,8 @@ export const Overview: Story = {
         <h2>Where variables come from</h2>
         <p>
           Values are not hardcoded hex/px literals — each one resolves to a Cedar semantic color
-          or foundation token (e.g. <code>--cdr-button-background</code> resolves through
-          <code>--cdr-color-action-surface-brand</code>, which itself falls back to a legacy
+          or foundation token (e.g. <code>--cdr-button-surface</code> resolves through
+          <code>--cdr-action-surface-brand</code>, which itself falls back to a legacy
           token if the semantic layer is unavailable). This file is generated from
           <code>src/components/button/CdrButton.tokens.ts</code> — do not hand-edit
           <code>CdrButton.tokens.css</code> or the <code>vars/</code> SCSS maps; change the
@@ -116,7 +116,7 @@ export const LivePlayground: Story = {
     computed: {
       overrideStyle(): Record<string, string> {
         const style: Record<string, string> = {};
-        if (this.background) style['--cdr-button-background'] = this.background;
+        if (this.background) style['--cdr-button-surface'] = this.background;
         if (this.text) style['--cdr-button-text'] = this.text;
         if (this.border) style['--cdr-button-border'] = this.border;
         if (this.radius) style['--cdr-button-radius'] = this.radius;
@@ -125,7 +125,7 @@ export const LivePlayground: Story = {
     },
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>Try overriding the variable API</h2>
+        <h2>Try overriding custom properties</h2>
         <p>
           These inputs set inline <code>--cdr-button-*</code> custom properties on the button
           element itself — the same mechanism you'd use in app code to theme a single instance.
@@ -146,7 +146,7 @@ export const LivePlayground: Story = {
               </select>
             </label>
             <label>
-              --cdr-button-background
+              --cdr-button-surface
               <input type="text" v-model="background" placeholder="e.g. #0b2d60 or oklch(45% 0.12 266)" />
               <span class="hint">Overrides the resting background color</span>
             </label>
@@ -214,29 +214,29 @@ const layoutVars: VarRow[] = [
 
 const colorVars: VarRow[] = [
   {
-    name: '--cdr-button-background',
-    defaultValue: 'var(--cdr-color-action-surface-*, legacy fallback)',
-    states: ['hover', 'focus-visible', 'active', 'disabled'],
+    name: '--cdr-button-surface',
+    defaultValue: 'var(--cdr-action-surface-*, legacy fallback)',
+    states: ['hover', 'focus', 'active', 'disabled'],
   },
   {
     name: '--cdr-button-text',
-    defaultValue: 'var(--cdr-color-action-text-*, legacy fallback)',
-    states: ['hover', 'focus-visible', 'active', 'disabled'],
+    defaultValue: 'var(--cdr-action-text-*, legacy fallback)',
+    states: ['hover', 'focus', 'active', 'disabled'],
   },
   {
     name: '--cdr-button-border',
-    defaultValue: 'var(--cdr-color-action-border-*, legacy fallback)',
-    states: ['hover', 'focus-visible', 'active', 'disabled'],
+    defaultValue: 'var(--cdr-action-border-*, legacy fallback)',
+    states: ['hover', 'focus', 'active', 'disabled'],
   },
   {
-    name: '--cdr-button-fill',
-    defaultValue: 'var(--cdr-color-action-icon-*, legacy fallback)',
-    states: ['hover', 'focus-visible', 'active', 'disabled'],
+    name: '--cdr-button-icon',
+    defaultValue: 'var(--cdr-action-icon-*, legacy fallback)',
+    states: ['hover', 'focus', 'active', 'disabled'],
     note: 'Controls icon fill color',
   },
   {
     name: '--cdr-button-active-inset',
-    defaultValue: 'var(--cdr-color-action-border-*-subtle, legacy fallback)',
+    defaultValue: 'var(--cdr-action-border-*-subtle, legacy fallback)',
     note: 'Inner inset ring drawn only in the active state',
   },
 ];
@@ -251,25 +251,25 @@ const elevationVars: VarRow[] = [
 const linkVars: VarRow[] = [
   {
     name: '--cdr-button-link-text',
-    defaultValue: 'var(--cdr-color-action-text-trigger, ...)',
+    defaultValue: 'var(--cdr-action-text-trigger, ...)',
     states: ['hover', 'active'],
   },
   {
     name: '--cdr-button-link-icon',
-    defaultValue: 'var(--cdr-color-action-icon-trigger, ...)',
+    defaultValue: 'var(--cdr-action-icon-trigger, ...)',
     states: ['hover', 'active'],
   },
 ];
 
 const iconOnlyVars: VarRow[] = [
   {
-    name: '--cdr-button-icon-only-fill',
-    defaultValue: 'var(--cdr-color-action-icon-neutral, ...)',
+    name: '--cdr-button-icon-only-icon',
+    defaultValue: 'var(--cdr-action-icon-neutral, ...)',
     states: ['disabled'],
   },
   {
     name: '--cdr-button-icon-only-border-focus',
-    defaultValue: 'var(--cdr-color-action-border-neutral-subtle, ...)',
+    defaultValue: 'var(--cdr-action-border-neutral-subtle, ...)',
   },
 ];
 
@@ -286,7 +286,7 @@ export const Reference: Story = {
         <p>
           Declared by each variant class (<code>--primary</code>, <code>--secondary</code>,
           <code>--dark</code>, <code>--sale</code>). Every color property has a resting value and
-          a parallel <code>-hover</code> / <code>-focus-visible</code> / <code>-active</code> /
+          a parallel <code>-hover</code> / <code>-focus</code> / <code>-active</code> /
           <code>-disabled</code> variable; pseudo-class selectors read the suffixed variable and
           fall back to the resting one if it isn't set.
         </p>

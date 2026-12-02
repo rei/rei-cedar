@@ -7,7 +7,7 @@
 
 // Emit the tinted parts for one status scope from its generated map entries.
 // Every entry already carries its public override hook plus the semantic token
-// (e.g. var(--cdr-color-toast-info-surface, var(--cdr-feedback-surface-info-faint))).
+// (e.g. var(--cdr-toast-info-surface, var(--cdr-feedback-surface-info-faint))).
 @mixin _status-colors($colors) {
   .cdr-toast__main {
     background-color: map.get($colors, background);

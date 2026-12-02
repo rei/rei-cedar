@@ -23,92 +23,71 @@ $switch-defaults: (
 
 $switch-colors: (
   default: (
-    // ITEM_DOC: Default switch's background color. Override with --cdr-color-switch-surface.
-    background: var(--cdr-color-switch-surface, var(--cdr-control-surface-neutral-faint)),
-    // ITEM_DOC: Default switch's border color. Override with --cdr-color-switch-border.
-    border: var(--cdr-color-switch-border, var(--cdr-control-border-neutral)),
-    // ITEM_DOC: Default switch's icon color. Override with --cdr-color-switch-icon.
-    fill: var(--cdr-color-switch-icon, var(--cdr-control-icon-neutral-prominent)),
-    // ITEM_DOC: Default switch's background color on hover. Override with --cdr-color-switch-surface-hover.
-    background-hover: var(
-        --cdr-color-switch-surface-hover,
-        var(--cdr-control-surface-neutral-faint)
-      ),
-    // ITEM_DOC: Default switch's border color on hover. Override with --cdr-color-switch-border-hover.
-    border-hover: var(--cdr-color-switch-border-hover, var(--cdr-control-border-neutral-bold)),
-    // ITEM_DOC: Default switch's icon color on hover. Override with --cdr-color-switch-icon-hover.
-    fill-hover: var(--cdr-color-switch-icon-hover, var(--cdr-control-icon-neutral-intense)),
-    // ITEM_DOC: Default switch's background color on focus. Override with --cdr-color-switch-surface-focus-visible.
+    // ITEM_DOC: Switch's background color. Override with --cdr-switch-surface.
+    background: var(--cdr-switch-surface, var(--cdr-control-surface-neutral-faint)),
+    // ITEM_DOC: Switch's border color. Override with --cdr-switch-border.
+    border: var(--cdr-switch-border, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Switch's icon color. Override with --cdr-switch-icon.
+    fill: var(--cdr-switch-icon, var(--cdr-control-icon-neutral-prominent)),
+    // ITEM_DOC: Switch's background color on hover. Override with --cdr-switch-surface-hover.
+    background-hover: var(--cdr-switch-surface-hover, var(--cdr-control-surface-neutral-faint)),
+    // ITEM_DOC: Switch's border color on hover. Override with --cdr-switch-border-hover.
+    border-hover: var(--cdr-switch-border-hover, var(--cdr-control-border-neutral-bold)),
+    // ITEM_DOC: Switch's icon color on hover. Override with --cdr-switch-icon-hover.
+    fill-hover: var(--cdr-switch-icon-hover, var(--cdr-control-icon-neutral-intense)),
+    // ITEM_DOC: Switch's background color on focus. Override with --cdr-switch-surface-focus.
     background-focus-visible: var(
-        --cdr-color-switch-surface-focus-visible,
+        --cdr-switch-surface-focus,
         var(--cdr-control-surface-neutral-faint)
       ),
-    // ITEM_DOC: Default switch's border color on focus. Override with --cdr-color-switch-border-focus-visible.
-    border-focus-visible: var(
-        --cdr-color-switch-border-focus-visible,
-        var(--cdr-control-border-neutral)
-      ),
-    // ITEM_DOC: Default switch's icon color on focus. Override with --cdr-color-switch-icon-focus-visible.
-    fill-focus-visible: var(
-        --cdr-color-switch-icon-focus-visible,
-        var(--cdr-control-icon-neutral-prominent)
-      ),
+    // ITEM_DOC: Switch's border color on focus. Override with --cdr-switch-border-focus.
+    border-focus-visible: var(--cdr-switch-border-focus, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Switch's icon color on focus. Override with --cdr-switch-icon-focus.
+    fill-focus-visible: var(--cdr-switch-icon-focus, var(--cdr-control-icon-neutral-prominent)),
   ),
   checked: (
-    // ITEM_DOC: Checked switch's background color. Override with --cdr-color-switch-checked-surface.
-    background: var(--cdr-color-switch-checked-surface, var(--cdr-control-surface-neutral-bold)),
-    // ITEM_DOC: Checked switch's icon color. Override with --cdr-color-switch-checked-icon.
-    fill: var(--cdr-color-switch-checked-icon, var(--cdr-control-icon-neutral)),
-    // ITEM_DOC: Checked switch's background color on hover. Override with --cdr-color-switch-checked-surface-hover.
+    // ITEM_DOC: Checked switch's background checked color. Override with --cdr-switch-surface-checked.
+    background: var(--cdr-switch-surface-checked, var(--cdr-control-surface-neutral-bold)),
+    // ITEM_DOC: Checked switch's icon checked color. Override with --cdr-switch-icon-checked.
+    fill: var(--cdr-switch-icon-checked, var(--cdr-control-icon-neutral)),
+    // ITEM_DOC: Checked switch's background checked color on hover. Override with --cdr-switch-surface-checked-hover.
     background-hover: var(
-        --cdr-color-switch-checked-surface-hover,
+        --cdr-switch-surface-checked-hover,
         var(--cdr-control-surface-neutral-intense)
       ),
-    // ITEM_DOC: Checked switch's border color on hover. Override with --cdr-color-switch-checked-border-hover.
-    border-hover: var(--cdr-color-switch-checked-border-hover, var(--cdr-control-border-neutral)),
-    // ITEM_DOC: Checked switch's icon color on hover. Override with --cdr-color-switch-checked-icon-hover.
-    fill-hover: var(--cdr-color-switch-checked-icon-hover, var(--cdr-control-icon-neutral)),
-    // ITEM_DOC: Checked switch's background color on focus. Override with --cdr-color-switch-checked-surface-focus-visible.
+    // ITEM_DOC: Checked switch's border checked color on hover. Override with --cdr-switch-border-checked-hover.
+    border-hover: var(--cdr-switch-border-checked-hover, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Checked switch's icon checked color on hover. Override with --cdr-switch-icon-checked-hover.
+    fill-hover: var(--cdr-switch-icon-checked-hover, var(--cdr-control-icon-neutral)),
+    // ITEM_DOC: Checked switch's background checked color on focus. Override with --cdr-switch-surface-checked-focus.
     background-focus-visible: var(
-        --cdr-color-switch-checked-surface-focus-visible,
+        --cdr-switch-surface-checked-focus,
         var(--cdr-control-surface-neutral-intense)
       ),
-    // ITEM_DOC: Checked switch's border color on focus. Override with --cdr-color-switch-checked-border-focus-visible.
-    border-focus-visible: var(
-        --cdr-color-switch-checked-border-focus-visible,
-        var(--cdr-control-border-neutral)
-      ),
-    // ITEM_DOC: Checked switch's icon color on focus. Override with --cdr-color-switch-checked-icon-focus-visible.
-    fill-focus-visible: var(
-        --cdr-color-switch-checked-icon-focus-visible,
-        var(--cdr-control-icon-neutral)
-      ),
+    // ITEM_DOC: Checked switch's border checked color on focus. Override with --cdr-switch-border-checked-focus.
+    border-focus-visible: var(--cdr-switch-border-checked-focus, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Checked switch's icon checked color on focus. Override with --cdr-switch-icon-checked-focus.
+    fill-focus-visible: var(--cdr-switch-icon-checked-focus, var(--cdr-control-icon-neutral)),
   ),
   handle: (
-    // ITEM_DOC: Handle switch's background color. Override with --cdr-color-switch-handle-surface.
-    background: var(--cdr-color-switch-handle-surface, var(--cdr-control-surface-natural-bold)),
-    // ITEM_DOC: Handle switch's border color. Override with --cdr-color-switch-handle-border.
-    border: var(--cdr-color-switch-handle-border, var(--cdr-control-border-neutral)),
-    // ITEM_DOC: Handle switch's border color on hover. Override with --cdr-color-switch-handle-border-hover.
-    border-hover: var(
-        --cdr-color-switch-handle-border-hover,
-        var(--cdr-control-border-neutral-bold)
-      ),
+    // ITEM_DOC: Handle switch's background color. Override with --cdr-switch-handle-surface.
+    background: var(--cdr-switch-handle-surface, var(--cdr-control-surface-natural-bold)),
+    // ITEM_DOC: Handle switch's border color. Override with --cdr-switch-handle-border.
+    border: var(--cdr-switch-handle-border, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Handle switch's border color on hover. Override with --cdr-switch-handle-border-hover.
+    border-hover: var(--cdr-switch-handle-border-hover, var(--cdr-control-border-neutral-bold)),
   ),
   handle-checked: (
-    // ITEM_DOC: Handle checked switch's background color. Override with --cdr-color-switch-handle-checked-surface.
-    background: var(
-        --cdr-color-switch-handle-checked-surface,
-        var(--cdr-control-surface-natural-bold)
-      ),
-    // ITEM_DOC: Handle checked switch's border color on hover. Override with --cdr-color-switch-handle-checked-border-hover.
+    // ITEM_DOC: Handle switch's background checked color. Override with --cdr-switch-handle-surface-checked.
+    background: var(--cdr-switch-handle-surface-checked, var(--cdr-control-surface-natural-bold)),
+    // ITEM_DOC: Handle switch's border checked color on hover. Override with --cdr-switch-handle-border-checked-hover.
     border-hover: var(
-        --cdr-color-switch-handle-checked-border-hover,
+        --cdr-switch-handle-border-checked-hover,
         var(--cdr-control-border-neutral-bold)
       ),
-    // ITEM_DOC: Handle checked switch's border color on focus. Override with --cdr-color-switch-handle-checked-border-focus-visible.
+    // ITEM_DOC: Handle switch's border checked color on focus. Override with --cdr-switch-handle-border-checked-focus.
     border-focus-visible: var(
-        --cdr-color-switch-handle-checked-border-focus-visible,
+        --cdr-switch-handle-border-checked-focus,
         var(--cdr-control-border-neutral-faint)
       ),
   ),

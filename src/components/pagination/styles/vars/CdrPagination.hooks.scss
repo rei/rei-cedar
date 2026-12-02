@@ -6,51 +6,45 @@
 // ============================================================================
 
 .cdr-pagination {
-  // ITEM_DOC: Default pagination's text color. Override with --cdr-color-pagination-text.
-  --cdr-color-pagination-text: var(
-    --cdr-color-pagination-text,
-    var(--cdr-action-text-neutral-bold)
-  );
+  // ITEM_DOC: Pagination's text color. Override with --cdr-pagination-text.
+  --cdr-pagination-text: var(--cdr-pagination-text, var(--cdr-action-text-neutral-bold));
 
-  // ITEM_DOC: Default pagination's icon color. Override with --cdr-color-pagination-icon.
-  --cdr-color-pagination-icon: var(
-    --cdr-color-pagination-icon,
-    var(--cdr-action-icon-neutral-bold)
-  );
+  // ITEM_DOC: Pagination's icon color. Override with --cdr-pagination-icon.
+  --cdr-pagination-icon: var(--cdr-pagination-icon, var(--cdr-action-icon-neutral-bold));
 
-  // ITEM_DOC: Default pagination's background color on hover. Override with --cdr-color-pagination-surface-hover.
-  --cdr-color-pagination-surface-hover: var(
-    --cdr-color-pagination-surface-hover,
+  // ITEM_DOC: Pagination's background color on hover. Override with --cdr-pagination-surface-hover.
+  --cdr-pagination-surface-hover: var(
+    --cdr-pagination-surface-hover,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Default pagination's background color on focus. Override with --cdr-color-pagination-surface-focus-visible.
-  --cdr-color-pagination-surface-focus-visible: var(
-    --cdr-color-pagination-surface-focus-visible,
+  // ITEM_DOC: Pagination's background color on focus. Override with --cdr-pagination-surface-focus.
+  --cdr-pagination-surface-focus: var(
+    --cdr-pagination-surface-focus,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Default pagination's background color when active. Override with --cdr-color-pagination-surface-active.
-  --cdr-color-pagination-surface-active: var(
-    --cdr-color-pagination-surface-active,
+  // ITEM_DOC: Pagination's background color when active. Override with --cdr-pagination-surface-active.
+  --cdr-pagination-surface-active: var(
+    --cdr-pagination-surface-active,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Default pagination's text color when disabled. Override with --cdr-color-pagination-text-disabled.
-  --cdr-color-pagination-text-disabled: var(
-    --cdr-color-pagination-text-disabled,
+  // ITEM_DOC: Pagination's text color when disabled. Override with --cdr-pagination-text-disabled.
+  --cdr-pagination-text-disabled: var(
+    --cdr-pagination-text-disabled,
     var(--cdr-action-text-neutral-subtle)
   );
 
-  // ITEM_DOC: Default pagination's icon color when disabled. Override with --cdr-color-pagination-icon-disabled.
-  --cdr-color-pagination-icon-disabled: var(
-    --cdr-color-pagination-icon-disabled,
+  // ITEM_DOC: Pagination's icon color when disabled. Override with --cdr-pagination-icon-disabled.
+  --cdr-pagination-icon-disabled: var(
+    --cdr-pagination-icon-disabled,
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Current pagination's border color. Override with --cdr-color-pagination-current-border.
-  --cdr-color-pagination-current-border: var(
-    --cdr-color-pagination-current-border,
+  // ITEM_DOC: Current pagination's border color. Override with --cdr-pagination-current-border.
+  --cdr-pagination-current-border: var(
+    --cdr-pagination-current-border,
     var(--cdr-action-border-trigger)
   );
 }

@@ -13,7 +13,7 @@ import { literal, token } from '../../../build/component-tokens/types';
  * scopes declare only the slots their own rules override.
  *
  * Cutover mode: no `legacy` section. Hooks are generated; the
- * `--cdr-color-radio-*` override hooks replace the legacy `--cdr-radio-*`
+ * `--cdr-radio-*` custom properties replace the legacy `--cdr-radio-*`
  * color overrides.
  *
  * Palette gaps, using the CdrCheckbox treatment of the same legacy values:
@@ -45,6 +45,7 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: 'control',
       rest: { surface: 'neutral-faint', border: 'neutral' },
       hover: { surface: 'neutral-faint', border: 'neutral-intense' },
       'focus-visible': { surface: 'neutral-faint', border: 'neutral-bold' },
@@ -53,6 +54,8 @@ const contract: ComponentTokenContract = {
     },
     checked: {
       identity: 'neutral',
+      element: 'control',
+      stateModifier: 'checked',
       rest: { surface: 'neutral-bold', border: 'neutral-bold', icon: 'neutral-trace' },
       hover: { surface: 'neutral-prominent', border: 'neutral-bold' },
       'focus-visible': { surface: 'neutral-prominent' },

@@ -3,11 +3,11 @@ import CdrAccordion from './CdrAccordion.vue';
 
 /**
  * This is a documentation-only companion to `Components/Accordion`. It documents the
- * `--cdr-color-accordion-*` and `--cdr-accordion-*` CSS custom properties that CdrAccordion
+ * `--cdr-accordion-*` custom properties and `--cdr-accordion-*` layout variables that CdrAccordion
  * exposes, how the cascade resolves a value, and lets you try overrides live.
  */
 const meta: Meta<typeof CdrAccordion> = {
-  title: 'Components/Accordion/Component variables',
+  title: 'Components/Accordion/Custom properties',
   component: CdrAccordion,
   tags: ['autodocs'],
   parameters: {
@@ -52,28 +52,28 @@ export const Overview: Story = {
   render: () => ({
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>What the variable API is</h2>
+        <h2>What custom properties are</h2>
         <p>
           CdrAccordion is styled through two layers of CSS custom properties:
-          <code>--cdr-color-accordion-*</code> color override hooks generated from the token
+          <code>--cdr-accordion-*</code> custom properties generated from the token contract
           contract, and <code>--cdr-accordion-*</code> base defaults for layout and typography.
           You can re-theme the component by overriding these variables instead of forking
           <code>CdrAccordion.module.scss</code>.
         </p>
         <p>
           Color hooks follow the pattern
-          <code>--cdr-color-accordion[-&lt;scope&gt;]-&lt;role&gt;[-&lt;state&gt;]</code>:
+          <code>--cdr-accordion-{element}-{property}[-{state}]</code>:
           a role of <code>surface</code> (background), <code>text</code>, <code>border</code>,
           or <code>icon</code> (fill), plus an optional <code>hover</code>,
-          <code>focus-visible</code>, <code>active</code>, or <code>disabled</code> state suffix.
+          <code>focus</code>, <code>active</code>, or <code>disabled</code> state suffix.
           Each one falls back to a Cedar semantic token (two <code>var()</code> levels —
-          e.g. <code>var(--cdr-color-accordion-header-text, var(--cdr-control-text-neutral-prominent))</code>).
+          e.g. <code>var(--cdr-accordion-label-text, var(--cdr-control-text-neutral-prominent))</code>).
         </p>
 
         <h2>Resolution order (lowest → highest precedence)</h2>
         <div class="cascade-list">
           <div><span class="step-num">1</span>Cedar semantic color token — the contract's mapped <code>--cdr-control-*</code> value</div>
-          <div><span class="step-num">2</span><code>--cdr-color-accordion-*</code> override hook — set it anywhere up the tree to retint the component</div>
+          <div><span class="step-num">2</span><code>--cdr-accordion-*</code> custom property — set it anywhere up the tree to retint the component</div>
           <div><span class="step-num">3</span><code>--cdr-accordion-*</code> base defaults — layout/typography captured from the contract</div>
           <div><span class="step-num">4</span>Inline style override — anything you set via the <code>style</code> attribute wins over all of the above</div>
         </div>
@@ -121,21 +121,20 @@ export const LivePlayground: Story = {
     computed: {
       overrideStyle(): Record<string, string> {
         const style: Record<string, string> = {};
-        if (this.headerSurface) style['--cdr-color-accordion-header-surface'] = this.headerSurface;
-        if (this.headerText) style['--cdr-color-accordion-header-text'] = this.headerText;
-        if (this.headerIcon) style['--cdr-color-accordion-header-icon'] = this.headerIcon;
-        if (this.frameBorder) style['--cdr-color-accordion-frame-border'] = this.frameBorder;
-        if (this.contentSurface)
-          style['--cdr-color-accordion-content-surface'] = this.contentSurface;
-        if (this.contentText) style['--cdr-color-accordion-content-text'] = this.contentText;
+        if (this.headerSurface) style['--cdr-accordion-label-surface'] = this.headerSurface;
+        if (this.headerText) style['--cdr-accordion-label-text'] = this.headerText;
+        if (this.headerIcon) style['--cdr-accordion-label-icon'] = this.headerIcon;
+        if (this.frameBorder) style['--cdr-accordion-border'] = this.frameBorder;
+        if (this.contentSurface) style['--cdr-accordion-content-surface'] = this.contentSurface;
+        if (this.contentText) style['--cdr-accordion-content-text'] = this.contentText;
         return style;
       },
     },
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>Try overriding the variable API</h2>
+        <h2>Try overriding custom properties</h2>
         <p>
-          These inputs set <code>--cdr-color-accordion-*</code> and <code>--cdr-accordion-*</code>
+          These inputs set <code>--cdr-accordion-*</code> custom properties
           custom properties on a wrapper element — the same mechanism you'd use in app code
           to theme a section or a one-off instance. Leave a field blank to fall back to the
           contract default.
@@ -145,36 +144,36 @@ export const LivePlayground: Story = {
             <CdrAccordion label="Accordion label" :opened="true">
               <p style="margin: 0;">
                 Accordion panel content inherits the content hooks — override
-                --cdr-color-accordion-content-* to retint it.
+                --cdr-accordion-content-* to retint it.
               </p>
             </CdrAccordion>
           </div>
           <div class="playground-controls">
             <label>
-              --cdr-color-accordion-header-surface
+              --cdr-accordion-label-surface
               <input type="text" v-model="headerSurface" placeholder="e.g. #143528 or revert" />
               <span class="hint">header background (all states)</span>
             </label>
             <label>
-              --cdr-color-accordion-header-text
+              --cdr-accordion-label-text
               <input type="text" v-model="headerText" placeholder="e.g. #143528 or revert" />
             </label>
             <label>
-              --cdr-color-accordion-header-icon
+              --cdr-accordion-label-icon
               <input type="text" v-model="headerIcon" placeholder="e.g. #143528 or revert" />
               <span class="hint">chevron fill</span>
             </label>
             <label>
-              --cdr-color-accordion-frame-border
+              --cdr-accordion-border
               <input type="text" v-model="frameBorder" placeholder="e.g. #143528 or revert" />
               <span class="hint">top/bottom frame rule</span>
             </label>
             <label>
-              --cdr-color-accordion-content-surface
+              --cdr-accordion-content-surface
               <input type="text" v-model="contentSurface" placeholder="e.g. #143528 or revert" />
             </label>
             <label>
-              --cdr-color-accordion-content-text
+              --cdr-accordion-content-text
               <input type="text" v-model="contentText" placeholder="e.g. #143528 or revert" />
             </label>
           </div>
@@ -214,27 +213,27 @@ function renderTable(headers: string[], rows: VarRow[], showStates: boolean): st
 
 const headerVars: VarRow[] = [
   {
-    name: '--cdr-color-accordion-header-surface',
+    name: '--cdr-accordion-label-surface',
     defaultValue: 'var(--cdr-accordion-header-surface) → transparent',
-    states: ['hover', 'focus-visible', 'active'],
+    states: ['hover', 'focus', 'active'],
     note: 'States resolve to control-surface values',
   },
   {
-    name: '--cdr-color-accordion-header-text',
+    name: '--cdr-accordion-label-text',
     defaultValue: 'var(--cdr-control-text-neutral-prominent)',
-    states: ['hover', 'focus-visible', 'active'],
+    states: ['hover', 'focus', 'active'],
   },
   {
-    name: '--cdr-color-accordion-header-icon',
+    name: '--cdr-accordion-label-icon',
     defaultValue: 'var(--cdr-control-icon-neutral-prominent)',
-    states: ['hover', 'focus-visible', 'active'],
+    states: ['hover', 'focus', 'active'],
     note: 'Chevron fill',
   },
 ];
 
 const frameVars: VarRow[] = [
   {
-    name: '--cdr-color-accordion-frame-border',
+    name: '--cdr-accordion-border',
     defaultValue: 'var(--cdr-control-border-neutral-faint)',
     note: 'Top and bottom frame rule',
   },
@@ -242,11 +241,11 @@ const frameVars: VarRow[] = [
 
 const contentVars: VarRow[] = [
   {
-    name: '--cdr-color-accordion-content-surface',
+    name: '--cdr-accordion-content-surface',
     defaultValue: 'var(--cdr-accordion-content-surface) → transparent',
   },
   {
-    name: '--cdr-color-accordion-content-text',
+    name: '--cdr-accordion-content-text',
     defaultValue: 'var(--cdr-control-text-neutral-prominent)',
   },
 ];
@@ -281,7 +280,7 @@ export const Reference: Story = {
           <input type="checkbox" v-model="showStates" /> Show state variables
         </label>
         <h2>Header (the trigger row)</h2>
-        <p>Rest surface stays transparent; <code>hover</code> / <code>focus-visible</code> / <code>active</code> tint it from the control palette.</p>
+        <p>Rest surface stays transparent; <code>hover</code> / <code>focus</code> / <code>active</code> tint it from the control palette.</p>
         <div v-show="showStates">${renderTable(['Variable', 'Resolves to', 'States'], headerVars, true)}</div>
         <div v-show="!showStates">${renderTable(['Variable', 'Resolves to', 'States'], headerVars, false)}</div>
         <h2>Frame</h2>

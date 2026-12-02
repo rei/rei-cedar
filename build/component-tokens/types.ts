@@ -158,9 +158,25 @@ export interface ColorSlotMap {
   icon: ColorSlotValue;
 }
 
+/** Public modifier segment inserted before interaction state. */
+export type HookStateModifier = 'checked' | 'selected';
+
 export interface VariantContract {
   /** Which identity this variant uses */
   identity: ColorIdentity;
+
+  /**
+   * Public element segment for this scope. `undefined` means "use default
+   * behavior" (default variant may omit element; other scopes use scope name).
+   * Use `''` to explicitly target the component root/primary element.
+   */
+  element?: string;
+
+  /**
+   * Public modifier segment inserted before interaction state, e.g.
+   * `checked` => `...-surface-checked-hover`.
+   */
+  stateModifier?: HookStateModifier;
 
   /**
    * State → role mappings. `rest` is required; add only states and roles this
@@ -175,8 +191,7 @@ export interface VariantContract {
 
   /**
    * Extra component properties beyond the standard role × state matrix.
-   * Key = component property name (the generator exposes it under the scope's
-   * hook, e.g. `--cdr-color-button-active-inset`).
+   * Key = public property segment (e.g. `active-inset`, `surface`).
    * Value = the token/literal that becomes the hook's fallback; `null` keeps
    * the legacy-only behavior (emitted only when a `legacy` entry exists).
    */
@@ -200,26 +215,24 @@ export interface ComponentTokenContract {
   recipe?: VisualRecipe;
 
   /**
-   * The variant whose generated override hooks omit the scope segment, e.g.
-   * `primary` renders `--cdr-color-button-surface` while `secondary` renders
-   * `--cdr-color-button-secondary-surface`. Defaults to no scope omission.
+   * The variant whose public hook omits the element segment, e.g. `primary`
+   * renders `--cdr-button-surface` while `secondary` renders
+   * `--cdr-button-secondary-surface`.
    */
   defaultVariant?: string;
 
   /**
-   * Emit public override hooks into the generated maps and a companion
+   * Emit public custom properties into generated maps and a companion
    * `Cdr<Name>.hooks.scss` documentation partial:
-   *   `var(<hookPrefix>[-<scope>]-<role>[-<state>], var(--cdr-<semantic>))`
-   * `hookPrefix` defaults to `--cdr-color-<component>`.
-   * Only set this for contracts whose stylesheet iterates the generated maps.
-   * Without it, maps keep the bare `var(--cdr-<semantic>)` shape.
+   *   `var(--cdr-{component}-{element}-{property}[-{modifier}][-{state}], var(--cdr-<semantic>))`
+   * `hookPrefix` defaults to `--cdr-{component}`. Only set this for contracts
+   * whose stylesheet iterates generated maps.
    */
   hooks?: boolean;
 
   /**
-   * Optional prefix for the public override hooks. Defaults to
-   * `--cdr-color-<component>`. Use for components with a historical custom
-   * hook namespace, e.g. the link's `--cdr-link`.
+   * Optional prefix for public custom properties. Defaults to
+   * `--cdr-{component}`. Use for historical namespaces, e.g. `--cdr-link`.
    */
   hookPrefix?: string;
 

@@ -31,12 +31,12 @@ copy package values into component styles; use the semantic name.
 
 ```scss
 // module source
-background: var(--cdr-color-button-surface, map.get(maps.$button-colors, primary, background));
+background: var(--cdr-button-surface, map.get(maps.$button-colors, primary, background));
 ```
 
 ```scss
 // generated map value
-background: var(--cdr-color-button-surface, var(--cdr-action-surface-brand));
+background: var(--cdr-button-surface, var(--cdr-action-surface-brand));
 ```
 
 The first custom property is the consumer override hook. Do not define it

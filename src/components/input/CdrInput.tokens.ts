@@ -23,7 +23,7 @@ import { literal, token } from '../../../build/component-tokens/types';
  * opaque faint (#FCFCFB) and trace (#FFFFFF) surfaces.
  *
  * Cutover mode: no `legacy` section. Hooks are generated; the
- * `--cdr-color-input-*` override hooks replace the legacy `--cdr-input-*`
+ * `--cdr-input-*` custom properties replace the legacy `--cdr-input-*`
  * color overrides.
  *
  * To regenerate the SCSS maps from this contract:
@@ -49,6 +49,7 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: '',
       rest: {
         surface: 'neutral-faint',
         text: 'neutral-bold',
@@ -64,11 +65,13 @@ const contract: ComponentTokenContract = {
     },
     secondary: {
       identity: 'neutral',
+      element: 'secondary',
       rest: { surface: 'neutral-trace' },
       'focus-visible': { surface: 'neutral-trace' },
     },
     error: {
       identity: 'error',
+      element: 'error',
       rest: {
         surface: { fullPath: 'feedback-surface-error-trace' },
         border: { fullPath: 'feedback-border-error' },
@@ -76,15 +79,18 @@ const contract: ComponentTokenContract = {
     },
     placeholder: {
       identity: 'neutral',
+      element: 'placeholder',
       rest: { text: 'neutral' },
       disabled: { text: 'neutral-faint' },
     },
     helper: {
       identity: 'neutral',
+      element: 'helper',
       rest: { text: 'neutral' },
     },
     label: {
       identity: 'neutral',
+      element: 'label',
       rest: { border: 'neutral' },
     },
   },

@@ -6,672 +6,597 @@
 // ============================================================================
 
 .cdr-button {
-  // ITEM_DOC: Primary button's background color. Override with --cdr-color-button-surface.
-  --cdr-color-button-surface: var(--cdr-color-button-surface, var(--cdr-action-surface-brand));
+  // ITEM_DOC: Primary button's background color. Override with --cdr-button-surface.
+  --cdr-button-surface: var(--cdr-button-surface, var(--cdr-action-surface-brand));
 
-  // ITEM_DOC: Primary button's text color. Override with --cdr-color-button-text.
-  --cdr-color-button-text: var(--cdr-color-button-text, var(--cdr-action-text-neutral-trace));
+  // ITEM_DOC: Primary button's text color. Override with --cdr-button-text.
+  --cdr-button-text: var(--cdr-button-text, var(--cdr-action-text-neutral-trace));
 
-  // ITEM_DOC: Primary button's border color. Override with --cdr-color-button-border.
-  --cdr-color-button-border: var(--cdr-color-button-border, var(--cdr-action-border-brand));
+  // ITEM_DOC: Primary button's border color. Override with --cdr-button-border.
+  --cdr-button-border: var(--cdr-button-border, var(--cdr-action-border-brand));
 
-  // ITEM_DOC: Primary button's icon color. Override with --cdr-color-button-icon.
-  --cdr-color-button-icon: var(--cdr-color-button-icon, var(--cdr-action-icon-neutral-trace));
+  // ITEM_DOC: Primary button's icon color. Override with --cdr-button-icon.
+  --cdr-button-icon: var(--cdr-button-icon, var(--cdr-action-icon-neutral-trace));
 
-  // ITEM_DOC: Primary button's background color on hover. Override with --cdr-color-button-surface-hover.
-  --cdr-color-button-surface-hover: var(
-    --cdr-color-button-surface-hover,
+  // ITEM_DOC: Primary button's background color on hover. Override with --cdr-button-surface-hover.
+  --cdr-button-surface-hover: var(
+    --cdr-button-surface-hover,
     var(--cdr-action-surface-brand-faint)
   );
 
-  // ITEM_DOC: Primary button's text color on hover. Override with --cdr-color-button-text-hover.
-  --cdr-color-button-text-hover: var(--cdr-color-button-text-hover, var(--cdr-action-text-brand));
+  // ITEM_DOC: Primary button's text color on hover. Override with --cdr-button-text-hover.
+  --cdr-button-text-hover: var(--cdr-button-text-hover, var(--cdr-action-text-brand));
 
-  // ITEM_DOC: Primary button's border color on hover. Override with --cdr-color-button-border-hover.
-  --cdr-color-button-border-hover: var(
-    --cdr-color-button-border-hover,
-    var(--cdr-action-border-brand)
-  );
+  // ITEM_DOC: Primary button's border color on hover. Override with --cdr-button-border-hover.
+  --cdr-button-border-hover: var(--cdr-button-border-hover, var(--cdr-action-border-brand));
 
-  // ITEM_DOC: Primary button's icon color on hover. Override with --cdr-color-button-icon-hover.
-  --cdr-color-button-icon-hover: var(--cdr-color-button-icon-hover, var(--cdr-action-text-brand));
+  // ITEM_DOC: Primary button's icon color on hover. Override with --cdr-button-icon-hover.
+  --cdr-button-icon-hover: var(--cdr-button-icon-hover, var(--cdr-action-text-brand));
 
-  // ITEM_DOC: Primary button's background color on focus. Override with --cdr-color-button-surface-focus-visible.
-  --cdr-color-button-surface-focus-visible: var(
-    --cdr-color-button-surface-focus-visible,
+  // ITEM_DOC: Primary button's background color on focus. Override with --cdr-button-surface-focus.
+  --cdr-button-surface-focus: var(
+    --cdr-button-surface-focus,
     var(--cdr-action-surface-brand-faint)
   );
 
-  // ITEM_DOC: Primary button's text color on focus. Override with --cdr-color-button-text-focus-visible.
-  --cdr-color-button-text-focus-visible: var(
-    --cdr-color-button-text-focus-visible,
-    var(--cdr-action-text-brand)
-  );
+  // ITEM_DOC: Primary button's text color on focus. Override with --cdr-button-text-focus.
+  --cdr-button-text-focus: var(--cdr-button-text-focus, var(--cdr-action-text-brand));
 
-  // ITEM_DOC: Primary button's border color on focus. Override with --cdr-color-button-border-focus-visible.
-  --cdr-color-button-border-focus-visible: var(
-    --cdr-color-button-border-focus-visible,
-    var(--cdr-action-border-brand)
-  );
+  // ITEM_DOC: Primary button's border color on focus. Override with --cdr-button-border-focus.
+  --cdr-button-border-focus: var(--cdr-button-border-focus, var(--cdr-action-border-brand));
 
-  // ITEM_DOC: Primary button's icon color on focus. Override with --cdr-color-button-icon-focus-visible.
-  --cdr-color-button-icon-focus-visible: var(
-    --cdr-color-button-icon-focus-visible,
-    var(--cdr-action-text-brand)
-  );
+  // ITEM_DOC: Primary button's icon color on focus. Override with --cdr-button-icon-focus.
+  --cdr-button-icon-focus: var(--cdr-button-icon-focus, var(--cdr-action-text-brand));
 
-  // ITEM_DOC: Primary button's background color when active. Override with --cdr-color-button-surface-active.
-  --cdr-color-button-surface-active: var(
-    --cdr-color-button-surface-active,
-    var(--cdr-action-surface-brand)
-  );
+  // ITEM_DOC: Primary button's background color when active. Override with --cdr-button-surface-active.
+  --cdr-button-surface-active: var(--cdr-button-surface-active, var(--cdr-action-surface-brand));
 
-  // ITEM_DOC: Primary button's text color when active. Override with --cdr-color-button-text-active.
-  --cdr-color-button-text-active: var(
-    --cdr-color-button-text-active,
-    var(--cdr-action-text-neutral-trace)
-  );
+  // ITEM_DOC: Primary button's text color when active. Override with --cdr-button-text-active.
+  --cdr-button-text-active: var(--cdr-button-text-active, var(--cdr-action-text-neutral-trace));
 
-  // ITEM_DOC: Primary button's border color when active. Override with --cdr-color-button-border-active.
-  --cdr-color-button-border-active: var(
-    --cdr-color-button-border-active,
-    var(--cdr-action-border-brand)
-  );
+  // ITEM_DOC: Primary button's border color when active. Override with --cdr-button-border-active.
+  --cdr-button-border-active: var(--cdr-button-border-active, var(--cdr-action-border-brand));
 
-  // ITEM_DOC: Primary button's icon color when active. Override with --cdr-color-button-icon-active.
-  --cdr-color-button-icon-active: var(
-    --cdr-color-button-icon-active,
-    var(--cdr-action-icon-neutral-trace)
-  );
+  // ITEM_DOC: Primary button's icon color when active. Override with --cdr-button-icon-active.
+  --cdr-button-icon-active: var(--cdr-button-icon-active, var(--cdr-action-icon-neutral-trace));
 
-  // ITEM_DOC: Primary button's background color when disabled. Override with --cdr-color-button-surface-disabled.
-  --cdr-color-button-surface-disabled: var(
-    --cdr-color-button-surface-disabled,
+  // ITEM_DOC: Primary button's background color when disabled. Override with --cdr-button-surface-disabled.
+  --cdr-button-surface-disabled: var(
+    --cdr-button-surface-disabled,
     var(--cdr-action-surface-neutral-prominent)
   );
 
-  // ITEM_DOC: Primary button's text color when disabled. Override with --cdr-color-button-text-disabled.
-  --cdr-color-button-text-disabled: var(
-    --cdr-color-button-text-disabled,
-    var(--cdr-action-text-neutral-trace)
-  );
+  // ITEM_DOC: Primary button's text color when disabled. Override with --cdr-button-text-disabled.
+  --cdr-button-text-disabled: var(--cdr-button-text-disabled, var(--cdr-action-text-neutral-trace));
 
-  // ITEM_DOC: Primary button's border color when disabled. Override with --cdr-color-button-border-disabled.
-  --cdr-color-button-border-disabled: var(
-    --cdr-color-button-border-disabled,
+  // ITEM_DOC: Primary button's border color when disabled. Override with --cdr-button-border-disabled.
+  --cdr-button-border-disabled: var(
+    --cdr-button-border-disabled,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Primary button's icon color when disabled. Override with --cdr-color-button-icon-disabled.
-  --cdr-color-button-icon-disabled: var(
-    --cdr-color-button-icon-disabled,
-    var(--cdr-action-icon-neutral-trace)
-  );
+  // ITEM_DOC: Primary button's icon color when disabled. Override with --cdr-button-icon-disabled.
+  --cdr-button-icon-disabled: var(--cdr-button-icon-disabled, var(--cdr-action-icon-neutral-trace));
 
-  // ITEM_DOC: Primary button's inset border color when active. Override with --cdr-color-button-active-inset.
-  --cdr-color-button-active-inset: var(
-    --cdr-color-button-active-inset,
-    var(--cdr-border-neutral-trace)
-  );
+  // ITEM_DOC: Primary button's inset border color when active. Override with --cdr-button-active-inset.
+  --cdr-button-active-inset: var(--cdr-button-active-inset, var(--cdr-border-neutral-trace));
 
-  // ITEM_DOC: Secondary button's background color. Override with --cdr-color-button-secondary-surface.
-  --cdr-color-button-secondary-surface: var(
-    --cdr-color-button-secondary-surface,
+  // ITEM_DOC: Secondary button's background color. Override with --cdr-button-secondary-surface.
+  --cdr-button-secondary-surface: var(
+    --cdr-button-secondary-surface,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Secondary button's text color. Override with --cdr-color-button-secondary-text.
-  --cdr-color-button-secondary-text: var(
-    --cdr-color-button-secondary-text,
+  // ITEM_DOC: Secondary button's text color. Override with --cdr-button-secondary-text.
+  --cdr-button-secondary-text: var(
+    --cdr-button-secondary-text,
     var(--cdr-action-text-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's border color. Override with --cdr-color-button-secondary-border.
-  --cdr-color-button-secondary-border: var(
-    --cdr-color-button-secondary-border,
+  // ITEM_DOC: Secondary button's border color. Override with --cdr-button-secondary-border.
+  --cdr-button-secondary-border: var(
+    --cdr-button-secondary-border,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Secondary button's icon color. Override with --cdr-color-button-secondary-icon.
-  --cdr-color-button-secondary-icon: var(
-    --cdr-color-button-secondary-icon,
-    var(--cdr-action-icon-neutral)
-  );
+  // ITEM_DOC: Secondary button's icon color. Override with --cdr-button-secondary-icon.
+  --cdr-button-secondary-icon: var(--cdr-button-secondary-icon, var(--cdr-action-icon-neutral));
 
-  // ITEM_DOC: Secondary button's background color on hover. Override with --cdr-color-button-secondary-surface-hover.
-  --cdr-color-button-secondary-surface-hover: var(
-    --cdr-color-button-secondary-surface-hover,
+  // ITEM_DOC: Secondary button's background color on hover. Override with --cdr-button-secondary-surface-hover.
+  --cdr-button-secondary-surface-hover: var(
+    --cdr-button-secondary-surface-hover,
     var(--cdr-action-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Secondary button's text color on hover. Override with --cdr-color-button-secondary-text-hover.
-  --cdr-color-button-secondary-text-hover: var(
-    --cdr-color-button-secondary-text-hover,
+  // ITEM_DOC: Secondary button's text color on hover. Override with --cdr-button-secondary-text-hover.
+  --cdr-button-secondary-text-hover: var(
+    --cdr-button-secondary-text-hover,
     var(--cdr-action-text-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's border color on hover. Override with --cdr-color-button-secondary-border-hover.
-  --cdr-color-button-secondary-border-hover: var(
-    --cdr-color-button-secondary-border-hover,
+  // ITEM_DOC: Secondary button's border color on hover. Override with --cdr-button-secondary-border-hover.
+  --cdr-button-secondary-border-hover: var(
+    --cdr-button-secondary-border-hover,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's icon color on hover. Override with --cdr-color-button-secondary-icon-hover.
-  --cdr-color-button-secondary-icon-hover: var(
-    --cdr-color-button-secondary-icon-hover,
+  // ITEM_DOC: Secondary button's icon color on hover. Override with --cdr-button-secondary-icon-hover.
+  --cdr-button-secondary-icon-hover: var(
+    --cdr-button-secondary-icon-hover,
     var(--cdr-action-icon-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's background color on focus. Override with --cdr-color-button-secondary-surface-focus-visible.
-  --cdr-color-button-secondary-surface-focus-visible: var(
-    --cdr-color-button-secondary-surface-focus-visible,
+  // ITEM_DOC: Secondary button's background color on focus. Override with --cdr-button-secondary-surface-focus.
+  --cdr-button-secondary-surface-focus: var(
+    --cdr-button-secondary-surface-focus,
     var(--cdr-action-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Secondary button's text color on focus. Override with --cdr-color-button-secondary-text-focus-visible.
-  --cdr-color-button-secondary-text-focus-visible: var(
-    --cdr-color-button-secondary-text-focus-visible,
+  // ITEM_DOC: Secondary button's text color on focus. Override with --cdr-button-secondary-text-focus.
+  --cdr-button-secondary-text-focus: var(
+    --cdr-button-secondary-text-focus,
     var(--cdr-action-text-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's border color on focus. Override with --cdr-color-button-secondary-border-focus-visible.
-  --cdr-color-button-secondary-border-focus-visible: var(
-    --cdr-color-button-secondary-border-focus-visible,
+  // ITEM_DOC: Secondary button's border color on focus. Override with --cdr-button-secondary-border-focus.
+  --cdr-button-secondary-border-focus: var(
+    --cdr-button-secondary-border-focus,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's icon color on focus. Override with --cdr-color-button-secondary-icon-focus-visible.
-  --cdr-color-button-secondary-icon-focus-visible: var(
-    --cdr-color-button-secondary-icon-focus-visible,
+  // ITEM_DOC: Secondary button's icon color on focus. Override with --cdr-button-secondary-icon-focus.
+  --cdr-button-secondary-icon-focus: var(
+    --cdr-button-secondary-icon-focus,
     var(--cdr-action-icon-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's background color when active. Override with --cdr-color-button-secondary-surface-active.
-  --cdr-color-button-secondary-surface-active: var(
-    --cdr-color-button-secondary-surface-active,
+  // ITEM_DOC: Secondary button's background color when active. Override with --cdr-button-secondary-surface-active.
+  --cdr-button-secondary-surface-active: var(
+    --cdr-button-secondary-surface-active,
     var(--cdr-action-surface-neutral-bold)
   );
 
-  // ITEM_DOC: Secondary button's text color when active. Override with --cdr-color-button-secondary-text-active.
-  --cdr-color-button-secondary-text-active: var(
-    --cdr-color-button-secondary-text-active,
+  // ITEM_DOC: Secondary button's text color when active. Override with --cdr-button-secondary-text-active.
+  --cdr-button-secondary-text-active: var(
+    --cdr-button-secondary-text-active,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Secondary button's border color when active. Override with --cdr-color-button-secondary-border-active.
-  --cdr-color-button-secondary-border-active: var(
-    --cdr-color-button-secondary-border-active,
+  // ITEM_DOC: Secondary button's border color when active. Override with --cdr-button-secondary-border-active.
+  --cdr-button-secondary-border-active: var(
+    --cdr-button-secondary-border-active,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Secondary button's icon color when active. Override with --cdr-color-button-secondary-icon-active.
-  --cdr-color-button-secondary-icon-active: var(
-    --cdr-color-button-secondary-icon-active,
+  // ITEM_DOC: Secondary button's icon color when active. Override with --cdr-button-secondary-icon-active.
+  --cdr-button-secondary-icon-active: var(
+    --cdr-button-secondary-icon-active,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Secondary button's background color when disabled. Override with --cdr-color-button-secondary-surface-disabled.
-  --cdr-color-button-secondary-surface-disabled: var(
-    --cdr-color-button-secondary-surface-disabled,
+  // ITEM_DOC: Secondary button's background color when disabled. Override with --cdr-button-secondary-surface-disabled.
+  --cdr-button-secondary-surface-disabled: var(
+    --cdr-button-secondary-surface-disabled,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Secondary button's text color when disabled. Override with --cdr-color-button-secondary-text-disabled.
-  --cdr-color-button-secondary-text-disabled: var(
-    --cdr-color-button-secondary-text-disabled,
+  // ITEM_DOC: Secondary button's text color when disabled. Override with --cdr-button-secondary-text-disabled.
+  --cdr-button-secondary-text-disabled: var(
+    --cdr-button-secondary-text-disabled,
     var(--cdr-action-text-neutral-subtle)
   );
 
-  // ITEM_DOC: Secondary button's border color when disabled. Override with --cdr-color-button-secondary-border-disabled.
-  --cdr-color-button-secondary-border-disabled: var(
-    --cdr-color-button-secondary-border-disabled,
+  // ITEM_DOC: Secondary button's border color when disabled. Override with --cdr-button-secondary-border-disabled.
+  --cdr-button-secondary-border-disabled: var(
+    --cdr-button-secondary-border-disabled,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Secondary button's icon color when disabled. Override with --cdr-color-button-secondary-icon-disabled.
-  --cdr-color-button-secondary-icon-disabled: var(
-    --cdr-color-button-secondary-icon-disabled,
+  // ITEM_DOC: Secondary button's icon color when disabled. Override with --cdr-button-secondary-icon-disabled.
+  --cdr-button-secondary-icon-disabled: var(
+    --cdr-button-secondary-icon-disabled,
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Secondary button's inset border color when active. Override with --cdr-color-button-secondary-active-inset.
-  --cdr-color-button-secondary-active-inset: var(
-    --cdr-color-button-secondary-active-inset,
+  // ITEM_DOC: Secondary button's inset border color when active. Override with --cdr-button-secondary-active-inset.
+  --cdr-button-secondary-active-inset: var(
+    --cdr-button-secondary-active-inset,
     var(--cdr-border-neutral-trace)
   );
 
-  // ITEM_DOC: Dark button's background color. Override with --cdr-color-button-dark-surface.
-  --cdr-color-button-dark-surface: var(
-    --cdr-color-button-dark-surface,
+  // ITEM_DOC: Dark button's background color. Override with --cdr-button-dark-surface.
+  --cdr-button-dark-surface: var(
+    --cdr-button-dark-surface,
     var(--cdr-action-surface-neutral-intense)
   );
 
-  // ITEM_DOC: Dark button's text color. Override with --cdr-color-button-dark-text.
-  --cdr-color-button-dark-text: var(
-    --cdr-color-button-dark-text,
-    var(--cdr-action-text-neutral-trace)
-  );
+  // ITEM_DOC: Dark button's text color. Override with --cdr-button-dark-text.
+  --cdr-button-dark-text: var(--cdr-button-dark-text, var(--cdr-action-text-neutral-trace));
 
-  // ITEM_DOC: Dark button's border color. Override with --cdr-color-button-dark-border.
-  --cdr-color-button-dark-border: var(
-    --cdr-color-button-dark-border,
-    var(--cdr-action-border-neutral-bold)
-  );
+  // ITEM_DOC: Dark button's border color. Override with --cdr-button-dark-border.
+  --cdr-button-dark-border: var(--cdr-button-dark-border, var(--cdr-action-border-neutral-bold));
 
-  // ITEM_DOC: Dark button's icon color. Override with --cdr-color-button-dark-icon.
-  --cdr-color-button-dark-icon: var(
-    --cdr-color-button-dark-icon,
-    var(--cdr-action-icon-neutral-trace)
-  );
+  // ITEM_DOC: Dark button's icon color. Override with --cdr-button-dark-icon.
+  --cdr-button-dark-icon: var(--cdr-button-dark-icon, var(--cdr-action-icon-neutral-trace));
 
-  // ITEM_DOC: Dark button's background color on hover. Override with --cdr-color-button-dark-surface-hover.
-  --cdr-color-button-dark-surface-hover: var(
-    --cdr-color-button-dark-surface-hover,
+  // ITEM_DOC: Dark button's background color on hover. Override with --cdr-button-dark-surface-hover.
+  --cdr-button-dark-surface-hover: var(
+    --cdr-button-dark-surface-hover,
     var(--cdr-action-surface-neutral)
   );
 
-  // ITEM_DOC: Dark button's text color on hover. Override with --cdr-color-button-dark-text-hover.
-  --cdr-color-button-dark-text-hover: var(
-    --cdr-color-button-dark-text-hover,
+  // ITEM_DOC: Dark button's text color on hover. Override with --cdr-button-dark-text-hover.
+  --cdr-button-dark-text-hover: var(
+    --cdr-button-dark-text-hover,
     var(--cdr-action-text-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's border color on hover. Override with --cdr-color-button-dark-border-hover.
-  --cdr-color-button-dark-border-hover: var(
-    --cdr-color-button-dark-border-hover,
+  // ITEM_DOC: Dark button's border color on hover. Override with --cdr-button-dark-border-hover.
+  --cdr-button-dark-border-hover: var(
+    --cdr-button-dark-border-hover,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's icon color on hover. Override with --cdr-color-button-dark-icon-hover.
-  --cdr-color-button-dark-icon-hover: var(
-    --cdr-color-button-dark-icon-hover,
+  // ITEM_DOC: Dark button's icon color on hover. Override with --cdr-button-dark-icon-hover.
+  --cdr-button-dark-icon-hover: var(
+    --cdr-button-dark-icon-hover,
     var(--cdr-action-icon-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's background color on focus. Override with --cdr-color-button-dark-surface-focus-visible.
-  --cdr-color-button-dark-surface-focus-visible: var(
-    --cdr-color-button-dark-surface-focus-visible,
+  // ITEM_DOC: Dark button's background color on focus. Override with --cdr-button-dark-surface-focus.
+  --cdr-button-dark-surface-focus: var(
+    --cdr-button-dark-surface-focus,
     var(--cdr-action-surface-neutral)
   );
 
-  // ITEM_DOC: Dark button's text color on focus. Override with --cdr-color-button-dark-text-focus-visible.
-  --cdr-color-button-dark-text-focus-visible: var(
-    --cdr-color-button-dark-text-focus-visible,
+  // ITEM_DOC: Dark button's text color on focus. Override with --cdr-button-dark-text-focus.
+  --cdr-button-dark-text-focus: var(
+    --cdr-button-dark-text-focus,
     var(--cdr-action-text-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's border color on focus. Override with --cdr-color-button-dark-border-focus-visible.
-  --cdr-color-button-dark-border-focus-visible: var(
-    --cdr-color-button-dark-border-focus-visible,
+  // ITEM_DOC: Dark button's border color on focus. Override with --cdr-button-dark-border-focus.
+  --cdr-button-dark-border-focus: var(
+    --cdr-button-dark-border-focus,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's icon color on focus. Override with --cdr-color-button-dark-icon-focus-visible.
-  --cdr-color-button-dark-icon-focus-visible: var(
-    --cdr-color-button-dark-icon-focus-visible,
+  // ITEM_DOC: Dark button's icon color on focus. Override with --cdr-button-dark-icon-focus.
+  --cdr-button-dark-icon-focus: var(
+    --cdr-button-dark-icon-focus,
     var(--cdr-action-icon-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's background color when active. Override with --cdr-color-button-dark-surface-active.
-  --cdr-color-button-dark-surface-active: var(
-    --cdr-color-button-dark-surface-active,
+  // ITEM_DOC: Dark button's background color when active. Override with --cdr-button-dark-surface-active.
+  --cdr-button-dark-surface-active: var(
+    --cdr-button-dark-surface-active,
     var(--cdr-action-surface-neutral-intense)
   );
 
-  // ITEM_DOC: Dark button's text color when active. Override with --cdr-color-button-dark-text-active.
-  --cdr-color-button-dark-text-active: var(
-    --cdr-color-button-dark-text-active,
+  // ITEM_DOC: Dark button's text color when active. Override with --cdr-button-dark-text-active.
+  --cdr-button-dark-text-active: var(
+    --cdr-button-dark-text-active,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Dark button's border color when active. Override with --cdr-color-button-dark-border-active.
-  --cdr-color-button-dark-border-active: var(
-    --cdr-color-button-dark-border-active,
+  // ITEM_DOC: Dark button's border color when active. Override with --cdr-button-dark-border-active.
+  --cdr-button-dark-border-active: var(
+    --cdr-button-dark-border-active,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Dark button's icon color when active. Override with --cdr-color-button-dark-icon-active.
-  --cdr-color-button-dark-icon-active: var(
-    --cdr-color-button-dark-icon-active,
+  // ITEM_DOC: Dark button's icon color when active. Override with --cdr-button-dark-icon-active.
+  --cdr-button-dark-icon-active: var(
+    --cdr-button-dark-icon-active,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Dark button's background color when disabled. Override with --cdr-color-button-dark-surface-disabled.
-  --cdr-color-button-dark-surface-disabled: var(
-    --cdr-color-button-dark-surface-disabled,
+  // ITEM_DOC: Dark button's background color when disabled. Override with --cdr-button-dark-surface-disabled.
+  --cdr-button-dark-surface-disabled: var(
+    --cdr-button-dark-surface-disabled,
     var(--cdr-action-surface-neutral-prominent)
   );
 
-  // ITEM_DOC: Dark button's text color when disabled. Override with --cdr-color-button-dark-text-disabled.
-  --cdr-color-button-dark-text-disabled: var(
-    --cdr-color-button-dark-text-disabled,
+  // ITEM_DOC: Dark button's text color when disabled. Override with --cdr-button-dark-text-disabled.
+  --cdr-button-dark-text-disabled: var(
+    --cdr-button-dark-text-disabled,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Dark button's border color when disabled. Override with --cdr-color-button-dark-border-disabled.
-  --cdr-color-button-dark-border-disabled: var(
-    --cdr-color-button-dark-border-disabled,
+  // ITEM_DOC: Dark button's border color when disabled. Override with --cdr-button-dark-border-disabled.
+  --cdr-button-dark-border-disabled: var(
+    --cdr-button-dark-border-disabled,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Dark button's icon color when disabled. Override with --cdr-color-button-dark-icon-disabled.
-  --cdr-color-button-dark-icon-disabled: var(
-    --cdr-color-button-dark-icon-disabled,
+  // ITEM_DOC: Dark button's icon color when disabled. Override with --cdr-button-dark-icon-disabled.
+  --cdr-button-dark-icon-disabled: var(
+    --cdr-button-dark-icon-disabled,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Dark button's inset border color when active. Override with --cdr-color-button-dark-active-inset.
-  --cdr-color-button-dark-active-inset: var(
-    --cdr-color-button-dark-active-inset,
+  // ITEM_DOC: Dark button's inset border color when active. Override with --cdr-button-dark-active-inset.
+  --cdr-button-dark-active-inset: var(
+    --cdr-button-dark-active-inset,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Sale button's background color. Override with --cdr-color-button-sale-surface.
-  --cdr-color-button-sale-surface: var(
-    --cdr-color-button-sale-surface,
-    var(--cdr-action-surface-sale)
-  );
+  // ITEM_DOC: Sale button's background color. Override with --cdr-button-sale-surface.
+  --cdr-button-sale-surface: var(--cdr-button-sale-surface, var(--cdr-action-surface-sale));
 
-  // ITEM_DOC: Sale button's text color. Override with --cdr-color-button-sale-text.
-  --cdr-color-button-sale-text: var(
-    --cdr-color-button-sale-text,
-    var(--cdr-action-text-neutral-trace)
-  );
+  // ITEM_DOC: Sale button's text color. Override with --cdr-button-sale-text.
+  --cdr-button-sale-text: var(--cdr-button-sale-text, var(--cdr-action-text-neutral-trace));
 
-  // ITEM_DOC: Sale button's border color. Override with --cdr-color-button-sale-border.
-  --cdr-color-button-sale-border: var(
-    --cdr-color-button-sale-border,
-    var(--cdr-action-border-sale)
-  );
+  // ITEM_DOC: Sale button's border color. Override with --cdr-button-sale-border.
+  --cdr-button-sale-border: var(--cdr-button-sale-border, var(--cdr-action-border-sale));
 
-  // ITEM_DOC: Sale button's icon color. Override with --cdr-color-button-sale-icon.
-  --cdr-color-button-sale-icon: var(
-    --cdr-color-button-sale-icon,
-    var(--cdr-action-icon-neutral-trace)
-  );
+  // ITEM_DOC: Sale button's icon color. Override with --cdr-button-sale-icon.
+  --cdr-button-sale-icon: var(--cdr-button-sale-icon, var(--cdr-action-icon-neutral-trace));
 
-  // ITEM_DOC: Sale button's background color on hover. Override with --cdr-color-button-sale-surface-hover.
-  --cdr-color-button-sale-surface-hover: var(
-    --cdr-color-button-sale-surface-hover,
+  // ITEM_DOC: Sale button's background color on hover. Override with --cdr-button-sale-surface-hover.
+  --cdr-button-sale-surface-hover: var(
+    --cdr-button-sale-surface-hover,
     var(--cdr-action-surface-sale-faint)
   );
 
-  // ITEM_DOC: Sale button's text color on hover. Override with --cdr-color-button-sale-text-hover.
-  --cdr-color-button-sale-text-hover: var(
-    --cdr-color-button-sale-text-hover,
-    var(--cdr-action-text-sale)
-  );
+  // ITEM_DOC: Sale button's text color on hover. Override with --cdr-button-sale-text-hover.
+  --cdr-button-sale-text-hover: var(--cdr-button-sale-text-hover, var(--cdr-action-text-sale));
 
-  // ITEM_DOC: Sale button's border color on hover. Override with --cdr-color-button-sale-border-hover.
-  --cdr-color-button-sale-border-hover: var(
-    --cdr-color-button-sale-border-hover,
+  // ITEM_DOC: Sale button's border color on hover. Override with --cdr-button-sale-border-hover.
+  --cdr-button-sale-border-hover: var(
+    --cdr-button-sale-border-hover,
     var(--cdr-action-border-sale)
   );
 
-  // ITEM_DOC: Sale button's icon color on hover. Override with --cdr-color-button-sale-icon-hover.
-  --cdr-color-button-sale-icon-hover: var(
-    --cdr-color-button-sale-icon-hover,
-    var(--cdr-action-icon-sale)
-  );
+  // ITEM_DOC: Sale button's icon color on hover. Override with --cdr-button-sale-icon-hover.
+  --cdr-button-sale-icon-hover: var(--cdr-button-sale-icon-hover, var(--cdr-action-icon-sale));
 
-  // ITEM_DOC: Sale button's background color on focus. Override with --cdr-color-button-sale-surface-focus-visible.
-  --cdr-color-button-sale-surface-focus-visible: var(
-    --cdr-color-button-sale-surface-focus-visible,
+  // ITEM_DOC: Sale button's background color on focus. Override with --cdr-button-sale-surface-focus.
+  --cdr-button-sale-surface-focus: var(
+    --cdr-button-sale-surface-focus,
     var(--cdr-action-surface-sale-faint)
   );
 
-  // ITEM_DOC: Sale button's text color on focus. Override with --cdr-color-button-sale-text-focus-visible.
-  --cdr-color-button-sale-text-focus-visible: var(
-    --cdr-color-button-sale-text-focus-visible,
-    var(--cdr-action-text-sale)
-  );
+  // ITEM_DOC: Sale button's text color on focus. Override with --cdr-button-sale-text-focus.
+  --cdr-button-sale-text-focus: var(--cdr-button-sale-text-focus, var(--cdr-action-text-sale));
 
-  // ITEM_DOC: Sale button's border color on focus. Override with --cdr-color-button-sale-border-focus-visible.
-  --cdr-color-button-sale-border-focus-visible: var(
-    --cdr-color-button-sale-border-focus-visible,
+  // ITEM_DOC: Sale button's border color on focus. Override with --cdr-button-sale-border-focus.
+  --cdr-button-sale-border-focus: var(
+    --cdr-button-sale-border-focus,
     var(--cdr-action-border-sale)
   );
 
-  // ITEM_DOC: Sale button's icon color on focus. Override with --cdr-color-button-sale-icon-focus-visible.
-  --cdr-color-button-sale-icon-focus-visible: var(
-    --cdr-color-button-sale-icon-focus-visible,
-    var(--cdr-action-icon-sale)
-  );
+  // ITEM_DOC: Sale button's icon color on focus. Override with --cdr-button-sale-icon-focus.
+  --cdr-button-sale-icon-focus: var(--cdr-button-sale-icon-focus, var(--cdr-action-icon-sale));
 
-  // ITEM_DOC: Sale button's background color when active. Override with --cdr-color-button-sale-surface-active.
-  --cdr-color-button-sale-surface-active: var(
-    --cdr-color-button-sale-surface-active,
+  // ITEM_DOC: Sale button's background color when active. Override with --cdr-button-sale-surface-active.
+  --cdr-button-sale-surface-active: var(
+    --cdr-button-sale-surface-active,
     var(--cdr-action-surface-sale)
   );
 
-  // ITEM_DOC: Sale button's text color when active. Override with --cdr-color-button-sale-text-active.
-  --cdr-color-button-sale-text-active: var(
-    --cdr-color-button-sale-text-active,
+  // ITEM_DOC: Sale button's text color when active. Override with --cdr-button-sale-text-active.
+  --cdr-button-sale-text-active: var(
+    --cdr-button-sale-text-active,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Sale button's border color when active. Override with --cdr-color-button-sale-border-active.
-  --cdr-color-button-sale-border-active: var(
-    --cdr-color-button-sale-border-active,
+  // ITEM_DOC: Sale button's border color when active. Override with --cdr-button-sale-border-active.
+  --cdr-button-sale-border-active: var(
+    --cdr-button-sale-border-active,
     var(--cdr-action-border-sale)
   );
 
-  // ITEM_DOC: Sale button's icon color when active. Override with --cdr-color-button-sale-icon-active.
-  --cdr-color-button-sale-icon-active: var(
-    --cdr-color-button-sale-icon-active,
+  // ITEM_DOC: Sale button's icon color when active. Override with --cdr-button-sale-icon-active.
+  --cdr-button-sale-icon-active: var(
+    --cdr-button-sale-icon-active,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Sale button's background color when disabled. Override with --cdr-color-button-sale-surface-disabled.
-  --cdr-color-button-sale-surface-disabled: var(
-    --cdr-color-button-sale-surface-disabled,
+  // ITEM_DOC: Sale button's background color when disabled. Override with --cdr-button-sale-surface-disabled.
+  --cdr-button-sale-surface-disabled: var(
+    --cdr-button-sale-surface-disabled,
     var(--cdr-action-surface-neutral-prominent)
   );
 
-  // ITEM_DOC: Sale button's text color when disabled. Override with --cdr-color-button-sale-text-disabled.
-  --cdr-color-button-sale-text-disabled: var(
-    --cdr-color-button-sale-text-disabled,
+  // ITEM_DOC: Sale button's text color when disabled. Override with --cdr-button-sale-text-disabled.
+  --cdr-button-sale-text-disabled: var(
+    --cdr-button-sale-text-disabled,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Sale button's border color when disabled. Override with --cdr-color-button-sale-border-disabled.
-  --cdr-color-button-sale-border-disabled: var(
-    --cdr-color-button-sale-border-disabled,
+  // ITEM_DOC: Sale button's border color when disabled. Override with --cdr-button-sale-border-disabled.
+  --cdr-button-sale-border-disabled: var(
+    --cdr-button-sale-border-disabled,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Sale button's icon color when disabled. Override with --cdr-color-button-sale-icon-disabled.
-  --cdr-color-button-sale-icon-disabled: var(
-    --cdr-color-button-sale-icon-disabled,
+  // ITEM_DOC: Sale button's icon color when disabled. Override with --cdr-button-sale-icon-disabled.
+  --cdr-button-sale-icon-disabled: var(
+    --cdr-button-sale-icon-disabled,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Sale button's inset border color when active. Override with --cdr-color-button-sale-active-inset.
-  --cdr-color-button-sale-active-inset: var(
-    --cdr-color-button-sale-active-inset,
+  // ITEM_DOC: Sale button's inset border color when active. Override with --cdr-button-sale-active-inset.
+  --cdr-button-sale-active-inset: var(
+    --cdr-button-sale-active-inset,
     var(--cdr-border-neutral-trace)
   );
 
-  // ITEM_DOC: Link button's text color. Override with --cdr-color-button-link-text.
-  --cdr-color-button-link-text: var(--cdr-color-button-link-text, var(--cdr-action-text-trigger));
+  // ITEM_DOC: Link button's text color. Override with --cdr-button-link-text.
+  --cdr-button-link-text: var(--cdr-button-link-text, var(--cdr-action-text-trigger));
 
-  // ITEM_DOC: Link button's icon color. Override with --cdr-color-button-link-icon.
-  --cdr-color-button-link-icon: var(--cdr-color-button-link-icon, var(--cdr-action-text-trigger));
+  // ITEM_DOC: Link button's icon color. Override with --cdr-button-link-icon.
+  --cdr-button-link-icon: var(--cdr-button-link-icon, var(--cdr-action-text-trigger));
 
-  // ITEM_DOC: Link button's text color on hover. Override with --cdr-color-button-link-text-hover.
-  --cdr-color-button-link-text-hover: var(
-    --cdr-color-button-link-text-hover,
-    var(--cdr-action-text-trigger)
-  );
+  // ITEM_DOC: Link button's text color on hover. Override with --cdr-button-link-text-hover.
+  --cdr-button-link-text-hover: var(--cdr-button-link-text-hover, var(--cdr-action-text-trigger));
 
-  // ITEM_DOC: Link button's text color on focus. Override with --cdr-color-button-link-text-focus-visible.
-  --cdr-color-button-link-text-focus-visible: var(
-    --cdr-color-button-link-text-focus-visible,
+  // ITEM_DOC: Link button's text color on focus. Override with --cdr-button-link-text-focus.
+  --cdr-button-link-text-focus: var(
+    --cdr-button-link-text-focus,
     var(--cdr-action-text-trigger-bold)
   );
 
-  // ITEM_DOC: Link button's text color when active. Override with --cdr-color-button-link-text-active.
-  --cdr-color-button-link-text-active: var(
-    --cdr-color-button-link-text-active,
+  // ITEM_DOC: Link button's text color when active. Override with --cdr-button-link-text-active.
+  --cdr-button-link-text-active: var(
+    --cdr-button-link-text-active,
     var(--cdr-action-text-trigger-bold)
   );
 
-  // ITEM_DOC: Link button's text color when disabled. Override with --cdr-color-button-link-text-disabled.
-  --cdr-color-button-link-text-disabled: var(
-    --cdr-color-button-link-text-disabled,
+  // ITEM_DOC: Link button's text color when disabled. Override with --cdr-button-link-text-disabled.
+  --cdr-button-link-text-disabled: var(
+    --cdr-button-link-text-disabled,
     var(--cdr-action-text-neutral-subtle)
   );
 
-  // ITEM_DOC: Link button's icon color when disabled. Override with --cdr-color-button-link-icon-disabled.
-  --cdr-color-button-link-icon-disabled: var(
-    --cdr-color-button-link-icon-disabled,
+  // ITEM_DOC: Link button's icon color when disabled. Override with --cdr-button-link-icon-disabled.
+  --cdr-button-link-icon-disabled: var(
+    --cdr-button-link-icon-disabled,
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Link button's background color. Override with --cdr-color-button-link-surface.
-  --cdr-color-button-link-surface: var(--cdr-color-button-link-surface, transparent);
+  // ITEM_DOC: Link button's background color. Override with --cdr-button-link-surface.
+  --cdr-button-link-surface: var(--cdr-button-link-surface, transparent);
 
-  // ITEM_DOC: Icon-only button's icon color. Override with --cdr-color-button-icon-only-icon.
-  --cdr-color-button-icon-only-icon: var(
-    --cdr-color-button-icon-only-icon,
+  // ITEM_DOC: Icon-only button's icon color. Override with --cdr-button-icon-only-icon.
+  --cdr-button-icon-only-icon: var(--cdr-button-icon-only-icon, var(--cdr-action-icon-neutral));
+
+  // ITEM_DOC: Icon-only button's icon color on hover. Override with --cdr-button-icon-only-icon-hover.
+  --cdr-button-icon-only-icon-hover: var(
+    --cdr-button-icon-only-icon-hover,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Icon-only button's icon color on hover. Override with --cdr-color-button-icon-only-icon-hover.
-  --cdr-color-button-icon-only-icon-hover: var(
-    --cdr-color-button-icon-only-icon-hover,
-    var(--cdr-action-icon-neutral)
-  );
-
-  // ITEM_DOC: Icon-only button's border color on focus. Override with --cdr-color-button-icon-only-border-focus-visible.
-  --cdr-color-button-icon-only-border-focus-visible: var(
-    --cdr-color-button-icon-only-border-focus-visible,
+  // ITEM_DOC: Icon-only button's border color on focus. Override with --cdr-button-icon-only-border-focus.
+  --cdr-button-icon-only-border-focus: var(
+    --cdr-button-icon-only-border-focus,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Icon-only button's icon color on focus. Override with --cdr-color-button-icon-only-icon-focus-visible.
-  --cdr-color-button-icon-only-icon-focus-visible: var(
-    --cdr-color-button-icon-only-icon-focus-visible,
+  // ITEM_DOC: Icon-only button's icon color on focus. Override with --cdr-button-icon-only-icon-focus.
+  --cdr-button-icon-only-icon-focus: var(
+    --cdr-button-icon-only-icon-focus,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Icon-only button's border color when active. Override with --cdr-color-button-icon-only-border-active.
-  --cdr-color-button-icon-only-border-active: var(
-    --cdr-color-button-icon-only-border-active,
+  // ITEM_DOC: Icon-only button's border color when active. Override with --cdr-button-icon-only-border-active.
+  --cdr-button-icon-only-border-active: var(
+    --cdr-button-icon-only-border-active,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Icon-only button's icon color when active. Override with --cdr-color-button-icon-only-icon-active.
-  --cdr-color-button-icon-only-icon-active: var(
-    --cdr-color-button-icon-only-icon-active,
+  // ITEM_DOC: Icon-only button's icon color when active. Override with --cdr-button-icon-only-icon-active.
+  --cdr-button-icon-only-icon-active: var(
+    --cdr-button-icon-only-icon-active,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Icon-only button's icon color when disabled. Override with --cdr-color-button-icon-only-icon-disabled.
-  --cdr-color-button-icon-only-icon-disabled: var(
-    --cdr-color-button-icon-only-icon-disabled,
+  // ITEM_DOC: Icon-only button's icon color when disabled. Override with --cdr-button-icon-only-icon-disabled.
+  --cdr-button-icon-only-icon-disabled: var(
+    --cdr-button-icon-only-icon-disabled,
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Button with background's background color. Override with --cdr-color-button-with-background-surface.
-  --cdr-color-button-with-background-surface: var(
-    --cdr-color-button-with-background-surface,
+  // ITEM_DOC: Button with background's background color. Override with --cdr-button-with-background-surface.
+  --cdr-button-with-background-surface: var(
+    --cdr-button-with-background-surface,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Button with background's border color. Override with --cdr-color-button-with-background-border.
-  --cdr-color-button-with-background-border: var(
-    --cdr-color-button-with-background-border,
+  // ITEM_DOC: Button with background's border color. Override with --cdr-button-with-background-border.
+  --cdr-button-with-background-border: var(
+    --cdr-button-with-background-border,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Button with background's icon color. Override with --cdr-color-button-with-background-icon.
-  --cdr-color-button-with-background-icon: var(
-    --cdr-color-button-with-background-icon,
+  // ITEM_DOC: Button with background's icon color. Override with --cdr-button-with-background-icon.
+  --cdr-button-with-background-icon: var(
+    --cdr-button-with-background-icon,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Button with background's background color on hover. Override with --cdr-color-button-with-background-surface-hover.
-  --cdr-color-button-with-background-surface-hover: var(
-    --cdr-color-button-with-background-surface-hover,
+  // ITEM_DOC: Button with background's background color on hover. Override with --cdr-button-with-background-surface-hover.
+  --cdr-button-with-background-surface-hover: var(
+    --cdr-button-with-background-surface-hover,
     var(--cdr-action-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Button with background's border color on hover. Override with --cdr-color-button-with-background-border-hover.
-  --cdr-color-button-with-background-border-hover: var(
-    --cdr-color-button-with-background-border-hover,
+  // ITEM_DOC: Button with background's border color on hover. Override with --cdr-button-with-background-border-hover.
+  --cdr-button-with-background-border-hover: var(
+    --cdr-button-with-background-border-hover,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Button with background's icon color on hover. Override with --cdr-color-button-with-background-icon-hover.
-  --cdr-color-button-with-background-icon-hover: var(
-    --cdr-color-button-with-background-icon-hover,
+  // ITEM_DOC: Button with background's icon color on hover. Override with --cdr-button-with-background-icon-hover.
+  --cdr-button-with-background-icon-hover: var(
+    --cdr-button-with-background-icon-hover,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Button with background's background color on focus. Override with --cdr-color-button-with-background-surface-focus-visible.
-  --cdr-color-button-with-background-surface-focus-visible: var(
-    --cdr-color-button-with-background-surface-focus-visible,
+  // ITEM_DOC: Button with background's background color on focus. Override with --cdr-button-with-background-surface-focus.
+  --cdr-button-with-background-surface-focus: var(
+    --cdr-button-with-background-surface-focus,
     var(--cdr-action-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Button with background's border color on focus. Override with --cdr-color-button-with-background-border-focus-visible.
-  --cdr-color-button-with-background-border-focus-visible: var(
-    --cdr-color-button-with-background-border-focus-visible,
+  // ITEM_DOC: Button with background's border color on focus. Override with --cdr-button-with-background-border-focus.
+  --cdr-button-with-background-border-focus: var(
+    --cdr-button-with-background-border-focus,
     var(--cdr-action-border-neutral-bold)
   );
 
-  // ITEM_DOC: Button with background's icon color on focus. Override with --cdr-color-button-with-background-icon-focus-visible.
-  --cdr-color-button-with-background-icon-focus-visible: var(
-    --cdr-color-button-with-background-icon-focus-visible,
+  // ITEM_DOC: Button with background's icon color on focus. Override with --cdr-button-with-background-icon-focus.
+  --cdr-button-with-background-icon-focus: var(
+    --cdr-button-with-background-icon-focus,
     var(--cdr-action-icon-neutral)
   );
 
-  // ITEM_DOC: Button with background's background color when active. Override with --cdr-color-button-with-background-surface-active.
-  --cdr-color-button-with-background-surface-active: var(
-    --cdr-color-button-with-background-surface-active,
+  // ITEM_DOC: Button with background's background color when active. Override with --cdr-button-with-background-surface-active.
+  --cdr-button-with-background-surface-active: var(
+    --cdr-button-with-background-surface-active,
     var(--cdr-action-surface-neutral-bold)
   );
 
-  // ITEM_DOC: Button with background's text color when active. Override with --cdr-color-button-with-background-text-active.
-  --cdr-color-button-with-background-text-active: var(
-    --cdr-color-button-with-background-text-active,
+  // ITEM_DOC: Button with background's text color when active. Override with --cdr-button-with-background-text-active.
+  --cdr-button-with-background-text-active: var(
+    --cdr-button-with-background-text-active,
     var(--cdr-action-text-neutral-trace)
   );
 
-  // ITEM_DOC: Button with background's border color when active. Override with --cdr-color-button-with-background-border-active.
-  --cdr-color-button-with-background-border-active: var(
-    --cdr-color-button-with-background-border-active,
+  // ITEM_DOC: Button with background's border color when active. Override with --cdr-button-with-background-border-active.
+  --cdr-button-with-background-border-active: var(
+    --cdr-button-with-background-border-active,
     var(--cdr-action-border-neutral)
   );
 
-  // ITEM_DOC: Button with background's icon color when active. Override with --cdr-color-button-with-background-icon-active.
-  --cdr-color-button-with-background-icon-active: var(
-    --cdr-color-button-with-background-icon-active,
+  // ITEM_DOC: Button with background's icon color when active. Override with --cdr-button-with-background-icon-active.
+  --cdr-button-with-background-icon-active: var(
+    --cdr-button-with-background-icon-active,
     var(--cdr-action-icon-neutral-trace)
   );
 
-  // ITEM_DOC: Button with background's background color when disabled. Override with --cdr-color-button-with-background-surface-disabled.
-  --cdr-color-button-with-background-surface-disabled: var(
-    --cdr-color-button-with-background-surface-disabled,
+  // ITEM_DOC: Button with background's background color when disabled. Override with --cdr-button-with-background-surface-disabled.
+  --cdr-button-with-background-surface-disabled: var(
+    --cdr-button-with-background-surface-disabled,
     var(--cdr-action-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Button with background's border color when disabled. Override with --cdr-color-button-with-background-border-disabled.
-  --cdr-color-button-with-background-border-disabled: var(
-    --cdr-color-button-with-background-border-disabled,
+  // ITEM_DOC: Button with background's border color when disabled. Override with --cdr-button-with-background-border-disabled.
+  --cdr-button-with-background-border-disabled: var(
+    --cdr-button-with-background-border-disabled,
     var(--cdr-action-border-neutral-faint)
   );
 
-  // ITEM_DOC: Button with background's icon color when disabled. Override with --cdr-color-button-with-background-icon-disabled.
-  --cdr-color-button-with-background-icon-disabled: var(
-    --cdr-color-button-with-background-icon-disabled,
+  // ITEM_DOC: Button with background's icon color when disabled. Override with --cdr-button-with-background-icon-disabled.
+  --cdr-button-with-background-icon-disabled: var(
+    --cdr-button-with-background-icon-disabled,
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Button with background's inset border color when active. Override with --cdr-color-button-with-background-active-inset.
-  --cdr-color-button-with-background-active-inset: var(
-    --cdr-color-button-with-background-active-inset,
+  // ITEM_DOC: Button with background's inset border color when active. Override with --cdr-button-with-background-active-inset.
+  --cdr-button-with-background-active-inset: var(
+    --cdr-button-with-background-active-inset,
     var(--cdr-border-neutral-trace)
   );
 }

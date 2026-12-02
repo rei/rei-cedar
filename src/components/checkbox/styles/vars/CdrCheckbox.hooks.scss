@@ -6,150 +6,153 @@
 // ============================================================================
 
 .cdr-checkbox {
-  // ITEM_DOC: Default checkbox's background color. Override with --cdr-color-checkbox-surface.
-  --cdr-color-checkbox-surface: var(
-    --cdr-color-checkbox-surface,
+  // ITEM_DOC: Control checkbox's background color. Override with --cdr-checkbox-control-surface.
+  --cdr-checkbox-control-surface: var(
+    --cdr-checkbox-control-surface,
     var(--cdr-control-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Default checkbox's border color. Override with --cdr-color-checkbox-border.
-  --cdr-color-checkbox-border: var(--cdr-color-checkbox-border, var(--cdr-control-border-neutral));
-
-  // ITEM_DOC: Default checkbox's background color on hover. Override with --cdr-color-checkbox-surface-hover.
-  --cdr-color-checkbox-surface-hover: var(
-    --cdr-color-checkbox-surface-hover,
-    var(--cdr-control-surface-neutral-subtle)
-  );
-
-  // ITEM_DOC: Default checkbox's border color on hover. Override with --cdr-color-checkbox-border-hover.
-  --cdr-color-checkbox-border-hover: var(
-    --cdr-color-checkbox-border-hover,
-    var(--cdr-control-border-neutral-intense)
-  );
-
-  // ITEM_DOC: Default checkbox's background color on focus. Override with --cdr-color-checkbox-surface-focus-visible.
-  --cdr-color-checkbox-surface-focus-visible: var(
-    --cdr-color-checkbox-surface-focus-visible,
-    var(--cdr-control-surface-neutral-subtle)
-  );
-
-  // ITEM_DOC: Default checkbox's border color on focus. Override with --cdr-color-checkbox-border-focus-visible.
-  --cdr-color-checkbox-border-focus-visible: var(
-    --cdr-color-checkbox-border-focus-visible,
-    var(--cdr-control-border-neutral-intense)
-  );
-
-  // ITEM_DOC: Default checkbox's background color when active. Override with --cdr-color-checkbox-surface-active.
-  --cdr-color-checkbox-surface-active: var(
-    --cdr-color-checkbox-surface-active,
-    var(--cdr-control-surface-neutral-subtle)
-  );
-
-  // ITEM_DOC: Default checkbox's border color when active. Override with --cdr-color-checkbox-border-active.
-  --cdr-color-checkbox-border-active: var(
-    --cdr-color-checkbox-border-active,
-    var(--cdr-control-border-neutral-intense)
-  );
-
-  // ITEM_DOC: Default checkbox's background color when disabled. Override with --cdr-color-checkbox-surface-disabled.
-  --cdr-color-checkbox-surface-disabled: var(
-    --cdr-color-checkbox-surface-disabled,
-    var(--cdr-control-surface-neutral-faint)
-  );
-
-  // ITEM_DOC: Default checkbox's border color when disabled. Override with --cdr-color-checkbox-border-disabled.
-  --cdr-color-checkbox-border-disabled: var(
-    --cdr-color-checkbox-border-disabled,
-    var(--cdr-control-border-neutral-faint)
-  );
-
-  // ITEM_DOC: Checked checkbox's background color. Override with --cdr-color-checkbox-checked-surface.
-  --cdr-color-checkbox-checked-surface: var(
-    --cdr-color-checkbox-checked-surface,
-    var(--cdr-control-surface-neutral-bold)
-  );
-
-  // ITEM_DOC: Checked checkbox's border color. Override with --cdr-color-checkbox-checked-border.
-  --cdr-color-checkbox-checked-border: var(
-    --cdr-color-checkbox-checked-border,
+  // ITEM_DOC: Control checkbox's border color. Override with --cdr-checkbox-control-border.
+  --cdr-checkbox-control-border: var(
+    --cdr-checkbox-control-border,
     var(--cdr-control-border-neutral)
   );
 
-  // ITEM_DOC: Checked checkbox's icon color. Override with --cdr-color-checkbox-checked-icon.
-  --cdr-color-checkbox-checked-icon: var(
-    --cdr-color-checkbox-checked-icon,
-    var(--cdr-control-icon-neutral-faint)
+  // ITEM_DOC: Control checkbox's background color on hover. Override with --cdr-checkbox-control-surface-hover.
+  --cdr-checkbox-control-surface-hover: var(
+    --cdr-checkbox-control-surface-hover,
+    var(--cdr-control-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Checked checkbox's background color on hover. Override with --cdr-color-checkbox-checked-surface-hover.
-  --cdr-color-checkbox-checked-surface-hover: var(
-    --cdr-color-checkbox-checked-surface-hover,
-    var(--cdr-control-surface-neutral-prominent)
+  // ITEM_DOC: Control checkbox's border color on hover. Override with --cdr-checkbox-control-border-hover.
+  --cdr-checkbox-control-border-hover: var(
+    --cdr-checkbox-control-border-hover,
+    var(--cdr-control-border-neutral-intense)
   );
 
-  // ITEM_DOC: Checked checkbox's border color on hover. Override with --cdr-color-checkbox-checked-border-hover.
-  --cdr-color-checkbox-checked-border-hover: var(
-    --cdr-color-checkbox-checked-border-hover,
-    var(--cdr-control-border-neutral-bold)
+  // ITEM_DOC: Control checkbox's background color on focus. Override with --cdr-checkbox-control-surface-focus.
+  --cdr-checkbox-control-surface-focus: var(
+    --cdr-checkbox-control-surface-focus,
+    var(--cdr-control-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Checked checkbox's icon color on hover. Override with --cdr-color-checkbox-checked-icon-hover.
-  --cdr-color-checkbox-checked-icon-hover: var(
-    --cdr-color-checkbox-checked-icon-hover,
-    var(--cdr-control-icon-neutral-faint)
+  // ITEM_DOC: Control checkbox's border color on focus. Override with --cdr-checkbox-control-border-focus.
+  --cdr-checkbox-control-border-focus: var(
+    --cdr-checkbox-control-border-focus,
+    var(--cdr-control-border-neutral-intense)
   );
 
-  // ITEM_DOC: Checked checkbox's background color on focus. Override with --cdr-color-checkbox-checked-surface-focus-visible.
-  --cdr-color-checkbox-checked-surface-focus-visible: var(
-    --cdr-color-checkbox-checked-surface-focus-visible,
-    var(--cdr-control-surface-neutral-prominent)
+  // ITEM_DOC: Control checkbox's background color when active. Override with --cdr-checkbox-control-surface-active.
+  --cdr-checkbox-control-surface-active: var(
+    --cdr-checkbox-control-surface-active,
+    var(--cdr-control-surface-neutral-subtle)
   );
 
-  // ITEM_DOC: Checked checkbox's border color on focus. Override with --cdr-color-checkbox-checked-border-focus-visible.
-  --cdr-color-checkbox-checked-border-focus-visible: var(
-    --cdr-color-checkbox-checked-border-focus-visible,
-    var(--cdr-control-border-neutral-bold)
+  // ITEM_DOC: Control checkbox's border color when active. Override with --cdr-checkbox-control-border-active.
+  --cdr-checkbox-control-border-active: var(
+    --cdr-checkbox-control-border-active,
+    var(--cdr-control-border-neutral-intense)
   );
 
-  // ITEM_DOC: Checked checkbox's icon color on focus. Override with --cdr-color-checkbox-checked-icon-focus-visible.
-  --cdr-color-checkbox-checked-icon-focus-visible: var(
-    --cdr-color-checkbox-checked-icon-focus-visible,
-    var(--cdr-control-icon-neutral-faint)
+  // ITEM_DOC: Control checkbox's background color when disabled. Override with --cdr-checkbox-control-surface-disabled.
+  --cdr-checkbox-control-surface-disabled: var(
+    --cdr-checkbox-control-surface-disabled,
+    var(--cdr-control-surface-neutral-faint)
   );
 
-  // ITEM_DOC: Checked checkbox's background color when active. Override with --cdr-color-checkbox-checked-surface-active.
-  --cdr-color-checkbox-checked-surface-active: var(
-    --cdr-color-checkbox-checked-surface-active,
-    var(--cdr-control-surface-neutral-prominent)
-  );
-
-  // ITEM_DOC: Checked checkbox's border color when active. Override with --cdr-color-checkbox-checked-border-active.
-  --cdr-color-checkbox-checked-border-active: var(
-    --cdr-color-checkbox-checked-border-active,
-    var(--cdr-control-border-neutral-bold)
-  );
-
-  // ITEM_DOC: Checked checkbox's icon color when active. Override with --cdr-color-checkbox-checked-icon-active.
-  --cdr-color-checkbox-checked-icon-active: var(
-    --cdr-color-checkbox-checked-icon-active,
-    var(--cdr-control-icon-neutral-bold)
-  );
-
-  // ITEM_DOC: Checked checkbox's background color when disabled. Override with --cdr-color-checkbox-checked-surface-disabled.
-  --cdr-color-checkbox-checked-surface-disabled: var(
-    --cdr-color-checkbox-checked-surface-disabled,
-    var(--cdr-control-surface-neutral-prominent)
-  );
-
-  // ITEM_DOC: Checked checkbox's border color when disabled. Override with --cdr-color-checkbox-checked-border-disabled.
-  --cdr-color-checkbox-checked-border-disabled: var(
-    --cdr-color-checkbox-checked-border-disabled,
+  // ITEM_DOC: Control checkbox's border color when disabled. Override with --cdr-checkbox-control-border-disabled.
+  --cdr-checkbox-control-border-disabled: var(
+    --cdr-checkbox-control-border-disabled,
     var(--cdr-control-border-neutral-faint)
   );
 
-  // ITEM_DOC: Checked checkbox's icon color when disabled. Override with --cdr-color-checkbox-checked-icon-disabled.
-  --cdr-color-checkbox-checked-icon-disabled: var(
-    --cdr-color-checkbox-checked-icon-disabled,
+  // ITEM_DOC: Control checkbox's background checked color. Override with --cdr-checkbox-control-surface-checked.
+  --cdr-checkbox-control-surface-checked: var(
+    --cdr-checkbox-control-surface-checked,
+    var(--cdr-control-surface-neutral-bold)
+  );
+
+  // ITEM_DOC: Control checkbox's border checked color. Override with --cdr-checkbox-control-border-checked.
+  --cdr-checkbox-control-border-checked: var(
+    --cdr-checkbox-control-border-checked,
+    var(--cdr-control-border-neutral)
+  );
+
+  // ITEM_DOC: Control checkbox's icon checked color. Override with --cdr-checkbox-control-icon-checked.
+  --cdr-checkbox-control-icon-checked: var(
+    --cdr-checkbox-control-icon-checked,
+    var(--cdr-control-icon-neutral-faint)
+  );
+
+  // ITEM_DOC: Control checkbox's background checked color on hover. Override with --cdr-checkbox-control-surface-checked-hover.
+  --cdr-checkbox-control-surface-checked-hover: var(
+    --cdr-checkbox-control-surface-checked-hover,
+    var(--cdr-control-surface-neutral-prominent)
+  );
+
+  // ITEM_DOC: Control checkbox's border checked color on hover. Override with --cdr-checkbox-control-border-checked-hover.
+  --cdr-checkbox-control-border-checked-hover: var(
+    --cdr-checkbox-control-border-checked-hover,
+    var(--cdr-control-border-neutral-bold)
+  );
+
+  // ITEM_DOC: Control checkbox's icon checked color on hover. Override with --cdr-checkbox-control-icon-checked-hover.
+  --cdr-checkbox-control-icon-checked-hover: var(
+    --cdr-checkbox-control-icon-checked-hover,
+    var(--cdr-control-icon-neutral-faint)
+  );
+
+  // ITEM_DOC: Control checkbox's background checked color on focus. Override with --cdr-checkbox-control-surface-checked-focus.
+  --cdr-checkbox-control-surface-checked-focus: var(
+    --cdr-checkbox-control-surface-checked-focus,
+    var(--cdr-control-surface-neutral-prominent)
+  );
+
+  // ITEM_DOC: Control checkbox's border checked color on focus. Override with --cdr-checkbox-control-border-checked-focus.
+  --cdr-checkbox-control-border-checked-focus: var(
+    --cdr-checkbox-control-border-checked-focus,
+    var(--cdr-control-border-neutral-bold)
+  );
+
+  // ITEM_DOC: Control checkbox's icon checked color on focus. Override with --cdr-checkbox-control-icon-checked-focus.
+  --cdr-checkbox-control-icon-checked-focus: var(
+    --cdr-checkbox-control-icon-checked-focus,
+    var(--cdr-control-icon-neutral-faint)
+  );
+
+  // ITEM_DOC: Control checkbox's background checked color when active. Override with --cdr-checkbox-control-surface-checked-active.
+  --cdr-checkbox-control-surface-checked-active: var(
+    --cdr-checkbox-control-surface-checked-active,
+    var(--cdr-control-surface-neutral-prominent)
+  );
+
+  // ITEM_DOC: Control checkbox's border checked color when active. Override with --cdr-checkbox-control-border-checked-active.
+  --cdr-checkbox-control-border-checked-active: var(
+    --cdr-checkbox-control-border-checked-active,
+    var(--cdr-control-border-neutral-bold)
+  );
+
+  // ITEM_DOC: Control checkbox's icon checked color when active. Override with --cdr-checkbox-control-icon-checked-active.
+  --cdr-checkbox-control-icon-checked-active: var(
+    --cdr-checkbox-control-icon-checked-active,
+    var(--cdr-control-icon-neutral-bold)
+  );
+
+  // ITEM_DOC: Control checkbox's background checked color when disabled. Override with --cdr-checkbox-control-surface-checked-disabled.
+  --cdr-checkbox-control-surface-checked-disabled: var(
+    --cdr-checkbox-control-surface-checked-disabled,
+    var(--cdr-control-surface-neutral-prominent)
+  );
+
+  // ITEM_DOC: Control checkbox's border checked color when disabled. Override with --cdr-checkbox-control-border-checked-disabled.
+  --cdr-checkbox-control-border-checked-disabled: var(
+    --cdr-checkbox-control-border-checked-disabled,
+    var(--cdr-control-border-neutral-faint)
+  );
+
+  // ITEM_DOC: Control checkbox's icon checked color when disabled. Override with --cdr-checkbox-control-icon-checked-disabled.
+  --cdr-checkbox-control-icon-checked-disabled: var(
+    --cdr-checkbox-control-icon-checked-disabled,
     var(--cdr-control-icon-neutral)
   );
 }

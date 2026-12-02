@@ -22,7 +22,7 @@ import { literal, token } from '../../../build/component-tokens/types';
  * trace (#FFFFFF) surfaces.
  *
  * Cutover mode: no `legacy` section. Hooks are generated; the
- * `--cdr-color-select-*` override hooks replace the legacy `--cdr-select-*`
+ * `--cdr-select-*` custom properties replace the legacy `--cdr-select-*`
  * color overrides.
  *
  * To regenerate the SCSS maps from this contract:
@@ -49,17 +49,20 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: '',
       rest: { surface: 'neutral-faint', text: 'neutral-bold', border: 'neutral' },
       'focus-visible': { surface: 'neutral-faint', border: 'neutral-intense' },
       disabled: { surface: 'neutral-faint', text: 'neutral-faint', border: 'neutral-faint' },
     },
     secondary: {
       identity: 'neutral',
+      element: 'secondary',
       rest: { surface: 'neutral-trace' },
       'focus-visible': { surface: 'neutral-trace' },
     },
     error: {
       identity: 'error',
+      element: 'error',
       rest: {
         surface: { fullPath: 'feedback-surface-error-trace' },
         border: { fullPath: 'feedback-border-error' },
@@ -67,11 +70,13 @@ const contract: ComponentTokenContract = {
     },
     prompt: {
       identity: 'neutral',
+      element: 'placeholder',
       rest: { text: 'neutral-prominent' },
       disabled: { text: 'neutral-faint' },
     },
     caret: {
       identity: 'neutral',
+      element: 'caret',
       rest: { icon: 'neutral-intense' },
       disabled: { icon: 'neutral' },
     },

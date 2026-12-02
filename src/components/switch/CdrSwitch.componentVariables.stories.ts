@@ -3,11 +3,11 @@ import CdrSwitch from './CdrSwitch.vue';
 
 /**
  * This is a documentation-only companion to `Components/Switch`. It documents the
- * `--cdr-color-switch-*` and `--cdr-switch-*` CSS custom properties that CdrSwitch
+ * `--cdr-switch-*` custom properties that CdrSwitch
  * exposes, how the cascade resolves a value, and lets you try overrides live.
  */
 const meta: Meta<typeof CdrSwitch> = {
-  title: 'Components/Switch/Component variables',
+  title: 'Components/Switch/Custom properties',
   component: CdrSwitch,
   tags: ['autodocs'],
   parameters: {
@@ -52,28 +52,28 @@ export const Overview: Story = {
   render: () => ({
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>What the variable API is</h2>
+        <h2>What custom properties are</h2>
         <p>
           CdrSwitch is styled through two layers of CSS custom properties:
-          <code>--cdr-color-switch-*</code> color override hooks generated from the token
+          <code>--cdr-switch-*</code> custom properties generated from the token contract
           contract, and <code>--cdr-switch-*</code> base defaults for layout and typography.
           You can re-theme the component by overriding these variables instead of forking
           <code>CdrSwitch.module.scss</code>.
         </p>
         <p>
           Color hooks follow the pattern
-          <code>--cdr-color-switch[-&lt;scope&gt;]-&lt;role&gt;[-&lt;state&gt;]</code>:
+          <code>--cdr-switch-{element}-{property}[-{checked}][-{state}]</code>:
           a role of <code>surface</code> (background), <code>text</code>, <code>border</code>,
           or <code>icon</code> (fill), plus an optional <code>hover</code>,
-          <code>focus-visible</code>, <code>active</code>, or <code>disabled</code> state suffix.
+          <code>focus</code>, <code>active</code>, or <code>disabled</code> state suffix.
           Each one falls back to a Cedar semantic token (two <code>var()</code> levels —
-          e.g. <code>var(--cdr-color-switch-checked-surface, var(--cdr-control-surface-neutral-bold))</code>).
+          e.g. <code>var(--cdr-switch-surface-checked, var(--cdr-control-surface-neutral-bold))</code>).
         </p>
 
         <h2>Resolution order (lowest → highest precedence)</h2>
         <div class="cascade-list">
           <div><span class="step-num">1</span>Cedar semantic color token — the contract's mapped <code>--cdr-control-*</code> value</div>
-          <div><span class="step-num">2</span><code>--cdr-color-switch-*</code> override hook — set it anywhere up the tree to retint the component</div>
+          <div><span class="step-num">2</span><code>--cdr-switch-*</code> custom property — set it anywhere up the tree to retint the component</div>
           <div><span class="step-num">3</span><code>--cdr-switch-*</code> base defaults — layout/typography captured from the contract</div>
           <div><span class="step-num">4</span>Inline style override — anything you set via the <code>style</code> attribute wins over all of the above</div>
         </div>
@@ -122,20 +122,20 @@ export const LivePlayground: Story = {
     computed: {
       overrideStyle(): Record<string, string> {
         const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-color-switch-surface'] = this.surface;
-        if (this.border) style['--cdr-color-switch-border'] = this.border;
-        if (this.iconFill) style['--cdr-color-switch-icon'] = this.iconFill;
-        if (this.checkedSurface) style['--cdr-color-switch-checked-surface'] = this.checkedSurface;
-        if (this.handleSurface) style['--cdr-color-switch-handle-surface'] = this.handleSurface;
-        if (this.handleBorder) style['--cdr-color-switch-handle-border'] = this.handleBorder;
+        if (this.surface) style['--cdr-switch-surface'] = this.surface;
+        if (this.border) style['--cdr-switch-border'] = this.border;
+        if (this.iconFill) style['--cdr-switch-icon'] = this.iconFill;
+        if (this.checkedSurface) style['--cdr-switch-surface-checked'] = this.checkedSurface;
+        if (this.handleSurface) style['--cdr-switch-handle-surface'] = this.handleSurface;
+        if (this.handleBorder) style['--cdr-switch-handle-border'] = this.handleBorder;
         return style;
       },
     },
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>Try overriding the variable API</h2>
+        <h2>Try overriding custom properties</h2>
         <p>
-          These inputs set <code>--cdr-color-switch-*</code> and <code>--cdr-switch-*</code>
+          These inputs set <code>--cdr-switch-*</code> custom properties
           custom properties on a wrapper element — the same mechanism you'd use in app code
           to theme a section or a one-off instance. Leave a field blank to fall back to the
           contract default.
@@ -146,32 +146,32 @@ export const LivePlayground: Story = {
           </div>
           <div class="playground-controls">
             <label>
-              --cdr-color-switch-surface
+              --cdr-switch-surface
               <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
               <span class="hint">track background (unchecked)</span>
             </label>
             <label>
-              --cdr-color-switch-border
+              --cdr-switch-border
               <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
               <span class="hint">track outline</span>
             </label>
             <label>
-              --cdr-color-switch-icon
+              --cdr-switch-icon
               <input type="text" v-model="iconFill" placeholder="e.g. #143528 or revert" />
               <span class="hint">x icon fill (unchecked)</span>
             </label>
             <label>
-              --cdr-color-switch-checked-surface
+              --cdr-switch-surface-checked
               <input type="text" v-model="checkedSurface" placeholder="e.g. #143528 or revert" />
               <span class="hint">track when on</span>
             </label>
             <label>
-              --cdr-color-switch-handle-surface
+              --cdr-switch-handle-surface
               <input type="text" v-model="handleSurface" placeholder="e.g. #143528 or revert" />
               <span class="hint">the sliding thumb</span>
             </label>
             <label>
-              --cdr-color-switch-handle-border
+              --cdr-switch-handle-border
               <input type="text" v-model="handleBorder" placeholder="e.g. #143528 or revert" />
             </label>
           </div>
@@ -211,64 +211,65 @@ function renderTable(headers: string[], rows: VarRow[], showStates: boolean): st
 
 const trackVars: VarRow[] = [
   {
-    name: '--cdr-color-switch-surface',
+    name: '--cdr-switch-surface',
     defaultValue: 'var(--cdr-control-surface-neutral-faint)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
     note: 'Track background, unchecked',
   },
   {
-    name: '--cdr-color-switch-border',
+    name: '--cdr-switch-border',
     defaultValue: 'var(--cdr-control-border-neutral)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
     note: 'Focus reads as the outer ring',
   },
   {
-    name: '--cdr-color-switch-icon',
+    name: '--cdr-switch-icon',
     defaultValue: 'var(--cdr-control-icon-neutral-prominent)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
     note: 'X/check icon fills',
   },
 ];
 
 const checkedVars: VarRow[] = [
   {
-    name: '--cdr-color-switch-checked-surface',
+    name: '--cdr-switch-surface-checked',
     defaultValue: 'var(--cdr-control-surface-neutral-bold)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
     note: 'Track when on',
   },
   {
-    name: '--cdr-color-switch-checked-border-[state]',
+    name: '--cdr-switch-border-checked-[state]',
     defaultValue: 'var(--cdr-control-border-neutral)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
     note: 'No rest variant — exists only with a state suffix',
   },
   {
-    name: '--cdr-color-switch-checked-icon',
+    name: '--cdr-switch-icon-checked',
     defaultValue: 'var(--cdr-control-icon-neutral)',
-    states: ['hover', 'focus-visible'],
+    states: ['hover', 'focus'],
   },
 ];
 
 const handleVars: VarRow[] = [
   {
-    name: '--cdr-color-switch-handle-surface',
+    name: '--cdr-switch-handle-surface',
     defaultValue: 'var(--cdr-control-surface-natural-bold)',
     note: 'The sliding thumb',
   },
   {
-    name: '--cdr-color-switch-handle-border',
+    name: '--cdr-switch-handle-border',
     defaultValue: 'var(--cdr-control-border-neutral)',
     states: ['hover'],
   },
   {
-    name: '--cdr-color-switch-handle-checked-surface',
+    name: '--cdr-switch-handle-surface-checked',
     defaultValue: 'var(--cdr-control-surface-natural-bold)',
   },
   {
-    name: '--cdr-color-switch-handle-checked-border',
-    defaultValue: 'var(--cdr-control-border-neutral-bold)',
-    states: ['hover', 'focus-visible'],
+    name: '--cdr-switch-handle-border-checked-[state]',
+    defaultValue:
+      'var(--cdr-control-border-neutral-bold) / var(--cdr-control-border-neutral-faint)',
+    states: ['hover', 'focus'],
   },
 ];
 

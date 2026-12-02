@@ -6,8 +6,8 @@ import { literal, token } from '../../../build/component-tokens/types';
  *
  * Static text component: no interaction family and no interaction states. Its
  * two color-bearing parts are separate scopes:
- *   summary (default scope) → --cdr-color-caption-text
- *   cite                    → --cdr-color-caption-cite-text
+ *   summary (default scope) → --cdr-caption-text
+ *   cite                    → --cdr-caption-cite-text
  *
  * These hooks replace the retired --cdr-caption-summary-color and
  * --cdr-caption-cite-color overrides. Regenerate with:

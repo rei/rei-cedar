@@ -12,7 +12,7 @@ import { literal, token } from '../../../build/component-tokens/types';
  * collapsing into the unchecked-disabled look.
  *
  * Cutover mode: no `legacy` section. Hooks are generated; the
- * `--cdr-color-checkbox-*` override hooks replace the legacy
+ * `--cdr-checkbox-*` custom properties replace the legacy
  * `--cdr-form-figure-checkbox-*` color overrides.
  *
  * Palette gap: no approved Control border matches the hover outline
@@ -44,6 +44,7 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: 'control',
       rest: { surface: 'neutral-faint', border: 'neutral' },
       hover: { surface: 'neutral-subtle', border: 'neutral-intense' },
       'focus-visible': { surface: 'neutral-subtle', border: 'neutral-intense' },
@@ -52,6 +53,8 @@ const contract: ComponentTokenContract = {
     },
     checked: {
       identity: 'neutral',
+      element: 'control',
+      stateModifier: 'checked',
       rest: { surface: 'neutral-bold', border: 'neutral', icon: 'neutral-faint' },
       hover: {
         surface: 'neutral-prominent',
