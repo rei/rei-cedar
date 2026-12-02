@@ -87,7 +87,6 @@ const contract: ComponentTokenContract = {
     },
     content: {
       identity: 'neutral',
-      element: 'content',
       rest: { text: 'neutral-prominent' },
       extras: { surface: literal('var(--cdr-accordion-content-surface)') },
     },

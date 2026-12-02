@@ -62,33 +62,33 @@ $radio-colors: (
       ),
   ),
   checked: (
-    // ITEM_DOC: Control radio's background checked color. Override with --cdr-radio-control-surface-checked.
+    // ITEM_DOC: Control radio's checked background color. Override with --cdr-radio-control-surface-checked.
     background: var(--cdr-radio-control-surface-checked, var(--cdr-control-surface-neutral-bold)),
-    // ITEM_DOC: Control radio's border checked color. Override with --cdr-radio-control-border-checked.
+    // ITEM_DOC: Control radio's checked border color. Override with --cdr-radio-control-border-checked.
     border: var(--cdr-radio-control-border-checked, var(--cdr-control-border-neutral-bold)),
-    // ITEM_DOC: Control radio's icon checked color. Override with --cdr-radio-control-icon-checked.
+    // ITEM_DOC: Control radio's checked icon color. Override with --cdr-radio-control-icon-checked.
     fill: var(--cdr-radio-control-icon-checked, var(--cdr-control-icon-neutral-trace)),
-    // ITEM_DOC: Control radio's background checked color on hover. Override with --cdr-radio-control-surface-checked-hover.
+    // ITEM_DOC: Control radio's checked background color on hover. Override with --cdr-radio-control-surface-checked-hover.
     background-hover: var(
         --cdr-radio-control-surface-checked-hover,
         var(--cdr-control-surface-neutral-prominent)
       ),
-    // ITEM_DOC: Control radio's border checked color on hover. Override with --cdr-radio-control-border-checked-hover.
+    // ITEM_DOC: Control radio's checked border color on hover. Override with --cdr-radio-control-border-checked-hover.
     border-hover: var(
         --cdr-radio-control-border-checked-hover,
         var(--cdr-control-border-neutral-bold)
       ),
-    // ITEM_DOC: Control radio's background checked color on focus. Override with --cdr-radio-control-surface-checked-focus.
+    // ITEM_DOC: Control radio's checked background color on focus. Override with --cdr-radio-control-surface-checked-focus.
     background-focus-visible: var(
         --cdr-radio-control-surface-checked-focus,
         var(--cdr-control-surface-neutral-prominent)
       ),
-    // ITEM_DOC: Control radio's icon checked color when active. Override with --cdr-radio-control-icon-checked-active.
+    // ITEM_DOC: Control radio's checked icon color when active. Override with --cdr-radio-control-icon-checked-active.
     fill-active: var(
         --cdr-radio-control-icon-checked-active,
         var(--cdr-control-icon-neutral-intense)
       ),
-    // ITEM_DOC: Control radio's icon checked color when disabled. Override with --cdr-radio-control-icon-checked-disabled.
+    // ITEM_DOC: Control radio's checked icon color when disabled. Override with --cdr-radio-control-icon-checked-disabled.
     fill-disabled: var(
         --cdr-radio-control-icon-checked-disabled,
         var(--cdr-control-icon-neutral-faint)

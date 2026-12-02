@@ -50,10 +50,16 @@ token belongs in the migration table, not in the compiled CSS.
 
 ## Component hook surface
 
-- `hooks: true` generates `--cdr-color-<component>[-<scope>]-<role>[-<state>]`.
-- `defaultVariant` omits the scope segment for the default variant.
-- `extras` get their own scope hook and keep the declared token or literal as
-  the fallback.
+- `hooks: true` generates `--cdr-<component>-[<element>-]<property>[-<modifier>][-<state>]`.
+  Property vocabulary is `surface | text | border | icon`; `focus-visible`
+  emits public `focus`.
+- `defaultVariant` omits the element segment for the default variant; a variant
+  sets `element` to override the public segment (`''` targets the component
+  root).
+- `stateModifier` inserts `checked`/`selected` before the interaction state,
+  e.g. `--cdr-checkbox-control-surface-checked-hover`.
+- `extras` get their own property hook and keep the declared token or literal
+  as the fallback.
 - A component with a historical namespace sets `hookPrefix`; link uses
   `--cdr-link`.
 

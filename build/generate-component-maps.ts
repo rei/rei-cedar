@@ -186,8 +186,13 @@ function generateColorVariant(
         contract.hookPrefix,
         stateModifier,
       );
-      const modifierLabel = stateModifier ? ` ${stateModifier}` : '';
-      const description = `${PUBLIC_PROP_LABEL[role] ?? role}${modifierLabel} color${STATE_LABEL[state] ?? ''}`;
+      // When the scope name already prefixes the doc (e.g. "Checked switch's"),
+      // repeating the modifier doubles the word.
+      const modifierLabel =
+        stateModifier && !(element === undefined && variantName === stateModifier)
+          ? `${stateModifier} `
+          : '';
+      const description = `${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
       lines.push(docComment(variantName, contract.component, description, hook, element));
       lines.push(`    ${key}: var(${hook}, var(${semanticProp})),`);
     } else {
@@ -269,8 +274,11 @@ function generateHooksDoc(contract: ComponentTokenContract, sourcePath: string):
         stateModifier,
       );
       const semanticProp = slotVar(contract.interaction, role, value);
-      const modifierLabel = stateModifier ? ` ${stateModifier}` : '';
-      const description = `${docPrefix(variantName, contract.component, element)}${PUBLIC_PROP_LABEL[role] ?? role}${modifierLabel} color${STATE_LABEL[state] ?? ''}`;
+      const modifierLabel =
+        stateModifier && !(element === undefined && variantName === stateModifier)
+          ? `${stateModifier} `
+          : '';
+      const description = `${docPrefix(variantName, contract.component, element)}${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
       pushEntry(hook, `var(${semanticProp})`, description);
     }
 

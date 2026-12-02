@@ -65,13 +65,11 @@ const contract: ComponentTokenContract = {
     },
     secondary: {
       identity: 'neutral',
-      element: 'secondary',
       rest: { surface: 'neutral-trace' },
       'focus-visible': { surface: 'neutral-trace' },
     },
     error: {
       identity: 'error',
-      element: 'error',
       rest: {
         surface: { fullPath: 'feedback-surface-error-trace' },
         border: { fullPath: 'feedback-border-error' },
@@ -79,18 +77,15 @@ const contract: ComponentTokenContract = {
     },
     placeholder: {
       identity: 'neutral',
-      element: 'placeholder',
       rest: { text: 'neutral' },
       disabled: { text: 'neutral-faint' },
     },
     helper: {
       identity: 'neutral',
-      element: 'helper',
       rest: { text: 'neutral' },
     },
     label: {
       identity: 'neutral',
-      element: 'label',
       rest: { border: 'neutral' },
     },
   },

@@ -39,46 +39,46 @@
   // ITEM_DOC: Switch's icon color on focus. Override with --cdr-switch-icon-focus.
   --cdr-switch-icon-focus: var(--cdr-switch-icon-focus, var(--cdr-control-icon-neutral-prominent));
 
-  // ITEM_DOC: Checked switch's background checked color. Override with --cdr-switch-surface-checked.
+  // ITEM_DOC: Checked switch's background color. Override with --cdr-switch-surface-checked.
   --cdr-switch-surface-checked: var(
     --cdr-switch-surface-checked,
     var(--cdr-control-surface-neutral-bold)
   );
 
-  // ITEM_DOC: Checked switch's icon checked color. Override with --cdr-switch-icon-checked.
+  // ITEM_DOC: Checked switch's icon color. Override with --cdr-switch-icon-checked.
   --cdr-switch-icon-checked: var(--cdr-switch-icon-checked, var(--cdr-control-icon-neutral));
 
-  // ITEM_DOC: Checked switch's background checked color on hover. Override with --cdr-switch-surface-checked-hover.
+  // ITEM_DOC: Checked switch's background color on hover. Override with --cdr-switch-surface-checked-hover.
   --cdr-switch-surface-checked-hover: var(
     --cdr-switch-surface-checked-hover,
     var(--cdr-control-surface-neutral-intense)
   );
 
-  // ITEM_DOC: Checked switch's border checked color on hover. Override with --cdr-switch-border-checked-hover.
+  // ITEM_DOC: Checked switch's border color on hover. Override with --cdr-switch-border-checked-hover.
   --cdr-switch-border-checked-hover: var(
     --cdr-switch-border-checked-hover,
     var(--cdr-control-border-neutral)
   );
 
-  // ITEM_DOC: Checked switch's icon checked color on hover. Override with --cdr-switch-icon-checked-hover.
+  // ITEM_DOC: Checked switch's icon color on hover. Override with --cdr-switch-icon-checked-hover.
   --cdr-switch-icon-checked-hover: var(
     --cdr-switch-icon-checked-hover,
     var(--cdr-control-icon-neutral)
   );
 
-  // ITEM_DOC: Checked switch's background checked color on focus. Override with --cdr-switch-surface-checked-focus.
+  // ITEM_DOC: Checked switch's background color on focus. Override with --cdr-switch-surface-checked-focus.
   --cdr-switch-surface-checked-focus: var(
     --cdr-switch-surface-checked-focus,
     var(--cdr-control-surface-neutral-intense)
   );
 
-  // ITEM_DOC: Checked switch's border checked color on focus. Override with --cdr-switch-border-checked-focus.
+  // ITEM_DOC: Checked switch's border color on focus. Override with --cdr-switch-border-checked-focus.
   --cdr-switch-border-checked-focus: var(
     --cdr-switch-border-checked-focus,
     var(--cdr-control-border-neutral)
   );
 
-  // ITEM_DOC: Checked switch's icon checked color on focus. Override with --cdr-switch-icon-checked-focus.
+  // ITEM_DOC: Checked switch's icon color on focus. Override with --cdr-switch-icon-checked-focus.
   --cdr-switch-icon-checked-focus: var(
     --cdr-switch-icon-checked-focus,
     var(--cdr-control-icon-neutral)
@@ -99,19 +99,19 @@
     var(--cdr-control-border-neutral-bold)
   );
 
-  // ITEM_DOC: Handle switch's background checked color. Override with --cdr-switch-handle-surface-checked.
+  // ITEM_DOC: Handle switch's checked background color. Override with --cdr-switch-handle-surface-checked.
   --cdr-switch-handle-surface-checked: var(
     --cdr-switch-handle-surface-checked,
     var(--cdr-control-surface-natural-bold)
   );
 
-  // ITEM_DOC: Handle switch's border checked color on hover. Override with --cdr-switch-handle-border-checked-hover.
+  // ITEM_DOC: Handle switch's checked border color on hover. Override with --cdr-switch-handle-border-checked-hover.
   --cdr-switch-handle-border-checked-hover: var(
     --cdr-switch-handle-border-checked-hover,
     var(--cdr-control-border-neutral-bold)
   );
 
-  // ITEM_DOC: Handle switch's border checked color on focus. Override with --cdr-switch-handle-border-checked-focus.
+  // ITEM_DOC: Handle switch's checked border color on focus. Override with --cdr-switch-handle-border-checked-focus.
   --cdr-switch-handle-border-checked-focus: var(
     --cdr-switch-handle-border-checked-focus,
     var(--cdr-control-border-neutral-faint)
