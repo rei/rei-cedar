@@ -6,18 +6,15 @@
 // ============================================================================
 
 .cdr-card {
-  // ITEM_DOC: Base card's background color. Override with --cdr-color-card-surface.
-  --cdr-color-card-surface: var(--cdr-color-card-surface, var(--cdr-surface-natural));
+  // ITEM_DOC: Card's background color. Override with --cdr-card-surface.
+  --cdr-card-surface: var(--cdr-card-surface, var(--cdr-surface-natural));
 
-  // ITEM_DOC: Base card's text color. Override with --cdr-color-card-text.
-  --cdr-color-card-text: var(--cdr-color-card-text, var(--cdr-text-neutral-prominent));
+  // ITEM_DOC: Card's text color. Override with --cdr-card-text.
+  --cdr-card-text: var(--cdr-card-text, var(--cdr-text-neutral-prominent));
 
-  // ITEM_DOC: Link card's text color. Override with --cdr-color-card-link-text.
-  --cdr-color-card-link-text: var(--cdr-color-card-link-text, var(--cdr-action-text-neutral-bold));
+  // ITEM_DOC: Link card's text color. Override with --cdr-card-link-text.
+  --cdr-card-link-text: var(--cdr-card-link-text, var(--cdr-action-text-neutral-bold));
 
-  // ITEM_DOC: Link card's text color on hover. Override with --cdr-color-card-link-text-hover.
-  --cdr-color-card-link-text-hover: var(
-    --cdr-color-card-link-text-hover,
-    var(--cdr-action-text-trigger)
-  );
+  // ITEM_DOC: Link card's text color on hover. Override with --cdr-card-link-text-hover.
+  --cdr-card-link-text-hover: var(--cdr-card-link-text-hover, var(--cdr-action-text-trigger));
 }

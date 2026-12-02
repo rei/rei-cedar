@@ -6,7 +6,7 @@ import { token } from '../../../build/component-tokens/types';
  *
  * The card link is the primary interactive part, so it uses Action tokens. The
  * surface and base text are static content, so they use Universal tokens via
- * fullPath. Hooks are generated; the `--cdr-color-card-*` override hooks
+ * fullPath. Hooks are generated; the `--cdr-card-*` custom properties
  * replace the legacy `--cdr-card-*` color overrides.
  */
 const contract: ComponentTokenContract = {
@@ -25,6 +25,7 @@ const contract: ComponentTokenContract = {
   variants: {
     base: {
       identity: 'neutral',
+      element: '',
       rest: {
         surface: { fullPath: 'surface-natural' },
         text: { fullPath: 'text-neutral-prominent' },
@@ -32,6 +33,7 @@ const contract: ComponentTokenContract = {
     },
     link: {
       identity: 'neutral',
+      element: 'link',
       rest: { text: 'neutral-bold' },
       hover: { text: 'trigger' },
     },

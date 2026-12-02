@@ -18,7 +18,15 @@
  */
 
 import type { ComponentTokenContract, ContractValue } from '../types';
-import { explicitSlots, hookScope, hookVar, propKey, slotVar } from '../naming';
+import {
+  explicitSlots,
+  hookElement,
+  hookProperty,
+  hookStateModifier,
+  hookVar,
+  propKey,
+  slotVar,
+} from '../naming';
 
 // ============================================================================
 // BREAKPOINTS (from @rei/cdr-tokens)
@@ -123,27 +131,40 @@ function variantRules(cls: string, p: string, contract: ComponentTokenContract):
 
   for (const [variantName, variant] of Object.entries(contract.variants)) {
     const lines: string[] = [];
-    const scope = hookScope(variantName, contract.defaultVariant);
+    const element = hookElement(variantName, variant, contract.defaultVariant);
+    const stateModifier = hookStateModifier(variant);
     lines.push(`${cls}--${variantName} {`);
 
     for (const { state, role, value } of explicitSlots(variant)) {
       const key = propKey(role, state);
       const semVar = slotVar(contract.interaction, role, value);
       const legacyToken = legacy[`${variantName}/${key}`];
-      const hook = hookVar(contract.component, scope, role, state, contract.hookPrefix);
+      const hook = hookVar(
+        contract.component,
+        element,
+        hookProperty(role),
+        state,
+        contract.hookPrefix,
+        stateModifier,
+      );
 
       if (legacyToken) {
-        // Legacy bridge keeps the old component property surface.
         lines.push(`  ${p}-${key}: ${dualValue(semVar, legacyToken)};`);
       } else {
         lines.push(`  ${hook}: ${dualValue(semVar)};`);
       }
     }
 
-    // Extras (e.g. active-inset) become scoped override hooks too.
     if (variant.extras) {
       for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
-        const hook = hookVar(contract.component, scope, extraKey, 'rest', contract.hookPrefix);
+        const hook = hookVar(
+          contract.component,
+          element,
+          extraKey,
+          'rest',
+          contract.hookPrefix,
+          stateModifier,
+        );
         const legacyToken = legacy[`${variantName}/${extraKey}`];
 
         if (extraValue && typeof extraValue === 'object') {

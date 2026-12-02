@@ -33,103 +33,91 @@ $banner-defaults: (
 
 $banner-colors: (
   default: (
-    // ITEM_DOC: Default banner's background color. Override with --cdr-color-banner-surface.
-    background: var(--cdr-color-banner-surface, var(--cdr-feedback-surface-natural-faint)),
-    // ITEM_DOC: Default banner's border color. Override with --cdr-color-banner-border.
-    border: var(--cdr-color-banner-border, var(--cdr-feedback-border-natural)),
-    // ITEM_DOC: Default banner's icon color. Override with --cdr-color-banner-icon.
-    fill: var(--cdr-color-banner-icon, var(--cdr-feedback-border-natural)),
-    // ITEM_DOC: Default banner's outline. Override with --cdr-color-banner-outline.
-    outline: var(--cdr-color-banner-outline, var(--cdr-feedback-border-natural-faint)),
-    // ITEM_DOC: Default banner's icon left surface. Override with --cdr-color-banner-icon-left-surface.
-    icon-left-surface: var(
-        --cdr-color-banner-icon-left-surface,
-        var(--cdr-feedback-surface-natural)
-      ),
-    // ITEM_DOC: Default banner's icon stroke. Override with --cdr-color-banner-icon-stroke.
-    icon-stroke: var(--cdr-color-banner-icon-stroke, var(--cdr-feedback-icon-neutral)),
+    // ITEM_DOC: Banner's background color. Override with --cdr-banner-surface.
+    background: var(--cdr-banner-surface, var(--cdr-feedback-surface-natural-faint)),
+    // ITEM_DOC: Banner's border color. Override with --cdr-banner-border.
+    border: var(--cdr-banner-border, var(--cdr-feedback-border-natural)),
+    // ITEM_DOC: Banner's icon color. Override with --cdr-banner-icon.
+    fill: var(--cdr-banner-icon, var(--cdr-feedback-border-natural)),
+    // ITEM_DOC: Banner's outline. Override with --cdr-banner-outline.
+    outline: var(--cdr-banner-outline, var(--cdr-feedback-border-natural-faint)),
+    // ITEM_DOC: Banner's icon left surface. Override with --cdr-banner-icon-left-surface.
+    icon-left-surface: var(--cdr-banner-icon-left-surface, var(--cdr-feedback-surface-natural)),
+    // ITEM_DOC: Banner's icon stroke. Override with --cdr-banner-icon-stroke.
+    icon-stroke: var(--cdr-banner-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   info: (
-    // ITEM_DOC: Info banner's background color. Override with --cdr-color-banner-info-surface.
-    background: var(--cdr-color-banner-info-surface, var(--cdr-feedback-surface-info-faint)),
-    // ITEM_DOC: Info banner's border color. Override with --cdr-color-banner-info-border.
-    border: var(--cdr-color-banner-info-border, var(--cdr-feedback-border-info)),
-    // ITEM_DOC: Info banner's icon color. Override with --cdr-color-banner-info-icon.
-    fill: var(--cdr-color-banner-info-icon, var(--cdr-feedback-border-info)),
-    // ITEM_DOC: Info banner's outline. Override with --cdr-color-banner-info-outline.
-    outline: var(--cdr-color-banner-info-outline, var(--cdr-feedback-border-info-faint)),
-    // ITEM_DOC: Info banner's icon left surface. Override with --cdr-color-banner-info-icon-left-surface.
-    icon-left-surface: var(
-        --cdr-color-banner-info-icon-left-surface,
-        var(--cdr-feedback-surface-info)
-      ),
-    // ITEM_DOC: Info banner's icon stroke. Override with --cdr-color-banner-info-icon-stroke.
-    icon-stroke: var(--cdr-color-banner-info-icon-stroke, var(--cdr-feedback-icon-neutral)),
+    // ITEM_DOC: Info banner's background color. Override with --cdr-banner-info-surface.
+    background: var(--cdr-banner-info-surface, var(--cdr-feedback-surface-info-faint)),
+    // ITEM_DOC: Info banner's border color. Override with --cdr-banner-info-border.
+    border: var(--cdr-banner-info-border, var(--cdr-feedback-border-info)),
+    // ITEM_DOC: Info banner's icon color. Override with --cdr-banner-info-icon.
+    fill: var(--cdr-banner-info-icon, var(--cdr-feedback-border-info)),
+    // ITEM_DOC: Info banner's outline. Override with --cdr-banner-info-outline.
+    outline: var(--cdr-banner-info-outline, var(--cdr-feedback-border-info-faint)),
+    // ITEM_DOC: Info banner's icon left surface. Override with --cdr-banner-info-icon-left-surface.
+    icon-left-surface: var(--cdr-banner-info-icon-left-surface, var(--cdr-feedback-surface-info)),
+    // ITEM_DOC: Info banner's icon stroke. Override with --cdr-banner-info-icon-stroke.
+    icon-stroke: var(--cdr-banner-info-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   success: (
-    // ITEM_DOC: Success banner's background color. Override with --cdr-color-banner-success-surface.
-    background: var(--cdr-color-banner-success-surface, var(--cdr-feedback-surface-success-faint)),
-    // ITEM_DOC: Success banner's border color. Override with --cdr-color-banner-success-border.
-    border: var(--cdr-color-banner-success-border, var(--cdr-feedback-border-success)),
-    // ITEM_DOC: Success banner's icon color. Override with --cdr-color-banner-success-icon.
-    fill: var(--cdr-color-banner-success-icon, var(--cdr-feedback-border-success)),
-    // ITEM_DOC: Success banner's outline. Override with --cdr-color-banner-success-outline.
-    outline: var(--cdr-color-banner-success-outline, var(--cdr-feedback-border-success-faint)),
-    // ITEM_DOC: Success banner's icon left surface. Override with --cdr-color-banner-success-icon-left-surface.
+    // ITEM_DOC: Success banner's background color. Override with --cdr-banner-success-surface.
+    background: var(--cdr-banner-success-surface, var(--cdr-feedback-surface-success-faint)),
+    // ITEM_DOC: Success banner's border color. Override with --cdr-banner-success-border.
+    border: var(--cdr-banner-success-border, var(--cdr-feedback-border-success)),
+    // ITEM_DOC: Success banner's icon color. Override with --cdr-banner-success-icon.
+    fill: var(--cdr-banner-success-icon, var(--cdr-feedback-border-success)),
+    // ITEM_DOC: Success banner's outline. Override with --cdr-banner-success-outline.
+    outline: var(--cdr-banner-success-outline, var(--cdr-feedback-border-success-faint)),
+    // ITEM_DOC: Success banner's icon left surface. Override with --cdr-banner-success-icon-left-surface.
     icon-left-surface: var(
-        --cdr-color-banner-success-icon-left-surface,
+        --cdr-banner-success-icon-left-surface,
         var(--cdr-feedback-surface-success)
       ),
-    // ITEM_DOC: Success banner's icon stroke. Override with --cdr-color-banner-success-icon-stroke.
-    icon-stroke: var(--cdr-color-banner-success-icon-stroke, var(--cdr-feedback-icon-neutral)),
+    // ITEM_DOC: Success banner's icon stroke. Override with --cdr-banner-success-icon-stroke.
+    icon-stroke: var(--cdr-banner-success-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   warning: (
-    // ITEM_DOC: Warning banner's background color. Override with --cdr-color-banner-warning-surface.
-    background: var(--cdr-color-banner-warning-surface, var(--cdr-feedback-surface-warning-faint)),
-    // ITEM_DOC: Warning banner's border color. Override with --cdr-color-banner-warning-border.
-    border: var(--cdr-color-banner-warning-border, var(--cdr-feedback-border-warning)),
-    // ITEM_DOC: Warning banner's icon color. Override with --cdr-color-banner-warning-icon.
-    fill: var(--cdr-color-banner-warning-icon, var(--cdr-feedback-border-warning)),
-    // ITEM_DOC: Warning banner's outline. Override with --cdr-color-banner-warning-outline.
-    outline: var(--cdr-color-banner-warning-outline, var(--cdr-feedback-border-warning-faint)),
-    // ITEM_DOC: Warning banner's icon left surface. Override with --cdr-color-banner-warning-icon-left-surface.
+    // ITEM_DOC: Warning banner's background color. Override with --cdr-banner-warning-surface.
+    background: var(--cdr-banner-warning-surface, var(--cdr-feedback-surface-warning-faint)),
+    // ITEM_DOC: Warning banner's border color. Override with --cdr-banner-warning-border.
+    border: var(--cdr-banner-warning-border, var(--cdr-feedback-border-warning)),
+    // ITEM_DOC: Warning banner's icon color. Override with --cdr-banner-warning-icon.
+    fill: var(--cdr-banner-warning-icon, var(--cdr-feedback-border-warning)),
+    // ITEM_DOC: Warning banner's outline. Override with --cdr-banner-warning-outline.
+    outline: var(--cdr-banner-warning-outline, var(--cdr-feedback-border-warning-faint)),
+    // ITEM_DOC: Warning banner's icon left surface. Override with --cdr-banner-warning-icon-left-surface.
     icon-left-surface: var(
-        --cdr-color-banner-warning-icon-left-surface,
+        --cdr-banner-warning-icon-left-surface,
         var(--cdr-feedback-surface-warning)
       ),
-    // ITEM_DOC: Warning banner's icon stroke. Override with --cdr-color-banner-warning-icon-stroke.
-    icon-stroke: var(--cdr-color-banner-warning-icon-stroke, var(--cdr-feedback-icon-neutral)),
+    // ITEM_DOC: Warning banner's icon stroke. Override with --cdr-banner-warning-icon-stroke.
+    icon-stroke: var(--cdr-banner-warning-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   error: (
-    // ITEM_DOC: Error banner's background color. Override with --cdr-color-banner-error-surface.
-    background: var(--cdr-color-banner-error-surface, var(--cdr-feedback-surface-error-trace)),
-    // ITEM_DOC: Error banner's border color. Override with --cdr-color-banner-error-border.
-    border: var(--cdr-color-banner-error-border, var(--cdr-feedback-border-error)),
-    // ITEM_DOC: Error banner's icon color. Override with --cdr-color-banner-error-icon.
-    fill: var(--cdr-color-banner-error-icon, var(--cdr-feedback-icon-error)),
-    // ITEM_DOC: Error banner's outline. Override with --cdr-color-banner-error-outline.
-    outline: var(--cdr-color-banner-error-outline, var(--cdr-feedback-border-error-faint)),
-    // ITEM_DOC: Error banner's icon left surface. Override with --cdr-color-banner-error-icon-left-surface.
-    icon-left-surface: var(
-        --cdr-color-banner-error-icon-left-surface,
-        var(--cdr-feedback-surface-error)
-      ),
-    // ITEM_DOC: Error banner's icon stroke. Override with --cdr-color-banner-error-icon-stroke.
-    icon-stroke: var(--cdr-color-banner-error-icon-stroke, var(--cdr-feedback-icon-neutral)),
+    // ITEM_DOC: Error banner's background color. Override with --cdr-banner-error-surface.
+    background: var(--cdr-banner-error-surface, var(--cdr-feedback-surface-error-trace)),
+    // ITEM_DOC: Error banner's border color. Override with --cdr-banner-error-border.
+    border: var(--cdr-banner-error-border, var(--cdr-feedback-border-error)),
+    // ITEM_DOC: Error banner's icon color. Override with --cdr-banner-error-icon.
+    fill: var(--cdr-banner-error-icon, var(--cdr-feedback-icon-error)),
+    // ITEM_DOC: Error banner's outline. Override with --cdr-banner-error-outline.
+    outline: var(--cdr-banner-error-outline, var(--cdr-feedback-border-error-faint)),
+    // ITEM_DOC: Error banner's icon left surface. Override with --cdr-banner-error-icon-left-surface.
+    icon-left-surface: var(--cdr-banner-error-icon-left-surface, var(--cdr-feedback-surface-error)),
+    // ITEM_DOC: Error banner's icon stroke. Override with --cdr-banner-error-icon-stroke.
+    icon-stroke: var(--cdr-banner-error-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   message-body: (
-    // ITEM_DOC: Message body banner's background color. Override with --cdr-color-banner-message-body-surface.
-    background: var(
-        --cdr-color-banner-message-body-surface,
-        var(--cdr-feedback-surface-neutral-trace)
-      ),
+    // ITEM_DOC: Message body banner's background color. Override with --cdr-banner-message-body-surface.
+    background: var(--cdr-banner-message-body-surface, var(--cdr-feedback-surface-neutral-trace)),
   ),
   icon-right: (
-    // ITEM_DOC: Icon right banner's icon color. Override with --cdr-color-banner-icon-right-icon.
-    fill: var(--cdr-color-banner-icon-right-icon, var(--cdr-text-neutral-bold)),
+    // ITEM_DOC: Icon right banner's icon color. Override with --cdr-banner-icon-right-icon.
+    fill: var(--cdr-banner-icon-right-icon, var(--cdr-text-neutral-bold)),
   ),
   info-action: (
-    // ITEM_DOC: Info action banner's icon color. Override with --cdr-color-banner-info-action-icon.
-    fill: var(--cdr-color-banner-info-action-icon, var(--cdr-action-text-trigger)),
+    // ITEM_DOC: Info action banner's icon color. Override with --cdr-banner-info-action-icon.
+    fill: var(--cdr-banner-info-action-icon, var(--cdr-action-text-trigger)),
   ),
 );

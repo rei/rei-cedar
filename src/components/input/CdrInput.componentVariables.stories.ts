@@ -3,11 +3,11 @@ import CdrInput from './CdrInput.vue';
 
 /**
  * This is a documentation-only companion to `Components/Input`. It documents the
- * `--cdr-color-input-*` and `--cdr-input-*` CSS custom properties that CdrInput
+ * `--cdr-input-*` custom properties that CdrInput
  * exposes, how the cascade resolves a value, and lets you try overrides live.
  */
 const meta: Meta<typeof CdrInput> = {
-  title: 'Components/Input/Component variables',
+  title: 'Components/Input/Custom properties',
   component: CdrInput,
   tags: ['autodocs'],
   parameters: {
@@ -52,28 +52,28 @@ export const Overview: Story = {
   render: () => ({
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>What the variable API is</h2>
+        <h2>What custom properties are</h2>
         <p>
           CdrInput is styled through two layers of CSS custom properties:
-          <code>--cdr-color-input-*</code> color override hooks generated from the token
+          <code>--cdr-input-*</code> custom properties generated from the token contract
           contract, and <code>--cdr-input-*</code> base defaults for layout and typography.
           You can re-theme the component by overriding these variables instead of forking
           <code>CdrInput.module.scss</code>.
         </p>
         <p>
           Color hooks follow the pattern
-          <code>--cdr-color-input[-&lt;scope&gt;]-&lt;role&gt;[-&lt;state&gt;]</code>:
+          <code>--cdr-input-{element}-{property}[-{state}]</code>:
           a role of <code>surface</code> (background), <code>text</code>, <code>border</code>,
           or <code>icon</code> (fill), plus an optional <code>hover</code>,
-          <code>focus-visible</code>, <code>active</code>, or <code>disabled</code> state suffix.
+          <code>focus</code>, <code>active</code>, or <code>disabled</code> state suffix.
           Each one falls back to a Cedar semantic token (two <code>var()</code> levels —
-          e.g. <code>var(--cdr-color-input-border-focus-visible, var(--cdr-control-border-neutral-intense))</code>).
+          e.g. <code>var(--cdr-input-border-focus, var(--cdr-control-border-neutral-intense))</code>).
         </p>
 
         <h2>Resolution order (lowest → highest precedence)</h2>
         <div class="cascade-list">
           <div><span class="step-num">1</span>Cedar semantic color token — the contract's mapped <code>--cdr-control-*</code> value</div>
-          <div><span class="step-num">2</span><code>--cdr-color-input-*</code> override hook — set it anywhere up the tree to retint the component</div>
+          <div><span class="step-num">2</span><code>--cdr-input-*</code> custom property — set it anywhere up the tree to retint the component</div>
           <div><span class="step-num">3</span><code>--cdr-input-*</code> base defaults — layout/typography captured from the contract</div>
           <div><span class="step-num">4</span>Inline style override — anything you set via the <code>style</code> attribute wins over all of the above</div>
         </div>
@@ -123,22 +123,21 @@ export const LivePlayground: Story = {
     computed: {
       overrideStyle(): Record<string, string> {
         const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-color-input-surface'] = this.surface;
-        if (this.text) style['--cdr-color-input-text'] = this.text;
-        if (this.border) style['--cdr-color-input-border'] = this.border;
-        if (this.iconFill) style['--cdr-color-input-icon'] = this.iconFill;
-        if (this.errorSurface) style['--cdr-color-input-error-surface'] = this.errorSurface;
-        if (this.placeholderText)
-          style['--cdr-color-input-placeholder-text'] = this.placeholderText;
+        if (this.surface) style['--cdr-input-surface'] = this.surface;
+        if (this.text) style['--cdr-input-text'] = this.text;
+        if (this.border) style['--cdr-input-border'] = this.border;
+        if (this.iconFill) style['--cdr-input-icon'] = this.iconFill;
+        if (this.errorSurface) style['--cdr-input-error-surface'] = this.errorSurface;
+        if (this.placeholderText) style['--cdr-input-placeholder-text'] = this.placeholderText;
         if (this.radius) style['--cdr-input-radius'] = this.radius;
         return style;
       },
     },
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>Try overriding the variable API</h2>
+        <h2>Try overriding custom properties</h2>
         <p>
-          These inputs set <code>--cdr-color-input-*</code> and <code>--cdr-input-*</code>
+          These inputs set <code>--cdr-input-*</code> custom properties
           custom properties on a wrapper element — the same mechanism you'd use in app code
           to theme a section or a one-off instance. Leave a field blank to fall back to the
           contract default.
@@ -149,30 +148,30 @@ export const LivePlayground: Story = {
           </div>
           <div class="playground-controls">
             <label>
-              --cdr-color-input-surface
+              --cdr-input-surface
               <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
               <span class="hint">field background</span>
             </label>
             <label>
-              --cdr-color-input-text
+              --cdr-input-text
               <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
             </label>
             <label>
-              --cdr-color-input-border
+              --cdr-input-border
               <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
               <span class="hint">rendered as the inset box-shadow</span>
             </label>
             <label>
-              --cdr-color-input-icon
+              --cdr-input-icon
               <input type="text" v-model="iconFill" placeholder="e.g. #143528 or revert" />
             </label>
             <label>
-              --cdr-color-input-error-surface
+              --cdr-input-error-surface
               <input type="text" v-model="errorSurface" placeholder="e.g. #143528 or revert" />
               <span class="hint">only visible on --error variant</span>
             </label>
             <label>
-              --cdr-color-input-placeholder-text
+              --cdr-input-placeholder-text
               <input type="text" v-model="placeholderText" placeholder="e.g. #143528 or revert" />
             </label>
             <label>
@@ -217,42 +216,42 @@ function renderTable(headers: string[], rows: VarRow[], showStates: boolean): st
 
 const defaultVars: VarRow[] = [
   {
-    name: '--cdr-color-input-surface',
+    name: '--cdr-input-surface',
     defaultValue: 'var(--cdr-control-surface-neutral-faint)',
-    states: ['focus-visible', 'disabled'],
+    states: ['focus', 'disabled'],
   },
   {
-    name: '--cdr-color-input-text',
+    name: '--cdr-input-text',
     defaultValue: 'var(--cdr-control-text-neutral-bold)',
     states: ['disabled'],
   },
   {
-    name: '--cdr-color-input-border',
+    name: '--cdr-input-border',
     defaultValue: 'var(--cdr-control-border-neutral)',
-    states: ['focus-visible', 'disabled'],
+    states: ['focus', 'disabled'],
     note: 'Rendered as an inset box-shadow ring',
   },
   {
-    name: '--cdr-color-input-icon',
+    name: '--cdr-input-icon',
     defaultValue: 'var(--cdr-control-icon-neutral-prominent)',
-    states: ['focus-visible'],
+    states: ['focus'],
   },
 ];
 
 const variantVars: VarRow[] = [
   {
-    name: '--cdr-color-input-secondary-surface',
+    name: '--cdr-input-secondary-surface',
     defaultValue: 'var(--cdr-control-surface-neutral-trace)',
-    states: ['focus-visible'],
+    states: ['focus'],
     note: 'Used by --secondary variant',
   },
   {
-    name: '--cdr-color-input-error-surface',
+    name: '--cdr-input-error-surface',
     defaultValue: 'var(--cdr-feedback-surface-error-trace)',
     note: 'Used by --error variant',
   },
   {
-    name: '--cdr-color-input-error-border',
+    name: '--cdr-input-error-border',
     defaultValue: 'var(--cdr-feedback-border-error)',
     note: 'Used by --error variant',
   },
@@ -260,17 +259,17 @@ const variantVars: VarRow[] = [
 
 const textVars: VarRow[] = [
   {
-    name: '--cdr-color-input-placeholder-text',
+    name: '--cdr-input-placeholder-text',
     defaultValue: 'var(--cdr-control-text-neutral)',
     states: ['disabled'],
   },
   {
-    name: '--cdr-color-input-helper-text',
+    name: '--cdr-input-helper-text',
     defaultValue: 'var(--cdr-control-text-neutral)',
     note: 'Helper text under the field',
   },
   {
-    name: '--cdr-color-input-label-border',
+    name: '--cdr-input-label-border',
     defaultValue: 'var(--cdr-control-border-neutral)',
     note: 'Divider on adjacent label buttons',
   },

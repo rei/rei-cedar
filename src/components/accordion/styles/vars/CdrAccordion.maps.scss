@@ -60,66 +60,54 @@ $accordion-defaults: (
 
 $accordion-colors: (
   frame: (
-    // ITEM_DOC: Frame accordion's border color. Override with --cdr-color-accordion-frame-border.
-    border: var(--cdr-color-accordion-frame-border, var(--cdr-control-border-neutral-faint)),
+    // ITEM_DOC: Accordion's border color. Override with --cdr-accordion-border.
+    border: var(--cdr-accordion-border, var(--cdr-control-border-neutral-faint)),
   ),
   header: (
-    // ITEM_DOC: Header accordion's text color. Override with --cdr-color-accordion-header-text.
-    text: var(--cdr-color-accordion-header-text, var(--cdr-control-text-neutral-prominent)),
-    // ITEM_DOC: Header accordion's icon color. Override with --cdr-color-accordion-header-icon.
-    fill: var(--cdr-color-accordion-header-icon, var(--cdr-control-icon-neutral-prominent)),
-    // ITEM_DOC: Header accordion's background color on hover. Override with --cdr-color-accordion-header-surface-hover.
+    // ITEM_DOC: Label accordion's text color. Override with --cdr-accordion-label-text.
+    text: var(--cdr-accordion-label-text, var(--cdr-control-text-neutral-prominent)),
+    // ITEM_DOC: Label accordion's icon color. Override with --cdr-accordion-label-icon.
+    fill: var(--cdr-accordion-label-icon, var(--cdr-control-icon-neutral-prominent)),
+    // ITEM_DOC: Label accordion's background color on hover. Override with --cdr-accordion-label-surface-hover.
     background-hover: var(
-        --cdr-color-accordion-header-surface-hover,
+        --cdr-accordion-label-surface-hover,
         var(--cdr-control-surface-neutral-faint)
       ),
-    // ITEM_DOC: Header accordion's text color on hover. Override with --cdr-color-accordion-header-text-hover.
-    text-hover: var(
-        --cdr-color-accordion-header-text-hover,
-        var(--cdr-control-text-neutral-prominent)
-      ),
-    // ITEM_DOC: Header accordion's icon color on hover. Override with --cdr-color-accordion-header-icon-hover.
-    fill-hover: var(
-        --cdr-color-accordion-header-icon-hover,
-        var(--cdr-control-icon-neutral-prominent)
-      ),
-    // ITEM_DOC: Header accordion's background color on focus. Override with --cdr-color-accordion-header-surface-focus-visible.
+    // ITEM_DOC: Label accordion's text color on hover. Override with --cdr-accordion-label-text-hover.
+    text-hover: var(--cdr-accordion-label-text-hover, var(--cdr-control-text-neutral-prominent)),
+    // ITEM_DOC: Label accordion's icon color on hover. Override with --cdr-accordion-label-icon-hover.
+    fill-hover: var(--cdr-accordion-label-icon-hover, var(--cdr-control-icon-neutral-prominent)),
+    // ITEM_DOC: Label accordion's background color on focus. Override with --cdr-accordion-label-surface-focus.
     background-focus-visible: var(
-        --cdr-color-accordion-header-surface-focus-visible,
+        --cdr-accordion-label-surface-focus,
         var(--cdr-control-surface-neutral-faint)
       ),
-    // ITEM_DOC: Header accordion's text color on focus. Override with --cdr-color-accordion-header-text-focus-visible.
+    // ITEM_DOC: Label accordion's text color on focus. Override with --cdr-accordion-label-text-focus.
     text-focus-visible: var(
-        --cdr-color-accordion-header-text-focus-visible,
+        --cdr-accordion-label-text-focus,
         var(--cdr-control-text-neutral-prominent)
       ),
-    // ITEM_DOC: Header accordion's icon color on focus. Override with --cdr-color-accordion-header-icon-focus-visible.
+    // ITEM_DOC: Label accordion's icon color on focus. Override with --cdr-accordion-label-icon-focus.
     fill-focus-visible: var(
-        --cdr-color-accordion-header-icon-focus-visible,
+        --cdr-accordion-label-icon-focus,
         var(--cdr-control-icon-neutral-prominent)
       ),
-    // ITEM_DOC: Header accordion's background color when active. Override with --cdr-color-accordion-header-surface-active.
+    // ITEM_DOC: Label accordion's background color when active. Override with --cdr-accordion-label-surface-active.
     background-active: var(
-        --cdr-color-accordion-header-surface-active,
+        --cdr-accordion-label-surface-active,
         var(--cdr-control-surface-neutral-faint)
       ),
-    // ITEM_DOC: Header accordion's text color when active. Override with --cdr-color-accordion-header-text-active.
-    text-active: var(
-        --cdr-color-accordion-header-text-active,
-        var(--cdr-control-text-neutral-prominent)
-      ),
-    // ITEM_DOC: Header accordion's icon color when active. Override with --cdr-color-accordion-header-icon-active.
-    fill-active: var(
-        --cdr-color-accordion-header-icon-active,
-        var(--cdr-control-icon-neutral-prominent)
-      ),
-    // ITEM_DOC: Header accordion's background color. Override with --cdr-color-accordion-header-surface.
-    surface: var(--cdr-color-accordion-header-surface, var(--cdr-accordion-header-surface)),
+    // ITEM_DOC: Label accordion's text color when active. Override with --cdr-accordion-label-text-active.
+    text-active: var(--cdr-accordion-label-text-active, var(--cdr-control-text-neutral-prominent)),
+    // ITEM_DOC: Label accordion's icon color when active. Override with --cdr-accordion-label-icon-active.
+    fill-active: var(--cdr-accordion-label-icon-active, var(--cdr-control-icon-neutral-prominent)),
+    // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
+    surface: var(--cdr-accordion-label-surface, var(--cdr-accordion-header-surface)),
   ),
   content: (
-    // ITEM_DOC: Content accordion's text color. Override with --cdr-color-accordion-content-text.
-    text: var(--cdr-color-accordion-content-text, var(--cdr-control-text-neutral-prominent)),
-    // ITEM_DOC: Content accordion's background color. Override with --cdr-color-accordion-content-surface.
-    surface: var(--cdr-color-accordion-content-surface, var(--cdr-accordion-content-surface)),
+    // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
+    text: var(--cdr-accordion-content-text, var(--cdr-control-text-neutral-prominent)),
+    // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
+    surface: var(--cdr-accordion-content-surface, var(--cdr-accordion-content-surface)),
   ),
 );

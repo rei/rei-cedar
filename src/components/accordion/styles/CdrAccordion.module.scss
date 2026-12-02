@@ -4,7 +4,7 @@
 @use './CdrAccordionGroup.module';
 @use './vars/CdrAccordion.maps' as maps;
 
-// Map entries already carry the generated --cdr-color-accordion-header-*
+// Map entries already carry the generated --cdr-accordion-label-*
 // override hooks, so state declarations read them directly.
 @mixin _accordion-header-state-colors($state, $background-key, $text-key, $icon-key) {
   background-color: map.get(maps.$accordion-colors, header, $background-key);

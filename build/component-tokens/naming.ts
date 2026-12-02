@@ -1,26 +1,43 @@
 /**
  * Shared naming + resolution for component token contracts.
  *
- * Single source of truth for how a contract's role × state matrix becomes
- * CSS custom property names. Previously duplicated (with drift) across
- * generate-component-maps.ts and families/action.ts.
+ * Public custom property shape:
+ *   --cdr-{component}-{element}-{property}[-{state}]
  *
- * Shipped semantic token grammar (@rei/cdr-tokens >= 15.0.0-alpha.4; see
- * .agents/skills/semantic-token-migration/references/semantic-colors.json):
+ * - {element} is omitted when the property targets the component root/primary
+ *   target and there is no independent element to style.
+ * - property uses Option A vocabulary: surface, text, border, icon.
+ * - checked/selected modifier comes before interaction state:
+ *   element-property-checked-hover.
+ * - focus-visible maps to public `focus` unless a contract opts into a
+ *   different public state name.
+ *
+ * Semantic token grammar remains separate:
  *   --cdr-[<interaction>-]<role>-<identity>[-<expression>]
- * Semantic foundations do not carry a `color-` segment. `icon` is its own
- * role family (e.g. --cdr-action-icon-neutral, not text). Component override
- * hooks remain in the separate --cdr-color-<component>-* namespace.
  */
 
-import type { ColorRole, ColorSlotValue, InteractionState, VariantContract } from './types';
+import type {
+  ColorRole,
+  ColorSlotValue,
+  HookStateModifier,
+  InteractionState,
+  VariantContract,
+} from './types';
 
-/** Component property name for each role (surface→background, icon→fill, …). */
+/** Component property name for each role in generated SCSS maps (internal keys). */
 export const PROP_NAME: Record<ColorRole, string> = {
   surface: 'background',
   text: 'text',
   border: 'border',
   icon: 'fill',
+};
+
+/** Public property segment for each role. */
+export const PUBLIC_PROP_NAME: Record<ColorRole, string> = {
+  surface: 'surface',
+  text: 'text',
+  border: 'border',
+  icon: 'icon',
 };
 
 /** Component property name for a given role + state (rest = bare name). */
@@ -84,34 +101,56 @@ export function mapSlug(component: string): string {
   return component.replace(/^cdr-/, '');
 }
 
-/**
- * Resolve the scope segment used in a public override hook. The contract's
- * default variant omits the segment ('primary' → --cdr-color-button-surface),
- * every other scope includes it ('secondary' → --cdr-color-button-secondary-surface).
- */
-export function hookScope(
-  scopeName: string,
-  defaultVariant: string | undefined,
-): string | undefined {
-  return defaultVariant !== undefined && scopeName === defaultVariant ? undefined : scopeName;
+export function hookComponent(component: string): string {
+  return component.replace(/^cdr-/, '');
 }
 
 /**
- * Public override hook for one color entry:
- *   --cdr-color-<component>[-<scope>]-<segment>[-<state>]
- * `segment` is the role for role × state slots, or the extra property name
- * (e.g. `active-inset`) for extras.
+ * Resolve the public element for a scope. The contract's default variant may
+ * omit the element segment; non-default scopes map to their declared element
+ * name, or the scope name when no explicit element is declared.
+ */
+export function hookElement(
+  scopeName: string,
+  variant: VariantContract,
+  defaultVariant: string | undefined,
+): string | undefined {
+  if (variant.element !== undefined) return variant.element || undefined;
+  return defaultVariant !== undefined && scopeName === defaultVariant ? undefined : scopeName;
+}
+
+export function hookStateModifier(variant: VariantContract): HookStateModifier | undefined {
+  return variant.stateModifier;
+}
+
+export function publicStateName(state: InteractionState): string | undefined {
+  if (state === 'rest') return undefined;
+  if (state === 'focus-visible') return 'focus';
+  return state;
+}
+
+/**
+ * Public custom property for one color/extra entry:
+ *   --cdr-{component}-{element}-{property}[-{modifier}][-{state}]
  */
 export function hookVar(
   component: string,
-  scope: string | undefined,
-  segment: string,
+  element: string | undefined,
+  property: string,
   state: InteractionState,
   hookPrefix?: string,
+  stateModifier?: HookStateModifier,
 ): string {
-  const parts = hookPrefix ? [hookPrefix] : ['--cdr-color', component.replace(/^cdr-/, '')];
-  if (scope) parts.push(scope);
-  parts.push(segment);
-  if (state !== 'rest') parts.push(state);
+  const parts = hookPrefix ? [hookPrefix] : [`--cdr-${hookComponent(component)}`];
+  if (element) parts.push(element);
+  parts.push(property);
+  if (stateModifier) parts.push(stateModifier);
+  const publicState = publicStateName(state);
+  if (publicState) parts.push(publicState);
   return parts.join('-');
+}
+
+/** Public property name for role-based entries. */
+export function hookProperty(role: ColorRole): string {
+  return PUBLIC_PROP_NAME[role];
 }
