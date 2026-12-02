@@ -27,7 +27,7 @@ const docStyles = `
     .var-api-page h2 { font-size: 20px; margin: 32px 0 12px; }
     .var-api-page h2:first-child { margin-top: 0; }
     .var-api-page p { font-size: 14px; line-height: 1.6; color: #4b4a48; margin: 0 0 12px; }
-    .var-api-page code { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f0ed; padding: 1px 5px; border-radius: 3px; }
+    .var-api-page code { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f0ed; padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
     .cascade-list { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #1b1a19; color: #f1f0ed; padding: 16px 20px; border-radius: 8px; line-height: 1.9; margin: 0 0 16px; }
     .cascade-list .step-num { color: #9fd4a3; margin-right: 8px; }
     .var-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13px; }
