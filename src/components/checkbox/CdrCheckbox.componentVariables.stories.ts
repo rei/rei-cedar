@@ -55,7 +55,7 @@ export const Overview: Story = {
         <h2>What custom properties are</h2>
         <p>
           CdrCheckbox is styled through two layers of CSS custom properties:
-          <code>--cdr-checkbox-*</code> custom properties generated from the token contract
+          <code>--cdr-checkbox-*</code> custom properties generated from the token
           contract, and <code>--cdr-checkbox-*</code> base defaults for layout and typography.
           You can re-theme the component by overriding these variables instead of forking
           <code>CdrCheckbox.module.scss</code>.

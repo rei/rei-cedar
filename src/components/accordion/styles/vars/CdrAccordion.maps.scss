@@ -21,7 +21,6 @@ $accordion-defaults: (
   button-justify-content: space-between,
   button-position: relative,
   button-padding: tokens.$cdr-space-inset-one-x,
-  header-surface: transparent,
   button-text-align: left,
   button-width: 100%,
   label-margin-bottom: 0,
@@ -44,7 +43,6 @@ $accordion-defaults: (
   content-fade-duration: tokens.$cdr-duration-1-x,
   content-fade-timing: linear,
   content-opacity: 0,
-  content-surface: transparent,
   compact-button-padding: tokens.$cdr-space-inset-three-quarter-x,
   compact-content-padding-top: tokens.$cdr-space-quarter-x,
   compact-content-padding-inline: tokens.$cdr-space-three-quarter-x,
@@ -102,12 +100,12 @@ $accordion-colors: (
     // ITEM_DOC: Label accordion's icon color when active. Override with --cdr-accordion-label-icon-active.
     fill-active: var(--cdr-accordion-label-icon-active, var(--cdr-control-icon-neutral-prominent)),
     // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
-    surface: var(--cdr-accordion-label-surface, var(--cdr-accordion-header-surface)),
+    surface: var(--cdr-accordion-label-surface, transparent),
   ),
   content: (
     // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
     text: var(--cdr-accordion-content-text, var(--cdr-control-text-neutral-prominent)),
     // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
-    surface: var(--cdr-accordion-content-surface, var(--cdr-accordion-content-surface)),
+    surface: var(--cdr-accordion-content-surface, transparent),
   ),
 );

@@ -76,10 +76,7 @@
   );
 
   // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
-  --cdr-accordion-label-surface: var(
-    --cdr-accordion-label-surface,
-    var(--cdr-accordion-header-surface)
-  );
+  --cdr-accordion-label-surface: var(--cdr-accordion-label-surface, transparent);
 
   // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
   --cdr-accordion-content-text: var(
@@ -88,8 +85,5 @@
   );
 
   // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
-  --cdr-accordion-content-surface: var(
-    --cdr-accordion-content-surface,
-    var(--cdr-accordion-content-surface)
-  );
+  --cdr-accordion-content-surface: var(--cdr-accordion-content-surface, transparent);
 }

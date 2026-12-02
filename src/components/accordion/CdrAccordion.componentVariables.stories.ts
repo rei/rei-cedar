@@ -55,7 +55,7 @@ export const Overview: Story = {
         <h2>What custom properties are</h2>
         <p>
           CdrAccordion is styled through two layers of CSS custom properties:
-          <code>--cdr-accordion-*</code> custom properties generated from the token contract
+          <code>--cdr-accordion-*</code> custom properties generated from the token
           contract, and <code>--cdr-accordion-*</code> base defaults for layout and typography.
           You can re-theme the component by overriding these variables instead of forking
           <code>CdrAccordion.module.scss</code>.
@@ -214,7 +214,7 @@ function renderTable(headers: string[], rows: VarRow[], showStates: boolean): st
 const headerVars: VarRow[] = [
   {
     name: '--cdr-accordion-label-surface',
-    defaultValue: 'var(--cdr-accordion-header-surface) → transparent',
+    defaultValue: 'transparent',
     states: ['hover', 'focus', 'active'],
     note: 'States resolve to control-surface values',
   },
@@ -242,7 +242,7 @@ const frameVars: VarRow[] = [
 const contentVars: VarRow[] = [
   {
     name: '--cdr-accordion-content-surface',
-    defaultValue: 'var(--cdr-accordion-content-surface) → transparent',
+    defaultValue: 'transparent',
   },
   {
     name: '--cdr-accordion-content-text',
