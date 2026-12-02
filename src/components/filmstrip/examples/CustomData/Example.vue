@@ -1,42 +1,19 @@
 <template>
   <CdrFilmstrip
     class="custom-data-filmstrip"
-    :model="customModelData"
-    :adapter="customAdapter"
-    @frame-click="onFrameClick"
-    @arrow-click="onArrowClick"
+    :model="customModel"
+    :adapter="adapter"
   />
 </template>
 
 <script setup lang="ts">
 import CdrFilmstrip from '../../CdrFilmstrip.vue';
-import type { CdrFilmstripAdapter, CdrFilmstripConfig, CdrFilmstripFrame } from '../../interfaces';
-import FrameComponent from './CustomFrame.vue';
+import { adapter } from './adapter';
+import type { CustomModel } from './types';
 
-// Custom model - this represents your application's data structure
-interface CustomItem {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  category: string;
-}
-
-interface CustomModel {
-  items: CustomItem[];
-  framesVisible: number;
-}
-
-// Custom frame props - what your frame component needs
-interface CustomFrameProps {
-  title: string;
-  description: string;
-  imageUrl: string;
-  category: string;
-}
-
-// Example custom data - replace this with your actual data
-const customModelData: CustomModel = {
+// Replace this with your actual data. The adapter in `adapter.ts` is the only
+// place that knows how to translate it into filmstrip frames.
+const customModel: CustomModel = {
   items: [
     {
       id: '1',
@@ -75,47 +52,6 @@ const customModelData: CustomModel = {
     },
   ],
   framesVisible: 3,
-};
-
-// The adapter translates your custom model into frame components
-const customAdapter: CdrFilmstripAdapter<CustomFrameProps, CustomModel> = (model) => {
-  const { items = [], framesVisible = 3 } = model;
-
-  // Map your data items to frame components
-  const frames: CdrFilmstripFrame<CustomFrameProps>[] = items.map((item) => ({
-    key: item.id,
-    props: {
-      title: item.title,
-      description: item.description,
-      imageUrl: item.imageUrl,
-      category: item.category,
-    },
-  }));
-
-  // Return the filmstrip configuration
-  return {
-    component: FrameComponent,
-    frames,
-    filmstripId: 'custom-data-example',
-    description: 'Custom data example',
-    framesGap: 24, // Gap between frames in pixels
-    responsiveFrames: {
-      xs: 1, // Show 1 frame on extra small screens
-      sm: 2, // Show 2 frames on small screens
-      md: 2, // Show 2 frames on medium screens
-      lg: framesVisible, // Show configured number on large screens
-    },
-    focusSelector: '[data-focus]', // Element to focus when frame is activated
-  } satisfies CdrFilmstripConfig<CustomFrameProps, CustomModel>;
-};
-
-// Event handlers
-const onFrameClick = (payload?: unknown) => {
-  console.log('Frame clicked:', payload);
-};
-
-const onArrowClick = (payload?: unknown) => {
-  console.log('Arrow clicked:', payload);
 };
 </script>
 

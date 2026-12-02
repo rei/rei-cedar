@@ -6,6 +6,9 @@ import CdrFilmstripEngine from '../CdrFilmstripEngine.vue';
 import BasePicture from '../examples/Lifestyle/BasePicture.vue';
 import LifestyleFrame from '../examples/Lifestyle/LifestyleFrame.vue';
 import { adapter as productAdapter } from '../examples/ProductRecommendation/adapter';
+import { adapter as customAdapter } from '../examples/CustomData/adapter';
+import CustomFrame from '../examples/CustomData/CustomFrame.vue';
+import type { CustomModel } from '../examples/CustomData/types';
 import type { ImageObject, Lifestyle } from '../examples/Lifestyle';
 import type { ProductRecommendation } from '../examples/ProductRecommendation';
 import { CdrFilmstripEventKey } from '../../../types/symbols';
@@ -14,6 +17,7 @@ describe('filmstrip example adapters', () => {
   it('types source models separately from frame props', () => {
     expectTypeOf(lifestyleAdapter).parameter(0).toEqualTypeOf<Partial<Lifestyle>>();
     expectTypeOf(productAdapter).parameter(0).toEqualTypeOf<Partial<ProductRecommendation>>();
+    expectTypeOf(customAdapter).parameter(0).toEqualTypeOf<Partial<CustomModel>>();
   });
 
   it('maps lifestyle frames and applies layout defaults', () => {
@@ -82,6 +86,37 @@ describe('filmstrip example adapters', () => {
     expect(config.frames).toEqual([{ key: 'product-frame-0', props: item }]);
   });
 
+  it('maps custom data frames and selects the custom frame component', () => {
+    const item = {
+      category: 'Shelter',
+      description: '3-person, 4-season tent',
+      id: 'tent-1',
+      imageUrl: '/tent.jpg',
+      title: 'Tent',
+    };
+
+    const config = customAdapter({ items: [item], framesVisible: 5 });
+
+    expect(config).toMatchObject({
+      component: CustomFrame,
+      description: 'Custom data example',
+      filmstripId: 'custom-data-example',
+      focusSelector: '[data-focus]',
+      responsiveFrames: { xs: 1, sm: 2, md: 2, lg: 5 },
+    });
+    expect(config.frames).toEqual([
+      {
+        key: 'custom-data-frame-tent-1',
+        props: {
+          category: 'Shelter',
+          description: '3-person, 4-season tent',
+          imageUrl: '/tent.jpg',
+          title: 'Tent',
+        },
+      },
+    ]);
+  });
+
   it('uses safe defaults for invalid frame collections', () => {
     expect(lifestyleAdapter({ frames: null as unknown as Lifestyle['frames'] }).frames).toEqual([]);
     expect(
@@ -90,6 +125,7 @@ describe('filmstrip example adapters', () => {
       }).frames,
     ).toEqual([]);
     expect(productAdapter({}).filmstripId).toBe('product-unknown');
+    expect(customAdapter({ items: null as unknown as CustomModel['items'] }).frames).toEqual([]);
   });
 });
 
@@ -111,6 +147,22 @@ describe('lifestyle frame focus', () => {
 
     expect(wrapper.attributes('tabindex')).toBeUndefined();
     expect(wrapper.find('[data-focus]').attributes('tabindex')).toBe('0');
+  });
+});
+
+describe('custom data frame focus', () => {
+  it('exposes a focusable target for the filmstrip focus selector', () => {
+    const wrapper = mount(CustomFrame, {
+      props: {
+        category: 'Shelter',
+        description: '3-person, 4-season tent',
+        imageUrl: '/tent.jpg',
+        title: 'Tent',
+      },
+    });
+
+    expect(wrapper.attributes('data-focus')).toBe('true');
+    expect(wrapper.attributes('tabindex')).toBe('0');
   });
 });
 
