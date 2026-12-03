@@ -172,11 +172,17 @@ const baseDefaults: VarRow[] = [
   { name: '--cdr-accordion-button-padding', defaultValue: 'cdr-space-inset-one-x' },
   { name: '--cdr-accordion-icon-margin-left', defaultValue: 'cdr-space-one-x' },
   { name: '--cdr-accordion-icon-transition-duration', defaultValue: 'cdr-duration-3-x' },
-  { name: '--cdr-accordion-content-container-transition-duration', defaultValue: 'cdr-duration-3-x' },
+  {
+    name: '--cdr-accordion-content-container-transition-duration',
+    defaultValue: 'cdr-duration-3-x',
+  },
   { name: '--cdr-accordion-content-padding-top', defaultValue: 'cdr-space-half-x' },
   { name: '--cdr-accordion-content-padding-inline', defaultValue: 'cdr-space-one-x' },
   { name: '--cdr-accordion-content-padding-bottom', defaultValue: 'cdr-space-one-x' },
-  { name: '--cdr-accordion-compact-button-padding', defaultValue: 'cdr-space-inset-three-quarter-x' },
+  {
+    name: '--cdr-accordion-compact-button-padding',
+    defaultValue: 'cdr-space-inset-three-quarter-x',
+  },
   { name: '--cdr-accordion-border-aligned-margin-inline', defaultValue: 'cdr-space-inset-one-x' },
 ];
 
