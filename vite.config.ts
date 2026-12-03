@@ -56,6 +56,7 @@ export default defineConfig({
     exclude: [
       ...configDefaults.exclude,
       '**/test/playwright',
+      '**/test/storybook-filmstrip',
       '**/test/storybook-foundations',
       '**/test/storybook-guides',
       '**/templates/__tests__',

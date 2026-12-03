@@ -36,6 +36,8 @@ export const adapter: CdrFilmstripAdapter<CustomFrameProps, CustomModel> = (mode
       md: 2,
       lg: framesVisible,
     },
-    focusSelector: '[data-focus]',
+    // No focusSelector here: these frames are static content with no primary
+    // action. Set focusSelector (and mark the action) only when frames contain
+    // interactive elements — see the Keyboard focus story.
   } satisfies CdrFilmstripConfig<CustomFrameProps, CustomModel>;
 };

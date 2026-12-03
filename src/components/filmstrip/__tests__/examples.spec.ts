@@ -8,6 +8,7 @@ import LifestyleFrame from '../examples/Lifestyle/LifestyleFrame.vue';
 import { adapter as productAdapter } from '../examples/ProductRecommendation/adapter';
 import { adapter as customAdapter } from '../examples/CustomData/adapter';
 import CustomFrame from '../examples/CustomData/CustomFrame.vue';
+import FocusFrame from '../examples/States/FocusFrame.vue';
 import type { CustomModel } from '../examples/CustomData/types';
 import type { ImageObject, Lifestyle } from '../examples/Lifestyle';
 import type { ProductRecommendation } from '../examples/ProductRecommendation';
@@ -101,7 +102,6 @@ describe('filmstrip example adapters', () => {
       component: CustomFrame,
       description: 'Custom data example',
       filmstripId: 'custom-data-example',
-      focusSelector: '[data-focus]',
       responsiveFrames: { xs: 1, sm: 2, md: 2, lg: 5 },
     });
     expect(config.frames).toEqual([
@@ -151,7 +151,7 @@ describe('lifestyle frame focus', () => {
 });
 
 describe('custom data frame focus', () => {
-  it('exposes a focusable target for the filmstrip focus selector', () => {
+  it('stays out of the tab order and keeps the image decorative', () => {
     const wrapper = mount(CustomFrame, {
       props: {
         category: 'Shelter',
@@ -161,8 +161,46 @@ describe('custom data frame focus', () => {
       },
     });
 
-    expect(wrapper.attributes('data-focus')).toBe('true');
-    expect(wrapper.attributes('tabindex')).toBe('0');
+    // Static content with no action: no focus target, no cursor affordance,
+    // and the alt text does not repeat the visible title and description.
+    expect(wrapper.attributes('data-focus')).toBeUndefined();
+    expect(wrapper.attributes('tabindex')).toBeUndefined();
+    expect(wrapper.find('img').attributes('alt')).toBe('');
+  });
+
+  it('captures the managed roving tabindex without rendering it', () => {
+    const wrapper = mount(CustomFrame, {
+      props: {
+        category: 'Shelter',
+        description: '3-person, 4-season tent',
+        imageUrl: '/tent.jpg',
+        title: 'Tent',
+        tabindex: '0',
+      },
+    });
+
+    // Declaring the prop keeps the engine's roving value off the root
+    // element, so a static card never becomes a tab stop.
+    expect(wrapper.attributes('tabindex')).toBeUndefined();
+  });
+});
+
+describe('states example focus', () => {
+  it('applies the managed tabindex to the frame primary action', () => {
+    const wrapper = mount(FocusFrame, {
+      props: { title: 'Trail running', cta: 'Shop trail', href: '/c/trail-running', tabindex: '0' },
+    });
+
+    expect(wrapper.attributes('tabindex')).toBeUndefined();
+    expect(wrapper.find('[data-focus]').attributes('tabindex')).toBe('0');
+  });
+
+  it('marks the primary action for the adapter focus selector', () => {
+    const wrapper = mount(FocusFrame, {
+      props: { title: 'Trail running', cta: 'Shop trail', href: '/c/trail-running' },
+    });
+
+    expect(wrapper.find('[data-focus]').exists()).toBe(true);
   });
 });
 
