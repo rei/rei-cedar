@@ -134,8 +134,13 @@ ${body}
   fs.writeFileSync(outputPath, output);
 
   const componentCount = Object.keys(docsByComponent).length;
-  const hookCount = Object.values(docsByComponent).reduce((sum, entries) => sum + entries.length, 0);
-  process.stdout.write(`wrote ${path.relative(repoRoot, outputPath)} (${componentCount} components, ${hookCount} hooks)\n`);
+  const hookCount = Object.values(docsByComponent).reduce(
+    (sum, entries) => sum + entries.length,
+    0,
+  );
+  process.stdout.write(
+    `wrote ${path.relative(repoRoot, outputPath)} (${componentCount} components, ${hookCount} hooks)\n`,
+  );
 }
 
 main();
