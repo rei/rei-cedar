@@ -90,9 +90,10 @@
  *   Primary labels:  cdr-text-utility-sans-400 (1.8rem), weight 500
  *   Nav links:       cdr-text-utility-sans-300 (1.6rem)
  *   Category labels: cdr-text-utility-sans-strong-100 (1.2rem)
- *   Color:           $cdr-color-text-emphasis (#2e2e2b)
- *   Hover bg:        $cdr-color-background-primary (#f7f5f3)
- *   Active bg:       #edeae3 (warm-grey-200)
+ *   Color:           $cdr-color-text-emphasis
+ *   Hover bg:        $cdr-color-background-primary
+ *   Active bg:       warm-grey-200 — no exact Cedar token; uses the closest
+ *                    background token
  *   Border-radius:   8px
  *   Selected:        spruce bar indicator on left (no icons, no blue)
  */
@@ -137,7 +138,8 @@
 }
 
 [role='treeitem']:active {
-  background-color: #edeae3; /* warm-grey-200 — no token; named here */
+  /* warm-grey-200 has no exact Cedar token; use the closest background token. */
+  background-color: var(--cdr-color-background-secondary);
   color: var(--cdr-color-text-emphasis);
 }
 
