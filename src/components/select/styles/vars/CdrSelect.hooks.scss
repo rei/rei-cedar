@@ -1,0 +1,89 @@
+// ============================================================================
+// GENERATED FILE — do not edit manually
+// Source: src/components/select/CdrSelect.tokens.ts
+// Regenerate: npx tsx build/generate-component-maps.ts
+// Documentation-only hook surface for docgen; not imported at runtime.
+// ============================================================================
+
+.cdr-select {
+  // ITEM_DOC: Select's background color. Override with --cdr-select-surface.
+  --cdr-select-surface: var(--cdr-select-surface, var(--cdr-control-surface-neutral-faint));
+
+  // ITEM_DOC: Select's text color. Override with --cdr-select-text.
+  --cdr-select-text: var(--cdr-select-text, var(--cdr-control-text-neutral-bold));
+
+  // ITEM_DOC: Select's border color. Override with --cdr-select-border.
+  --cdr-select-border: var(--cdr-select-border, var(--cdr-control-border-neutral));
+
+  // ITEM_DOC: Select's background color on focus. Override with --cdr-select-surface-focus.
+  --cdr-select-surface-focus: var(
+    --cdr-select-surface-focus,
+    var(--cdr-control-surface-neutral-faint)
+  );
+
+  // ITEM_DOC: Select's border color on focus. Override with --cdr-select-border-focus.
+  --cdr-select-border-focus: var(
+    --cdr-select-border-focus,
+    var(--cdr-control-border-neutral-intense)
+  );
+
+  // ITEM_DOC: Select's background color when disabled. Override with --cdr-select-surface-disabled.
+  --cdr-select-surface-disabled: var(
+    --cdr-select-surface-disabled,
+    var(--cdr-control-surface-neutral-faint)
+  );
+
+  // ITEM_DOC: Select's text color when disabled. Override with --cdr-select-text-disabled.
+  --cdr-select-text-disabled: var(
+    --cdr-select-text-disabled,
+    var(--cdr-control-text-neutral-faint)
+  );
+
+  // ITEM_DOC: Select's border color when disabled. Override with --cdr-select-border-disabled.
+  --cdr-select-border-disabled: var(
+    --cdr-select-border-disabled,
+    var(--cdr-control-border-neutral-faint)
+  );
+
+  // ITEM_DOC: Secondary select's background color. Override with --cdr-select-secondary-surface.
+  --cdr-select-secondary-surface: var(
+    --cdr-select-secondary-surface,
+    var(--cdr-control-surface-neutral-trace)
+  );
+
+  // ITEM_DOC: Secondary select's background color on focus. Override with --cdr-select-secondary-surface-focus.
+  --cdr-select-secondary-surface-focus: var(
+    --cdr-select-secondary-surface-focus,
+    var(--cdr-control-surface-neutral-trace)
+  );
+
+  // ITEM_DOC: Error select's background color. Override with --cdr-select-error-surface.
+  --cdr-select-error-surface: var(
+    --cdr-select-error-surface,
+    var(--cdr-feedback-surface-error-trace)
+  );
+
+  // ITEM_DOC: Error select's border color. Override with --cdr-select-error-border.
+  --cdr-select-error-border: var(--cdr-select-error-border, var(--cdr-feedback-border-error));
+
+  // ITEM_DOC: Placeholder select's text color. Override with --cdr-select-placeholder-text.
+  --cdr-select-placeholder-text: var(
+    --cdr-select-placeholder-text,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Placeholder select's text color when disabled. Override with --cdr-select-placeholder-text-disabled.
+  --cdr-select-placeholder-text-disabled: var(
+    --cdr-select-placeholder-text-disabled,
+    var(--cdr-control-text-neutral-faint)
+  );
+
+  // ITEM_DOC: Caret select's icon color. Override with --cdr-select-caret-icon.
+  --cdr-select-caret-icon: var(--cdr-select-caret-icon, var(--cdr-control-icon-neutral-intense));
+
+  // ITEM_DOC: Caret select's icon color when disabled. Override with --cdr-select-caret-icon-disabled.
+  --cdr-select-caret-icon-disabled: var(
+    --cdr-select-caret-icon-disabled,
+    var(--cdr-control-icon-neutral)
+  );
+}

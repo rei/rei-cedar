@@ -37,11 +37,11 @@ token second:
 ```scss
 // CdrButton.maps.scss (excerpt)
 primary: (
-  // ITEM_DOC: Primary button's background color. Override with --cdr-color-button-surface.
-  background: var(--cdr-color-button-surface, var(--cdr-action-surface-brand)),
-  text: var(--cdr-color-button-text, var(--cdr-action-text-neutral-faint)),
-  border: var(--cdr-color-button-border, var(--cdr-action-border-brand)),
-  fill: var(--cdr-color-button-icon, var(--cdr-action-icon-neutral-faint)) // ...
+  // ITEM_DOC: Primary button's background color. Override with --cdr-button-surface.
+  background: var(--cdr-button-surface, var(--cdr-action-surface-brand)),
+  text: var(--cdr-button-text, var(--cdr-action-text-neutral-faint)),
+  border: var(--cdr-button-border, var(--cdr-action-border-brand)),
+  fill: var(--cdr-button-icon, var(--cdr-action-icon-neutral-faint)) // ...
 );
 ```
 
@@ -49,7 +49,7 @@ primary: (
 has exactly two `var()` levels — the consumer override and the semantic token:
 
 ```scss
-background: var(--cdr-color-button-surface, map.get(maps.$button-colors, primary, background));
+background: var(--cdr-button-surface, map.get(maps.$button-colors, primary, background));
 ```
 
 There are no legacy token fallbacks. The old component tokens are recorded in

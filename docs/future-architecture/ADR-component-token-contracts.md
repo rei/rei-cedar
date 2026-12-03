@@ -278,14 +278,14 @@ same identity, not an `on-*` derivative of surface.
 // CdrButton.maps.scss (excerpt)
 $button-colors: (
   primary: (
-    // ITEM_DOC: Primary button's background color. Override with --cdr-color-button-surface.
-    background: var(--cdr-color-button-surface, var(--cdr-action-surface-brand)),
-    // ITEM_DOC: Primary button's text color. Override with --cdr-color-button-text.
-    text: var(--cdr-color-button-text, var(--cdr-action-text-neutral-trace)),
-    // ITEM_DOC: Primary button's border color. Override with --cdr-color-button-border.
-    border: var(--cdr-color-button-border, var(--cdr-action-border-brand)),
-    // ITEM_DOC: Primary button's icon color. Override with --cdr-color-button-icon.
-    fill: var(--cdr-color-button-icon, var(--cdr-action-icon-neutral-trace)),
+    // ITEM_DOC: Primary button's background color. Override with --cdr-button-surface.
+    background: var(--cdr-button-surface, var(--cdr-action-surface-brand)),
+    // ITEM_DOC: Primary button's text color. Override with --cdr-button-text.
+    text: var(--cdr-button-text, var(--cdr-action-text-neutral-trace)),
+    // ITEM_DOC: Primary button's border color. Override with --cdr-button-border.
+    border: var(--cdr-button-border, var(--cdr-action-border-brand)),
+    // ITEM_DOC: Primary button's icon color. Override with --cdr-button-icon.
+    fill: var(--cdr-button-icon, var(--cdr-action-icon-neutral-trace)),
     // ...
   ),
 );

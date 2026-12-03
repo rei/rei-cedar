@@ -1,0 +1,89 @@
+// ============================================================================
+// GENERATED FILE — do not edit manually
+// Source: src/components/accordion/CdrAccordion.tokens.ts
+// Regenerate: npx tsx build/generate-component-maps.ts
+// Documentation-only hook surface for docgen; not imported at runtime.
+// ============================================================================
+
+.cdr-accordion {
+  // ITEM_DOC: Accordion's border color. Override with --cdr-accordion-border.
+  --cdr-accordion-border: var(--cdr-accordion-border, var(--cdr-control-border-neutral-faint));
+
+  // ITEM_DOC: Label accordion's text color. Override with --cdr-accordion-label-text.
+  --cdr-accordion-label-text: var(
+    --cdr-accordion-label-text,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's icon color. Override with --cdr-accordion-label-icon.
+  --cdr-accordion-label-icon: var(
+    --cdr-accordion-label-icon,
+    var(--cdr-control-icon-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's background color on hover. Override with --cdr-accordion-label-surface-hover.
+  --cdr-accordion-label-surface-hover: var(
+    --cdr-accordion-label-surface-hover,
+    var(--cdr-control-surface-neutral-faint)
+  );
+
+  // ITEM_DOC: Label accordion's text color on hover. Override with --cdr-accordion-label-text-hover.
+  --cdr-accordion-label-text-hover: var(
+    --cdr-accordion-label-text-hover,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's icon color on hover. Override with --cdr-accordion-label-icon-hover.
+  --cdr-accordion-label-icon-hover: var(
+    --cdr-accordion-label-icon-hover,
+    var(--cdr-control-icon-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's background color on focus. Override with --cdr-accordion-label-surface-focus.
+  --cdr-accordion-label-surface-focus: var(
+    --cdr-accordion-label-surface-focus,
+    var(--cdr-control-surface-neutral-faint)
+  );
+
+  // ITEM_DOC: Label accordion's text color on focus. Override with --cdr-accordion-label-text-focus.
+  --cdr-accordion-label-text-focus: var(
+    --cdr-accordion-label-text-focus,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's icon color on focus. Override with --cdr-accordion-label-icon-focus.
+  --cdr-accordion-label-icon-focus: var(
+    --cdr-accordion-label-icon-focus,
+    var(--cdr-control-icon-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's background color when active. Override with --cdr-accordion-label-surface-active.
+  --cdr-accordion-label-surface-active: var(
+    --cdr-accordion-label-surface-active,
+    var(--cdr-control-surface-neutral-faint)
+  );
+
+  // ITEM_DOC: Label accordion's text color when active. Override with --cdr-accordion-label-text-active.
+  --cdr-accordion-label-text-active: var(
+    --cdr-accordion-label-text-active,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's icon color when active. Override with --cdr-accordion-label-icon-active.
+  --cdr-accordion-label-icon-active: var(
+    --cdr-accordion-label-icon-active,
+    var(--cdr-control-icon-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
+  --cdr-accordion-label-surface: var(--cdr-accordion-label-surface, transparent);
+
+  // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
+  --cdr-accordion-content-text: var(
+    --cdr-accordion-content-text,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
+  --cdr-accordion-content-surface: var(--cdr-accordion-content-surface, transparent);
+}

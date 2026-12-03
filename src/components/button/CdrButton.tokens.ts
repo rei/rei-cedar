@@ -11,7 +11,7 @@ import { literal, token } from '../../../build/component-tokens/types';
  *
  * Cutover mode: no `legacy` section. The generator wraps every color entry in
  * its public override hook plus the semantic token
- * (`var(--cdr-color-button-<scope>-<role>[-<state>], var(--cdr-action-<role>-<identity>))`)
+ * (`var(--cdr-button-{element}-{property}[-{state}], var(--cdr-action-<role>-<identity>))`)
  * and the styles iterate the generated maps, so hooks stay overridable.
  *
  * `defaultVariant: 'primary'` omits the scope segment from the primary hooks.

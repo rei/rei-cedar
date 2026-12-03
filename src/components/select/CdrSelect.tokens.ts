@@ -21,8 +21,9 @@ import { literal, token } from '../../../build/component-tokens/types';
  * translucent surfaces flatten to the approved opaque faint (#FCFCFB) and
  * trace (#FFFFFF) surfaces.
  *
- * Cutover mode: no `legacy` section; no hooks are generated (documented
- * overrides are preserved by the module).
+ * Cutover mode: no `legacy` section. Hooks are generated; the
+ * `--cdr-select-*` custom properties replace the legacy `--cdr-select-*`
+ * color overrides.
  *
  * To regenerate the SCSS maps from this contract:
  *   npx tsx build/generate-component-maps.ts
@@ -31,6 +32,7 @@ const contract: ComponentTokenContract = {
   component: 'cdr-select',
   prefix: '--cdr-select',
   interaction: 'control',
+  hooks: true,
   defaultVariant: 'default',
 
   defaults: {
@@ -47,6 +49,7 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: '',
       rest: { surface: 'neutral-faint', text: 'neutral-bold', border: 'neutral' },
       'focus-visible': { surface: 'neutral-faint', border: 'neutral-intense' },
       disabled: { surface: 'neutral-faint', text: 'neutral-faint', border: 'neutral-faint' },
@@ -65,6 +68,7 @@ const contract: ComponentTokenContract = {
     },
     prompt: {
       identity: 'neutral',
+      element: 'placeholder',
       rest: { text: 'neutral-prominent' },
       disabled: { text: 'neutral-faint' },
     },

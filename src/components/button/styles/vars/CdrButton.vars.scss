@@ -108,7 +108,7 @@
 // COLOR SCOPES
 // Driven by the generated maps. Every entry already carries its public
 // override hook plus the semantic token, for example
-// var(--cdr-color-button-surface, var(--cdr-action-surface-brand)),
+// var(--cdr-button-surface, var(--cdr-action-surface-brand)),
 // so the loops below compile to exactly two var() levels per declaration.
 // ============================================================================
 

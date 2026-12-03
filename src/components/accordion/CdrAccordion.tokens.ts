@@ -4,11 +4,15 @@ import { literal, token } from '../../../build/component-tokens/types';
 /**
  * CdrAccordion color scopes correspond to its frame, interactive header,
  * and text-bearing content panel.
+ *
+ * Hooks are generated; the header/content transparent rest surfaces are
+ * value-carrying `extras` so their documented hooks keep working.
  */
 const contract: ComponentTokenContract = {
   component: 'cdr-accordion',
   prefix: '--cdr-accordion',
   interaction: 'control',
+  hooks: true,
 
   defaults: {
     'container-position': literal('relative'),
@@ -21,7 +25,6 @@ const contract: ComponentTokenContract = {
     'button-justify-content': literal('space-between'),
     'button-position': literal('relative'),
     'button-padding': token('cdr-space-inset-one-x'),
-    'header-surface': literal('transparent'),
     'button-text-align': literal('left'),
     'button-width': literal('100%'),
     'label-margin-bottom': literal('0'),
@@ -44,7 +47,6 @@ const contract: ComponentTokenContract = {
     'content-fade-duration': token('cdr-duration-1-x'),
     'content-fade-timing': literal('linear'),
     'content-opacity': literal('0'),
-    'content-surface': literal('transparent'),
     'compact-button-padding': token('cdr-space-inset-three-quarter-x'),
     'compact-content-padding-top': token('cdr-space-quarter-x'),
     'compact-content-padding-inline': token('cdr-space-three-quarter-x'),
@@ -57,10 +59,12 @@ const contract: ComponentTokenContract = {
   variants: {
     frame: {
       identity: 'neutral',
+      element: '',
       rest: { border: 'neutral-faint' },
     },
     header: {
       identity: 'neutral',
+      element: 'label',
       rest: { text: 'neutral-prominent', icon: 'neutral-prominent' },
       hover: {
         surface: 'neutral-faint',
@@ -77,11 +81,12 @@ const contract: ComponentTokenContract = {
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
+      extras: { surface: literal('transparent') },
     },
     content: {
       identity: 'neutral',
-      // User-confirmed: the content text uses the Control palette too.
       rest: { text: 'neutral-prominent' },
+      extras: { surface: literal('transparent') },
     },
   },
 };

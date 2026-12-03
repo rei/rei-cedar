@@ -22,7 +22,9 @@ import type {
 } from './component-tokens/types';
 import {
   explicitSlots,
-  hookScope,
+  hookElement,
+  hookProperty,
+  hookStateModifier,
   hookVar,
   mapSlug,
   propKey,
@@ -62,19 +64,19 @@ function colorValue(value: ContractValue): string {
 // DOC LABELS — human text for the generated ITEM_DOC comments
 // ============================================================================
 
-const ROLE_LABEL: Record<string, string> = {
-  surface: 'background',
-  text: 'text',
-  border: 'border',
-  icon: 'icon',
-};
-
 const STATE_LABEL: Record<string, string> = {
   rest: '',
   hover: ' on hover',
   'focus-visible': ' on focus',
   active: ' when active',
   disabled: ' when disabled',
+};
+
+const PUBLIC_PROP_LABEL: Record<string, string> = {
+  surface: 'background',
+  text: 'text',
+  border: 'border',
+  icon: 'icon',
 };
 
 const EXTRA_LABEL: Record<string, string> = {
@@ -90,16 +92,26 @@ function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function docPrefix(scope: string, component: string): string {
+function docPrefix(scopeName: string, component: string, element?: string): string {
   const label = componentLabel(component);
-  if (scope === 'with-background') return `${capitalize(label)} with background's `;
-  if (scope === 'icon-only') return `Icon-only ${label}'s `;
-  const words = scope.replace(/-/g, ' ');
+  if (scopeName === 'with-background') return `${capitalize(label)} with background's `;
+  if (scopeName === 'icon-only') return `Icon-only ${label}'s `;
+  if (element) return `${capitalize(element.replace(/-/g, ' '))} ${label}'s `;
+  if (scopeName === 'default' || scopeName === 'base' || scopeName === 'frame') {
+    return `${capitalize(label)}'s `;
+  }
+  const words = scopeName.replace(/-/g, ' ');
   return `${capitalize(words)} ${label}'s `;
 }
 
-function docComment(scope: string, component: string, description: string, hook: string): string {
-  return `    // ITEM_DOC: ${docPrefix(scope, component)}${description}. Override with ${hook}.`;
+function docComment(
+  scopeName: string,
+  component: string,
+  description: string,
+  hook: string,
+  element?: string,
+): string {
+  return `    // ITEM_DOC: ${docPrefix(scopeName, component, element)}${description}. Override with ${hook}.`;
 }
 
 // ============================================================================
@@ -165,7 +177,8 @@ function generateColorVariant(
   legacy: Record<string, string>,
 ): string {
   const lines: string[] = [];
-  const scope = hookScope(variantName, contract.defaultVariant);
+  const element = hookElement(variantName, variant, contract.defaultVariant);
+  const stateModifier = hookStateModifier(variant);
   const useHooks = contract.hooks === true;
 
   for (const { state, role, value } of explicitSlots(variant)) {
@@ -174,12 +187,24 @@ function generateColorVariant(
     const legacyToken = legacy[`${variantName}/${key}`];
 
     if (legacyToken) {
-      // Legacy bridge: semantic token with a legacy Sass fallback (no hook).
       lines.push(`    ${key}: var(${semanticProp}, #{tokens.$${legacyToken}}),`);
     } else if (useHooks) {
-      const hook = hookVar(contract.component, scope, role, state, contract.hookPrefix);
-      const description = `${ROLE_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
-      lines.push(docComment(variantName, contract.component, description, hook));
+      const hook = hookVar(
+        contract.component,
+        element,
+        hookProperty(role),
+        state,
+        contract.hookPrefix,
+        stateModifier,
+      );
+      // When the scope name already prefixes the doc (e.g. "Checked switch's"),
+      // repeating the modifier doubles the word.
+      const modifierLabel =
+        stateModifier && !(element === undefined && variantName === stateModifier)
+          ? `${stateModifier} `
+          : '';
+      const description = `${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
+      lines.push(docComment(variantName, contract.component, description, hook, element));
       lines.push(`    ${key}: var(${hook}, var(${semanticProp})),`);
     } else {
       lines.push(`    ${key}: var(${semanticProp}),`);
@@ -188,12 +213,19 @@ function generateColorVariant(
 
   if (variant.extras) {
     for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
-      const hook = hookVar(contract.component, scope, extraKey, 'rest', contract.hookPrefix);
+      const hook = hookVar(
+        contract.component,
+        element,
+        extraKey,
+        'rest',
+        contract.hookPrefix,
+        stateModifier,
+      );
       const legacyToken = legacy[`${variantName}/${extraKey}`];
 
       if (extraValue && typeof extraValue === 'object' && useHooks) {
         const description = EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ');
-        lines.push(docComment(variantName, contract.component, description, hook));
+        lines.push(docComment(variantName, contract.component, description, hook, element));
         lines.push(`    ${extraKey}: var(${hook}, ${colorValue(extraValue)}),`);
       } else if (extraValue && typeof extraValue === 'object') {
         lines.push(`    ${extraKey}: ${colorValue(extraValue)},`);
@@ -238,14 +270,26 @@ function generateHooksDoc(contract: ComponentTokenContract, sourcePath: string):
   };
 
   for (const [variantName, variant] of Object.entries(contract.variants)) {
-    const scope = hookScope(variantName, contract.defaultVariant);
+    const element = hookElement(variantName, variant, contract.defaultVariant);
+    const stateModifier = hookStateModifier(variant);
 
     for (const { state, role, value } of explicitSlots(variant)) {
       const key = propKey(role, state);
       if (legacy[`${variantName}/${key}`]) continue; // legacy bridge has no hook
-      const hook = hookVar(contract.component, scope, role, state, contract.hookPrefix);
+      const hook = hookVar(
+        contract.component,
+        element,
+        hookProperty(role),
+        state,
+        contract.hookPrefix,
+        stateModifier,
+      );
       const semanticProp = slotVar(contract.interaction, role, value);
-      const description = `${docPrefix(variantName, contract.component)}${ROLE_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
+      const modifierLabel =
+        stateModifier && !(element === undefined && variantName === stateModifier)
+          ? `${stateModifier} `
+          : '';
+      const description = `${docPrefix(variantName, contract.component, element)}${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
       pushEntry(hook, `var(${semanticProp})`, description);
     }
 
@@ -253,8 +297,15 @@ function generateHooksDoc(contract: ComponentTokenContract, sourcePath: string):
       for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
         if (!extraValue || typeof extraValue !== 'object') continue;
         if (legacy[`${variantName}/${extraKey}`]) continue;
-        const hook = hookVar(contract.component, scope, extraKey, 'rest', contract.hookPrefix);
-        const description = `${docPrefix(variantName, contract.component)}${EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ')}`;
+        const hook = hookVar(
+          contract.component,
+          element,
+          extraKey,
+          'rest',
+          contract.hookPrefix,
+          stateModifier,
+        );
+        const description = `${docPrefix(variantName, contract.component, element)}${EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ')}`;
         pushEntry(hook, colorValue(extraValue), description);
       }
     }

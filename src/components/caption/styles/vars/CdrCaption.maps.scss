@@ -37,11 +37,11 @@ $caption-defaults: (
 
 $caption-colors: (
   summary: (
-    // ITEM_DOC: Summary caption's text color. Override with --cdr-color-caption-text.
-    text: var(--cdr-color-caption-text, var(--cdr-text-neutral-prominent)),
+    // ITEM_DOC: Summary caption's text color. Override with --cdr-caption-text.
+    text: var(--cdr-caption-text, var(--cdr-text-neutral-prominent)),
   ),
   cite: (
-    // ITEM_DOC: Cite caption's text color. Override with --cdr-color-caption-cite-text.
-    text: var(--cdr-color-caption-cite-text, var(--cdr-text-neutral)),
+    // ITEM_DOC: Cite caption's text color. Override with --cdr-caption-cite-text.
+    text: var(--cdr-caption-cite-text, var(--cdr-text-neutral)),
   ),
 );

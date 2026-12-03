@@ -22,8 +22,9 @@ import { token } from '../../../build/component-tokens/types';
  * CdrChip treatment of the same legacy value; the selected icons (#d5cfc3)
  * read as control icon neutral (#CECAC3, dRGB 9).
  *
- * Cutover mode: no `legacy` section; no hooks are generated (documented
- * overrides are preserved by the module).
+ * Cutover mode: no `legacy` section. Hooks are generated; the
+ * `--cdr-switch-*` custom properties replace the legacy `--cdr-switch-*`
+ * color overrides.
  *
  * To regenerate the SCSS maps from this contract:
  *   npx tsx build/generate-component-maps.ts
@@ -32,6 +33,8 @@ const contract: ComponentTokenContract = {
   component: 'cdr-switch',
   prefix: '--cdr-switch',
   interaction: 'control',
+  hooks: true,
+  defaultVariant: 'default',
 
   defaults: {
     margin: token('cdr-space-quarter-x'),
@@ -42,6 +45,7 @@ const contract: ComponentTokenContract = {
   variants: {
     default: {
       identity: 'neutral',
+      element: '',
       rest: { surface: 'neutral-faint', border: 'neutral', icon: 'neutral-prominent' },
       hover: { surface: 'neutral-faint', border: 'neutral-bold', icon: 'neutral-intense' },
       'focus-visible': {
@@ -52,17 +56,22 @@ const contract: ComponentTokenContract = {
     },
     checked: {
       identity: 'neutral',
+      element: '',
+      stateModifier: 'checked',
       rest: { surface: 'neutral-bold', icon: 'neutral' },
       hover: { surface: 'neutral-intense', border: 'neutral', icon: 'neutral' },
       'focus-visible': { surface: 'neutral-intense', border: 'neutral', icon: 'neutral' },
     },
     handle: {
       identity: 'neutral',
+      element: 'handle',
       rest: { surface: 'natural-bold', border: 'neutral' },
       hover: { border: 'neutral-bold' },
     },
     'handle-checked': {
       identity: 'neutral',
+      element: 'handle',
+      stateModifier: 'checked',
       rest: { surface: 'natural-bold' },
       hover: { border: 'neutral-bold' },
       'focus-visible': { border: 'neutral-faint' },
