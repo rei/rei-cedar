@@ -65,6 +65,7 @@ const MigratingCustomPropertiesView = defineComponent({
               The table maps common legacy overrides to the hook that replaces them. Use the
               Custom properties story for the full list; these are examples, not the complete set.
             </p>
+            <div class="guide-table-scroll" style="overflow-x: auto; max-width: 100%;">
             <table>
               <thead>
                 <tr>
@@ -111,6 +112,7 @@ const MigratingCustomPropertiesView = defineComponent({
                 </tr>
               </tbody>
             </table>
+            </div>
 
             <h2>4. Cover the states you support</h2>
             <p>
