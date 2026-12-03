@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrButton from './CdrButton.vue';
+import {
+  docStyles,
+  stateToggle,
+  renderTable,
+  hookTableRows,
+  type VarRow,
+} from '../../../.storybook/docs/customPropertiesDoc';
 
 /**
  * This is a documentation-only companion to `Components/Button`. It documents the
@@ -19,32 +26,6 @@ const meta: Meta<typeof CdrButton> = {
 export default meta;
 type Story = StoryObj<typeof CdrButton>;
 
-// ─── Shared doc chrome ──────────────────────────────────────────────────────
-
-const docStyles = `
-  <style>
-    .var-api-page { max-width: 920px; font-family: inherit; }
-    .var-api-page h2 { font-size: 20px; margin: 32px 0 12px; }
-    .var-api-page h2:first-child { margin-top: 0; }
-    .var-api-page p { font-size: 14px; line-height: 1.6; color: #4b4a48; margin: 0 0 12px; }
-    .var-api-page code { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f0ed; padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
-    .cascade-list { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #1b1a19; color: #f1f0ed; padding: 16px 20px; border-radius: 8px; line-height: 1.9; margin: 0 0 16px; }
-    .cascade-list .step-num { color: #9fd4a3; margin-right: 8px; }
-    .var-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13px; }
-    .var-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #736e65; border-bottom: 2px solid #e5e2dc; padding: 6px 10px 8px 0; }
-    .var-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid #ece9e3; vertical-align: top; }
-    .var-table tr:last-child td { border-bottom: none; }
-    .var-table td.mono, .var-table th.mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
-    .state-pill { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 4px; background: #ddeafb; color: #1b437e; margin: 0 4px 4px 0; }
-    .playground { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 8px; }
-    .playground-stage { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-width: 220px; min-height: 120px; padding: 24px; border-radius: 8px; background: repeating-conic-gradient(#f1f0ed 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
-    .playground-controls { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; min-width: 240px; }
-    .playground-controls label { font-size: 12px; font-weight: 600; color: #4b4a48; display: flex; flex-direction: column; gap: 4px; }
-    .playground-controls input[type='text'], .playground-controls select { font-size: 13px; padding: 6px 8px; border: 1px solid #d7d4ce; border-radius: 4px; font-family: Menlo, Consolas, monospace; }
-    .playground-controls .hint { font-weight: 400; font-size: 11px; color: #736e65; }
-  </style>
-`;
-
 // ─── Overview ───────────────────────────────────────────────────────────────
 
 export const Overview: Story = {
@@ -52,7 +33,7 @@ export const Overview: Story = {
   render: () => ({
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>What the Custom properties is</h2>
+        <h2>What custom properties are</h2>
         <p>
           CdrButton is styled entirely through a set of <code>--cdr-button-*</code> CSS custom
           properties. The component's own stylesheet never hardcodes a color, so you can re-theme
@@ -171,33 +152,11 @@ export const LivePlayground: Story = {
 };
 
 // ─── Reference tables ───────────────────────────────────────────────────────
+// Hook rows are generated from styles/vars/CdrButton.hooks.scss via
+// pnpm storybook:hook-docs; the base defaults below are the only
+// hand-authored values on this page.
 
-interface VarRow {
-  name: string;
-  defaultValue: string;
-  states?: string[];
-  note?: string;
-}
-
-function renderTable(headers: string[], rows: VarRow[]): string {
-  const headerHtml = headers.map((h) => `<th class="mono">${h}</th>`).join('');
-  const rowsHtml = rows
-    .map((r) => {
-      const states = r.states?.length
-        ? r.states.map((s) => `<span class="state-pill">${s}</span>`).join('')
-        : '<span class="hint">—</span>';
-      return `
-        <tr>
-          <td class="mono">${r.name}</td>
-          <td class="mono">${r.defaultValue}</td>
-          <td>${states}</td>
-        </tr>`;
-    })
-    .join('');
-  return `<table class="var-table"><thead><tr>${headerHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
-}
-
-const layoutVars: VarRow[] = [
+const baseDefaults: VarRow[] = [
   { name: '--cdr-button-radius', defaultValue: 'var(--cdr-radius-softer)' },
   { name: '--cdr-button-padding', defaultValue: 'var(--cdr-space-inset-one-x-squish)' },
   { name: '--cdr-button-font-family', defaultValue: 'var(--cdr-font-family-sans)' },
@@ -212,101 +171,29 @@ const layoutVars: VarRow[] = [
   { name: '--cdr-button-transition-timing', defaultValue: 'var(--cdr-timing-function-ease)' },
 ];
 
-const colorVars: VarRow[] = [
-  {
-    name: '--cdr-button-surface',
-    defaultValue: 'var(--cdr-action-surface-*, legacy fallback)',
-    states: ['hover', 'focus', 'active', 'disabled'],
-  },
-  {
-    name: '--cdr-button-text',
-    defaultValue: 'var(--cdr-action-text-*, legacy fallback)',
-    states: ['hover', 'focus', 'active', 'disabled'],
-  },
-  {
-    name: '--cdr-button-border',
-    defaultValue: 'var(--cdr-action-border-*, legacy fallback)',
-    states: ['hover', 'focus', 'active', 'disabled'],
-  },
-  {
-    name: '--cdr-button-icon',
-    defaultValue: 'var(--cdr-action-icon-*, legacy fallback)',
-    states: ['hover', 'focus', 'active', 'disabled'],
-    note: 'Controls icon fill color',
-  },
-  {
-    name: '--cdr-button-active-inset',
-    defaultValue: 'var(--cdr-action-border-*-subtle, legacy fallback)',
-    note: 'Inner inset ring drawn only in the active state',
-  },
-];
-
-const elevationVars: VarRow[] = [
-  { name: '--cdr-button-elevation', defaultValue: '0 0 0 0 transparent' },
-  { name: '--cdr-button-elevation-hover', defaultValue: 'var(--cdr-prominence-raised)' },
-  { name: '--cdr-button-elevation-focus-visible', defaultValue: 'var(--cdr-prominence-raised)' },
-  { name: '--cdr-button-elevation-active', defaultValue: '0 0 0 0 transparent' },
-];
-
-const linkVars: VarRow[] = [
-  {
-    name: '--cdr-button-link-text',
-    defaultValue: 'var(--cdr-action-text-trigger, ...)',
-    states: ['hover', 'active'],
-  },
-  {
-    name: '--cdr-button-link-icon',
-    defaultValue: 'var(--cdr-action-icon-trigger, ...)',
-    states: ['hover', 'active'],
-  },
-];
-
-const iconOnlyVars: VarRow[] = [
-  {
-    name: '--cdr-button-icon-only-icon',
-    defaultValue: 'var(--cdr-action-icon-neutral, ...)',
-    states: ['disabled'],
-  },
-  {
-    name: '--cdr-button-icon-only-border-focus',
-    defaultValue: 'var(--cdr-action-border-neutral-subtle, ...)',
-  },
-];
-
 export const Reference: Story = {
   name: 'Reference',
   render: () => ({
+    data() {
+      return { showStates: true };
+    },
     template: `${docStyles}
       <div class="var-api-page">
-        <h2>Layout &amp; typography</h2>
-        <p>Set once on <code>.cdr-button</code>; most are also redeclared per size class.</p>
-        ${renderTable(['Variable', 'Default', 'Has state variants?'], layoutVars)}
-
-        <h2>Color (per variant, per state)</h2>
+        ${stateToggle}
+        <h2>Public custom properties</h2>
         <p>
-          Declared by each variant class (<code>--primary</code>, <code>--secondary</code>,
-          <code>--dark</code>, <code>--sale</code>). Every color property has a resting value and
-          a parallel <code>-hover</code> / <code>-focus</code> / <code>-active</code> /
-          <code>-disabled</code> variable; pseudo-class selectors read the suffixed variable and
-          fall back to the resting one if it isn't set.
+          Every public hook, generated from <code>styles/vars/CdrButton.hooks.scss</code> —
+          what each one resolves to, its state variants, and what it styles.
         </p>
-        ${renderTable(['Variable', 'Default pattern', 'State suffixes'], colorVars)}
-
-        <h2>Elevation &amp; transition</h2>
-        ${renderTable(['Variable', 'Default', 'Has state variants?'], elevationVars)}
-
-        <h2>Link variant extras</h2>
-        <p>Used when <code>modifier="link"</code>; independent of the surface/border variables above.</p>
-        ${renderTable(['Variable', 'Default pattern', 'State suffixes'], linkVars)}
-
-        <h2>Icon-only variant extras</h2>
-        <p>Used when <code>iconOnly</code> is set.</p>
-        ${renderTable(['Variable', 'Default pattern', 'State suffixes'], iconOnlyVars)}
-
+        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('button'), true)}</div>
+        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('button'), false)}</div>
+        <h2>Base defaults</h2>
+        <p>Set once on <code>.cdr-button</code>; most are also redeclared per size class.</p>
+        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, true)}</div>
+        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, false)}</div>
         <p>
           Source of truth: <code>src/components/button/CdrButton.tokens.ts</code> (contract) →
-          generated <code>styles/CdrButton.tokens.css</code> and
-          <code>styles/vars/CdrButton.maps.scss</code>. Run <code>pnpm build:maps</code> after
+          generated <code>styles/CdrButton.tokens.css</code> and <code>styles/vars/CdrButton.maps.scss</code>. Run <code>pnpm build:maps</code> after
           editing the contract.
         </p>
       </div>

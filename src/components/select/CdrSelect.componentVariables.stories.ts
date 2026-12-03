@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrSelect from './CdrSelect.vue';
+import {
+  docStyles,
+  stateToggle,
+  renderTable,
+  hookTableRows,
+  type VarRow,
+} from '../../../.storybook/docs/customPropertiesDoc';
 
 /**
  * This is a documentation-only companion to `Components/Select`. It documents the
@@ -18,33 +25,6 @@ const meta: Meta<typeof CdrSelect> = {
 
 export default meta;
 type Story = StoryObj<typeof CdrSelect>;
-// ─── Shared doc chrome ──────────────────────────────────────────────────────
-const docStyles = `
-  <style>
-    .var-api-page { max-width: 920px; font-family: inherit; }
-    .var-api-page h2 { font-size: 20px; margin: 32px 0 12px; }
-    .var-api-page h2:first-child { margin-top: 0; }
-    .var-api-page p { font-size: 14px; line-height: 1.6; color: #4b4a48; margin: 0 0 12px; }
-    .var-api-page ul { font-size: 14px; line-height: 1.6; color: #4b4a48; margin: 0 0 12px; padding-left: 22px; }
-    .var-api-page code { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f0ed; padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
-    .cascade-list { font-family: Menlo, Consolas, monospace; font-size: 12.5px; background: #1b1a19; color: #f1f0ed; padding: 16px 20px; border-radius: 8px; line-height: 1.9; margin: 0 0 16px; }
-    .cascade-list .step-num { color: #9fd4a3; margin-right: 8px; }
-    .var-table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 13px; }
-    .var-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #736e65; border-bottom: 2px solid #e5e2dc; padding: 6px 10px 8px 0; }
-    .var-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid #ece9e3; vertical-align: top; }
-    .var-table tr:last-child td { border-bottom: none; }
-    .var-table td.mono, .var-table th.mono { font-family: Menlo, Consolas, monospace; font-size: 12px; }
-    .state-pill { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 4px; background: #ddeafb; color: #1b437e; margin: 0 4px 4px 0; }
-    .playground { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 8px; }
-    .playground-stage { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-width: 260px; min-height: 120px; padding: 24px; border-radius: 8px; background: repeating-conic-gradient(#f1f0ed 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
-    .playground-stage > * { flex: 1 1 auto; min-width: 200px; }
-    .playground-controls { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; min-width: 240px; }
-    .playground-controls label { font-size: 12px; font-weight: 600; color: #4b4a48; display: flex; flex-direction: column; gap: 4px; }
-    .playground-controls input[type='text'], .playground-controls select { font-size: 13px; padding: 6px 8px; border: 1px solid #d7d4ce; border-radius: 4px; font-family: Menlo, Consolas, monospace; }
-    .playground-controls .hint { font-weight: 400; font-size: 11px; color: #736e65; }
-    .state-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #4b4a48; margin: 0 0 12px; }
-  </style>
-`;
 
 // ─── Overview ───────────────────────────────────────────────────────────────
 export const Overview: Story = {
@@ -137,7 +117,7 @@ export const LivePlayground: Story = {
         <h2>Try overriding custom properties</h2>
         <p>
           These inputs set <code>--cdr-select-*</code> custom properties
-          custom properties on a wrapper element — the same mechanism you'd use in app code
+          on a wrapper element — the same mechanism you'd use in app code
           to theme a section or a one-off instance. Leave a field blank to fall back to the
           contract default.
         </p>
@@ -183,87 +163,11 @@ export const LivePlayground: Story = {
 };
 
 // ─── Reference tables ───────────────────────────────────────────────────────
-interface VarRow {
-  name: string;
-  defaultValue: string;
-  states?: string[];
-  note?: string;
-}
+// Hook rows are generated from styles/vars/CdrSelect.hooks.scss via
+// pnpm storybook:hook-docs; the base defaults below are the only
+// hand-authored values on this page.
 
-function renderTable(headers: string[], rows: VarRow[], showStates: boolean): string {
-  const cols = showStates ? headers : headers.filter((h) => h !== 'States');
-  const headerHtml = cols.map((h) => `<th class="mono">${h}</th>`).join('');
-  const rowsHtml = rows
-    .map((r) => {
-      const states = r.states?.length
-        ? r.states.map((s) => `<span class="state-pill">${s}</span>`).join('')
-        : '<span class="hint">—</span>';
-      const stateCell = showStates ? `<td>${states}</td>` : '';
-      return `
-        <tr>
-          <td class="mono">${r.name}</td>
-          <td class="mono">${r.defaultValue}</td>
-          ${stateCell}
-        </tr>`;
-    })
-    .join('');
-  return `<table class="var-table"><thead><tr>${headerHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
-}
-
-const defaultVars: VarRow[] = [
-  {
-    name: '--cdr-select-surface',
-    defaultValue: 'var(--cdr-control-surface-neutral-faint)',
-    states: ['focus', 'disabled'],
-  },
-  {
-    name: '--cdr-select-text',
-    defaultValue: 'var(--cdr-control-text-neutral-bold)',
-    states: ['disabled'],
-  },
-  {
-    name: '--cdr-select-border',
-    defaultValue: 'var(--cdr-control-border-neutral)',
-    states: ['focus', 'disabled'],
-    note: 'Rendered as an inset box-shadow ring',
-  },
-];
-
-const variantVars: VarRow[] = [
-  {
-    name: '--cdr-select-secondary-surface',
-    defaultValue: 'var(--cdr-control-surface-neutral-trace)',
-    states: ['focus'],
-    note: 'Used by --secondary variant',
-  },
-  {
-    name: '--cdr-select-error-surface',
-    defaultValue: 'var(--cdr-feedback-surface-error-trace)',
-    note: 'Used by --error variant',
-  },
-  {
-    name: '--cdr-select-error-border',
-    defaultValue: 'var(--cdr-feedback-border-error)',
-    note: 'Used by --error variant',
-  },
-];
-
-const partVars: VarRow[] = [
-  {
-    name: '--cdr-select-placeholder-text',
-    defaultValue: 'var(--cdr-control-text-neutral-prominent)',
-    states: ['disabled'],
-    note: 'The placeholder option',
-  },
-  {
-    name: '--cdr-select-caret-icon',
-    defaultValue: 'var(--cdr-control-icon-neutral-intense)',
-    states: ['disabled'],
-    note: 'The dropdown caret',
-  },
-];
-
-const layoutVars: VarRow[] = [
+const baseDefaults: VarRow[] = [
   { name: '--cdr-select-radius', defaultValue: 'cdr-radius-softer' },
   { name: '--cdr-select-height', defaultValue: '4rem' },
   { name: '--cdr-select-large-height', defaultValue: '4.8rem' },
@@ -281,29 +185,21 @@ export const Reference: Story = {
     },
     template: `${docStyles}
       <div class="var-api-page">
-        <label class="state-toggle">
-          <input type="checkbox" v-model="showStates" /> Show state variables
-        </label>
-        <h2>Field colors (default variant)</h2>
-        <p>The <code>default</code> scope omits its scope segment — these are the shortest hook names.</p>
-        <div v-show="showStates">${renderTable(['Variable', 'Resolves to', 'States'], defaultVars, true)}</div>
-        <div v-show="!showStates">${renderTable(['Variable', 'Resolves to', 'States'], defaultVars, false)}</div>
-        <h2>Variant scopes</h2>
-        <p>Secondary and error states keep their scope segment.</p>
-        <div v-show="showStates">${renderTable(['Variable', 'Resolves to', 'States'], variantVars, true)}</div>
-        <div v-show="!showStates">${renderTable(['Variable', 'Resolves to', 'States'], variantVars, false)}</div>
-        <h2>Part scopes</h2>
-        <p>Prompt text and caret icon.</p>
-        <div v-show="showStates">${renderTable(['Variable', 'Resolves to', 'States'], partVars, true)}</div>
-        <div v-show="!showStates">${renderTable(['Variable', 'Resolves to', 'States'], partVars, false)}</div>
+        ${stateToggle}
+        <h2>Public custom properties</h2>
+        <p>
+          Every public hook, generated from <code>styles/vars/CdrSelect.hooks.scss</code> —
+          what each one resolves to, its state variants, and what it styles.
+        </p>
+        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('select'), true)}</div>
+        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('select'), false)}</div>
         <h2>Base defaults</h2>
         <p>Layout values declared once on <code>.cdr-select</code>. Token references compile to literal values.</p>
-        <div v-show="showStates">${renderTable(['Variable', 'Resolves to', 'States'], layoutVars, true)}</div>
-        <div v-show="!showStates">${renderTable(['Variable', 'Resolves to', 'States'], layoutVars, false)}</div>
+        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, true)}</div>
+        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, false)}</div>
         <p>
           Source of truth: <code>src/components/select/CdrSelect.tokens.ts</code> (contract) →
-          generated <code>styles/vars/CdrSelect.maps.scss</code> and
-          <code>styles/vars/CdrSelect.hooks.scss</code>. Run <code>pnpm build:maps</code> after
+          generated <code>styles/vars/CdrSelect.maps.scss</code> and <code>styles/vars/CdrSelect.hooks.scss</code>. Run <code>pnpm build:maps</code> after
           editing the contract.
         </p>
       </div>

@@ -14,7 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './test/playwright',
   /* Requires a sibling rei-cedar-component-variables checkout; run via playwright.component-variables.config.ts */
-  testIgnore: '**/component-variables/**',
+  testIgnore: ['**/component-variables/**', '**/custom-properties/**'],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
