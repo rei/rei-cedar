@@ -387,7 +387,7 @@ export const UnwrappedGroup: Story = {
     },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           This accordion group unwraps at medium and large breakpoints, 
           displaying content in an always-open state.
         </p>

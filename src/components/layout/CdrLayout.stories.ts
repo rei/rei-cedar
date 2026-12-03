@@ -55,7 +55,7 @@ export default meta;
 type Story = StoryObj<typeof CdrLayout>;
 
 const Box = ({ color = '#0067A0', height = '100px' }: any) => `
-  <div style="background: ${color}; border-radius: 4px; padding: 16px; color: white; display: flex; align-items: center; justify-content: center; min-height: ${height};">
+  <div class="cdr-docs-demo-box" style="background: ${color}; min-height: ${height};">
     Item
   </div>
 `;

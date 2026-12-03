@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { storybookViewports as viewports } from '../storybook-viewports';
+
 // Browser guard for the CdrFilmstrip Storybook stories.
 //
 // storybook-007 requires more than "the page loads": the API reference must
@@ -9,13 +11,6 @@ import { test, expect } from '@playwright/test';
 // no-adapter states must render nothing.
 //
 // Run with: pnpm exec playwright test --config playwright.filmstrip.config.ts
-
-const viewports = [
-  { label: '375x812', width: 375, height: 812 },
-  { label: '768x1024', width: 768, height: 1024 },
-  { label: '1280x800', width: 1280, height: 800 },
-  { label: '1920x1080', width: 1920, height: 1080 },
-];
 
 const canvasStories = [
   { name: 'default', selector: '[data-ui="cdr-filmstrip__frames"]' },

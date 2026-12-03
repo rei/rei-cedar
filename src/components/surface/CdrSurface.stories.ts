@@ -189,7 +189,7 @@ export const Default: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h2>Surface Content</h2>
           <p>This is content inside a surface container.</p>
         </div>
@@ -209,7 +209,7 @@ export const WithBorder: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Bordered Surface</h3>
           <p>This surface has a border applied.</p>
         </div>
@@ -232,7 +232,7 @@ export const WithShadow: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 32px;">
+        <div class="cdr-docs-region cdr-docs-region--xlarge">
           <h3>Shadowed Surface</h3>
           <p>This surface has a box shadow for depth.</p>
         </div>
@@ -253,7 +253,7 @@ export const RoundedCorners: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Rounded Surface</h3>
           <p>This surface has rounded corners.</p>
         </div>
@@ -274,7 +274,7 @@ export const SandstonePalette: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Sandstone Palette</h3>
           <p>This surface uses the sandstone palette.</p>
         </div>
@@ -294,7 +294,7 @@ export const MembershipSubtle: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Membership Subtle</h3>
           <p>This surface uses the membership-subtle palette.</p>
         </div>
@@ -314,7 +314,7 @@ export const MembershipVibrant: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Membership Vibrant</h3>
           <p>This surface uses the membership-vibrant palette.</p>
         </div>
@@ -334,7 +334,7 @@ export const AsSection: Story = {
     },
     template: `
       <CdrSurface v-bind="args">
-        <div style="padding: 32px;">
+        <div class="cdr-docs-region cdr-docs-region--xlarge">
           <h2>Section Title</h2>
           <p>This surface is rendered as a section element.</p>
         </div>

@@ -19,13 +19,13 @@ export const Default: Story = {
     template: `
       <CdrSplitSurface v-bind="args">
         <template #top>
-          <div style="padding: 24px; background: #f0f0f0;">
+          <div class="cdr-docs-panel--gray-2">
             <h2>Top Section</h2>
             <p>This is the top content area.</p>
           </div>
         </template>
         <template #bottom>
-          <div style="padding: 24px; background: #e0e0e0;">
+          <div class="cdr-docs-panel--gray-3">
             <h2>Bottom Section</h2>
             <p>This is the bottom content area.</p>
           </div>
@@ -47,13 +47,13 @@ export const TopSurface: Story = {
     template: `
       <CdrSplitSurface v-bind="args">
         <template #top>
-          <div style="padding: 32px; background: #4A90E2; color: white;">
+          <div class="cdr-docs-panel--vivid-blue">
             <h2>Featured Content</h2>
             <p>This section has the surface treatment applied.</p>
           </div>
         </template>
         <template #bottom>
-          <div style="padding: 32px;">
+          <div class="cdr-docs-region cdr-docs-region--xlarge">
             <h3>Regular Content</h3>
             <p>This is the standard content area below.</p>
           </div>
@@ -75,13 +75,13 @@ export const BottomSurface: Story = {
     template: `
       <CdrSplitSurface v-bind="args">
         <template #top>
-          <div style="padding: 32px;">
+          <div class="cdr-docs-region cdr-docs-region--xlarge">
             <h3>Regular Content</h3>
             <p>This is the standard content area above.</p>
           </div>
         </template>
         <template #bottom>
-          <div style="padding: 32px; background: #50C878; color: white;">
+          <div class="cdr-docs-panel--vivid-green">
             <h2>Featured Content</h2>
             <p>This section has the surface treatment applied.</p>
           </div>
@@ -103,13 +103,13 @@ export const AsArticle: Story = {
     template: `
       <CdrSplitSurface v-bind="args">
         <template #top>
-          <div style="padding: 24px; background: #f5f5f5;">
+          <div class="cdr-docs-panel--gray-1">
             <h1>Article Title</h1>
             <p>Introduction paragraph</p>
           </div>
         </template>
         <template #bottom>
-          <div style="padding: 24px;">
+          <div class="cdr-docs-region cdr-docs-region--large">
             <p>Article body content goes here...</p>
           </div>
         </template>

@@ -1,0 +1,548 @@
+// .storybook/_docs-helpers.scss
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared demo shapes for story templates.
+// Story templates carry no inline style attributes except dynamic demo
+// controls (`:style` bindings). Every static demo shape used by more than one
+// story is defined here, once, from Cedar tokens. The editing rules from
+// _content.scss apply: tokens only; a value with no token gets a named
+// constant with a why-comment, never a bare literal.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@use '@rei/cdr-tokens/dist/docsite/scss/cdr-tokens' as *;
+@use './_tokens-compat' as compat;
+
+// ── Small print note ────────────────────────────────────────────────────────
+// Replaces the copy-pasted `font-size: 12px; color: #666; …` fragments.
+.cdr-docs-note {
+  @include cdr-text-utility-sans-100;
+
+  color: $cdr-color-text-secondary;
+  margin: 0 0 $cdr-space-quarter-x;
+}
+
+.cdr-docs-note--spaced {
+  margin-bottom: $cdr-space-half-x;
+}
+
+.cdr-docs-note--block {
+  margin-bottom: $cdr-space-one-x;
+}
+
+// ── Demo spacer ─────────────────────────────────────────────────────────────
+// Centering and scroll demos need room to be legible. 100px (10rem) is
+// deliberately not a space-scale step: snapping it down would crowd the demos
+// that depend on the breathing room.
+.cdr-docs-spacer {
+  padding: 10rem;
+  text-align: center;
+}
+
+// ── Demo regions ────────────────────────────────────────────────────────────
+.cdr-docs-region {
+  padding: $cdr-space-one-x;
+}
+
+.cdr-docs-region--large {
+  padding: $cdr-space-one-and-a-half-x;
+}
+
+.cdr-docs-region--dashed {
+  // Marks a bounded demo area (for example "renders nothing here") without
+  // implying a Cedar surface.
+  border: 1px dashed $cdr-color-border-secondary;
+}
+
+// ── Raw input demo ──────────────────────────────────────────────────────────
+// Label-wrapper and form demos pair Cedar labels with plain inputs on
+// purpose; this styles the plain input from tokens.
+.cdr-docs-demo-input {
+  width: 100%;
+  padding: $cdr-space-half-x;
+  border: 1px solid $cdr-color-border-primary;
+  border-radius: $cdr-radius-softer;
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+.cdr-docs-row {
+  display: flex;
+  gap: $cdr-space-half-x;
+  flex-wrap: wrap;
+}
+
+.cdr-docs-row--spaced {
+  gap: $cdr-space-one-x;
+}
+
+.cdr-docs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $cdr-space-one-x;
+}
+
+.cdr-docs-stack--large {
+  gap: $cdr-space-one-and-a-half-x;
+}
+
+.cdr-docs-stack--tight {
+  gap: $cdr-space-three-quarter-x;
+}
+
+.cdr-docs-block {
+  margin: 0 0 $cdr-space-half-x;
+}
+
+.cdr-docs-section {
+  margin: $cdr-space-one-x 0;
+}
+
+.cdr-docs-wide {
+  // Demo column widths. Cedar has no container-width token; these mirror the
+  // doc-site reading widths and exist so the numbers are named once.
+  max-width: 60rem; // 600px
+}
+
+.cdr-docs-narrow {
+  max-width: 40rem; // 400px
+}
+
+.cdr-docs-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.cdr-docs-list-reset {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cdr-docs-block--large {
+  margin-bottom: $cdr-space-one-x;
+}
+
+.cdr-docs-section--top {
+  margin-top: $cdr-space-one-x;
+}
+
+.cdr-docs-flush {
+  margin: 0;
+}
+
+.cdr-docs-region--xlarge {
+  padding: $cdr-space-two-x;
+}
+
+.cdr-docs-eyebrow {
+  @include cdr-text-utility-sans-100;
+
+  color: $cdr-color-text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem; // 1px tracking is demo typography, not a token
+}
+
+// ── Demo panels ─────────────────────────────────────────────────────────────
+// Split-surface demos layer panels to show contrast. The three neutral grays
+// and the two vivid hues are demo semantics with no token equivalents; they
+// are named here so each literal appears once, with its reason.
+.cdr-docs-panel--gray-1 {
+  padding: $cdr-space-one-and-a-half-x;
+  background: #f5f5f5;
+}
+
+.cdr-docs-panel--gray-2 {
+  padding: $cdr-space-one-and-a-half-x;
+  background: #f0f0f0;
+}
+
+.cdr-docs-panel--gray-3 {
+  padding: $cdr-space-one-and-a-half-x;
+  background: #e0e0e0;
+}
+
+.cdr-docs-panel--vivid-blue {
+  padding: $cdr-space-two-x;
+  background: #4a90e2;
+  color: $cdr-color-text-inverse;
+}
+
+.cdr-docs-panel--vivid-green {
+  padding: $cdr-space-two-x;
+  background: #50c878;
+  color: $cdr-color-text-inverse;
+}
+
+.cdr-docs-panel--sky {
+  // Placeholder background for image demos.
+  background-color: lightskyblue;
+}
+
+.cdr-docs-tooltip-stage {
+  // Tooltip demos need large empty space around the trigger so the popover
+  // has room to open in every direction.
+  padding: 15rem; // 150px demo geometry
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10rem; // 100px demo geometry
+}
+
+.cdr-docs-tooltip-stage--flex {
+  padding: 10rem;
+  display: flex;
+  gap: $cdr-space-one-and-a-half-x;
+  justify-content: center;
+}
+
+// ── Spacing utilities (docs only) ────────────────────────────────────────────
+// One-off demo margins expressed as tokens. Prefer the semantic classes
+// above when a shape matches; reach for these only when it does not.
+.cdr-docs-mt-half-x {
+  margin-top: $cdr-space-half-x;
+}
+
+.cdr-docs-mt-one-x {
+  margin-top: $cdr-space-one-x;
+}
+
+.cdr-docs-mb-half-x {
+  margin-bottom: $cdr-space-half-x;
+}
+
+.cdr-docs-mb-three-quarter-x {
+  margin-bottom: $cdr-space-three-quarter-x;
+}
+
+.cdr-docs-mr-half-x {
+  margin-right: $cdr-space-half-x;
+}
+
+.cdr-docs-my-half-x {
+  margin: $cdr-space-half-x 0;
+}
+
+.cdr-docs-section--wide {
+  margin: $cdr-space-two-x 0 $cdr-space-half-x;
+}
+
+// ── Remaining named demo shapes ─────────────────────────────────────────────
+.cdr-docs-strong {
+  font-weight: bold;
+}
+
+.cdr-docs-raw-button {
+  // A deliberately unstyled native button: banner demos show what Cedar
+  // removes, so the reset belongs to the demo, not to Cedar.
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: $cdr-space-quarter-x;
+}
+
+.cdr-docs-target {
+  // Selection demos need a visibly interactive region.
+  cursor: pointer;
+}
+
+.cdr-docs-demo-input--error {
+  width: 100%;
+  padding: $cdr-space-half-x;
+  border: 1px solid $cdr-color-border-error;
+  border-radius: $cdr-radius-softer;
+}
+
+.cdr-docs-error-text {
+  color: $cdr-color-text-error;
+}
+
+.cdr-docs-scrollbox {
+  border: 1px solid $cdr-color-border-primary;
+}
+
+.cdr-docs-scrollbox--tall {
+  height: 30rem; // 300px scroll-demo geometry
+}
+
+.cdr-docs-scrollbox--taller {
+  height: 40rem; // 400px scroll-demo geometry
+}
+
+.cdr-docs-scrollbox--medium {
+  height: 15rem; // 150px
+  width: 30rem; // 300px
+}
+
+.cdr-docs-scrollbox--sidebar {
+  width: 40rem; // 400px
+}
+
+.cdr-docs-overlay {
+  color: $cdr-color-text-inverse;
+  border-radius: $cdr-radius-softer;
+}
+
+.cdr-docs-overlay--dark {
+  background: rgb(0, 0, 0, 0.5); // scrim semantics, not a token
+  padding: $cdr-space-one-x;
+}
+
+.cdr-docs-overlay--darker {
+  background: rgb(0, 0, 0, 0.6); // scrim semantics, not a token
+  padding: $cdr-space-one-and-a-half-x;
+  border-radius: $cdr-radius-softest;
+}
+
+.cdr-docs-overlay--deep {
+  background: rgb(0, 0, 0, 0.5);
+  padding: $cdr-space-one-x;
+  max-width: 30rem;
+}
+
+.cdr-docs-overlay--pill {
+  background: rgb(0, 0, 0, 0.6);
+  padding: $cdr-space-one-x;
+}
+
+.cdr-docs-media--square {
+  aspect-ratio: 1;
+  background: compat.$cdr-color-background-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cdr-docs-media--wide {
+  aspect-ratio: 16/9;
+
+  // Demo gradient for a hero placeholder; hues are demo semantics.
+  background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cdr-docs-badge {
+  width: 6.4rem; // 64px badge geometry
+  height: 6.4rem;
+  background: #2d5a27; // demo brand swatch
+  border-radius: 50%;
+  margin: 0 auto $cdr-space-one-x;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cdr-docs-badge__text {
+  color: $cdr-color-text-inverse;
+
+  @include cdr-text-heading-sans-400;
+}
+
+.cdr-docs-stage-full {
+  height: 100vh;
+  background: compat.$cdr-color-background-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $cdr-space-one-and-a-half-x;
+}
+
+.cdr-docs-grid-item--span-2 {
+  grid-column: span 2;
+}
+
+.cdr-docs-grid-item--span-3 {
+  grid-column: span 3;
+}
+
+.cdr-docs-grid--auto-wide {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+// ── Named demo widths ───────────────────────────────────────────────────────
+// Cedar has no container-width token. These are the reading widths the demos
+// were authored against, named once so the numbers are auditable.
+.cdr-docs-width-800 {
+  max-width: 80rem;
+} // 800px
+.cdr-docs-width-700 {
+  max-width: 70rem;
+} // 700px
+.cdr-docs-width-550 {
+  max-width: 55rem;
+} // 550px
+.cdr-docs-width-540 {
+  max-width: 54rem;
+} // 540px
+.cdr-docs-width-350 {
+  max-width: 35rem;
+} // 350px
+.cdr-docs-width-300 {
+  max-width: 30rem;
+} // 300px
+.cdr-docs-width-280 {
+  max-width: 28rem;
+} // 280px
+.cdr-docs-width-260 {
+  max-width: 26rem;
+} // 260px
+
+// ── Demo navigation item ─────────────────────────────────────────────────────
+// Stands in for a site nav row in popover demos.
+.cdr-docs-nav-item {
+  padding: $cdr-space-three-quarter-x;
+  border-bottom: 1px solid $cdr-color-border-secondary;
+}
+
+// ── Container-query demo region ──────────────────────────────────────────────
+.cdr-docs-cq {
+  container-type: inline-size;
+}
+
+// ── Demo accents and fills ───────────────────────────────────────────────────
+// The blue/red accents mirror the diagram tints above: hue semantics that
+// exist to make a demo readable, not Cedar palette values.
+.cdr-docs-accent-blue {
+  margin: 0;
+  color: #2c6ecb;
+}
+
+.cdr-docs-swatch-red {
+  // Arbitrary non-Cedar color on purpose: the link-inheritance demo needs a
+  // hue Cedar does not ship to prove inheritance.
+  color: #b11020;
+}
+
+.cdr-docs-fluid {
+  max-width: 100%;
+}
+
+.cdr-docs-fill {
+  height: 100%;
+}
+
+.cdr-docs-note--top {
+  margin: $cdr-space-one-x 0 0;
+}
+
+.cdr-docs-note--top-large {
+  margin: $cdr-space-one-and-a-half-x 0 0;
+}
+
+.cdr-docs-inverse {
+  color: $cdr-color-text-inverse;
+}
+
+// ── Demo surfaces ───────────────────────────────────────────────────────────
+// A tinted panel that frames a form or interactive demo.
+.cdr-docs-surface {
+  padding: $cdr-space-one-and-a-half-x;
+  background: compat.$cdr-color-background-secondary;
+  border-radius: $cdr-radius-softer;
+}
+
+// A neutral diagram box for layout demos (grid, container, surface).
+.cdr-docs-box {
+  padding: $cdr-space-one-x;
+  border: 1px solid $cdr-color-border-primary;
+}
+
+.cdr-docs-box--large {
+  padding: $cdr-space-one-and-a-half-x;
+}
+
+.cdr-docs-box--center {
+  text-align: center;
+}
+
+.cdr-docs-box--dashed {
+  border: 2px dashed $cdr-color-border-primary;
+}
+
+// Demo box for CdrLayout stories. The background and min-height are set inline
+// because each story varies them; all static styling comes from tokens.
+.cdr-docs-demo-box {
+  border-radius: $cdr-radius-softer;
+  padding: $cdr-space-one-x;
+  color: $cdr-color-text-inverse;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Breakpoint diagram tints. These hues are semantic to the demos (each tint
+// marks a responsive step) and exist nowhere in the token palette; they are
+// named here so the literals appear exactly once and with their reason.
+.cdr-docs-box--tint-blue {
+  border-color: #2c6ecb;
+  background: #e8f1fc;
+}
+
+.cdr-docs-box--tint-green {
+  border-color: #0a845f;
+  background: #e5f5f0;
+}
+
+.cdr-docs-box--tint-warm {
+  background: #fef3e5;
+}
+
+// ── Demo grids ──────────────────────────────────────────────────────────────
+.cdr-docs-grid {
+  display: grid;
+  gap: $cdr-space-one-x;
+}
+
+.cdr-docs-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cdr-docs-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cdr-docs-grid--auto {
+  // minmax(200px, 1fr) is demo geometry, not a scale value.
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+// Responsive demo grid. These breakpoints are story-demo widths, not Cedar
+// token breakpoints (Cedar sm/md/lg are 768/992/1232). The story intentionally
+// shows 1 → 2 → 3 columns around the small tablet and laptop widths.
+.cdr-docs-grid-responsive {
+  grid-template-columns: 1fr;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ── Demo media blocks ───────────────────────────────────────────────────────
+// Stands in for imagery/panels inside layout demos. Demo geometry (150px
+// height) is not a token; it is the size the demos were authored against.
+.cdr-docs-media {
+  min-height: 15rem; // 150px demo geometry
+  border-radius: $cdr-radius-softer;
+  margin-bottom: $cdr-space-three-quarter-x;
+}
+
+.cdr-docs-media--blue {
+  background: #e8f1fc;
+}
+
+.cdr-docs-media--green {
+  background: #e5f5f0;
+}
+
+.cdr-docs-media--warm {
+  background: #fef3e5;
+}
+
+.cdr-docs-media--neutral {
+  background: compat.$cdr-color-background-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

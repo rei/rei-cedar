@@ -34,16 +34,16 @@ export const FluidResponsive: Story = {
     },
     template: `
       <div>
-        <p style="margin-bottom: 24px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block cdr-docs-section">
           Abstract provides fluid, responsive text that adapts based on container width. 
           Resize the viewport or the container to see the text size change.
         </p>
         
-        <h3 style="margin-bottom: 8px;">Full Width Container</h3>
+        <h3 class="cdr-docs-block">Full Width Container</h3>
         <CdrAbstract v-bind="args">{{ defaultContent }}</CdrAbstract>
         
-        <h3 style="margin: 32px 0 8px 0;">Constrained Container (540px max-width)</h3>
-        <div style="max-width: 540px; border: 1px dashed #ff6b6b; padding: 16px; container-type: inline-size;">
+        <h3 class="cdr-docs-section--wide">Constrained Container (540px max-width)</h3>
+        <div class="cdr-docs-width-540 cdr-docs-region cdr-docs-cq">
           <CdrAbstract v-bind="args">{{ defaultContent }}</CdrAbstract>
         </div>
       </div>
@@ -60,17 +60,17 @@ export const DifferentTags: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As paragraph (default)</p>
+          <p class="cdr-docs-note">As paragraph (default)</p>
           <CdrAbstract tag="p">{{ defaultContent }}</CdrAbstract>
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As span</p>
+          <p class="cdr-docs-note">As span</p>
           <CdrAbstract tag="span">{{ defaultContent }}</CdrAbstract>
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As h1</p>
+          <p class="cdr-docs-note">As h1</p>
           <CdrAbstract tag="h1">{{ defaultContent }}</CdrAbstract>
         </div>
       </div>
@@ -82,14 +82,14 @@ export const InArticle: Story = {
   render: () => ({
     components: { CdrAbstract },
     template: `
-      <article style="max-width: 800px;">
-        <h1 style="margin-bottom: 16px;">Nutrition for Distance Running</h1>
+      <article class="cdr-docs-width-800">
+        <h1 class="cdr-docs-block--large">Nutrition for Distance Running</h1>
         <CdrAbstract>
           Fueling well is the key to longevity and improvement in running. Our experts guide you 
           on filling your plate for your goals, whether you're training for a marathon or just 
           enjoying regular runs.
         </CdrAbstract>
-        <div style="margin-top: 24px; color: #666;">
+        <div class="cdr-docs-note cdr-docs-note--top-large">
           <p>Article content would continue here...</p>
         </div>
       </article>
@@ -102,7 +102,7 @@ export const MultipleAbstracts: Story = {
     components: { CdrAbstract },
     template: `
       <div class="story-spacing story-spacing--vertical">
-        <div style="max-width: 700px;">
+        <div class="cdr-docs-width-700">
           <h2>Trail Running Essentials</h2>
           <CdrAbstract>
             Discover the gear you need to tackle technical terrain with confidence. 
@@ -110,7 +110,7 @@ export const MultipleAbstracts: Story = {
           </CdrAbstract>
         </div>
         
-        <div style="max-width: 700px;">
+        <div class="cdr-docs-width-700">
           <h2>Winter Camping Guide</h2>
           <CdrAbstract>
             Learn how to stay warm and safe during cold-weather adventures. 
@@ -118,7 +118,7 @@ export const MultipleAbstracts: Story = {
           </CdrAbstract>
         </div>
         
-        <div style="max-width: 700px;">
+        <div class="cdr-docs-width-700">
           <h2>Beginner's Climbing Course</h2>
           <CdrAbstract>
             Start your climbing journey with proper technique and safety knowledge. 

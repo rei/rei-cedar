@@ -124,7 +124,7 @@
 /* All tree items — base styling */
 [role='treeitem'] {
   border-radius: 8px;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   position: relative;
   transition:
     background-color 0.2s ease,
@@ -132,41 +132,41 @@
 }
 
 [role='treeitem']:hover {
-  background-color: #f7f5f3; /* $cdr-color-background-primary */
-  color: #2e2e2b;
+  background-color: var(--cdr-color-background-primary); /* $cdr-color-background-primary */
+  color: var(--cdr-color-text-emphasis);
 }
 
 [role='treeitem']:active {
-  background-color: #edeae3; /* warm-grey-200 */
-  color: #2e2e2b;
+  background-color: #edeae3; /* warm-grey-200 — no token; named here */
+  color: var(--cdr-color-text-emphasis);
 }
 
 /* Root/group items — section headers (like doc site primary labels) */
 [data-nodetype='root'],
 [data-nodetype='group'] {
   font-weight: 500;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   letter-spacing: 0.02em;
 }
 
 /* Component items */
 [data-nodetype='component'] {
   font-weight: 400;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
 }
 
 /* Story and docs links */
 [data-nodetype='story'],
 [data-nodetype='docs'] {
   font-weight: 400;
-  color: #4b4a48; /* $cdr-color-text-secondary */
+  color: var(--cdr-color-text-secondary); /* $cdr-color-text-secondary */
 }
 
 /* Selected state — spruce bar on left, like doc site [aria-current='page'] */
 [data-selected='true'],
 [aria-current='true'] {
   background-color: transparent;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   font-weight: 500;
 }
 
@@ -179,7 +179,7 @@
   height: 50%;
   width: 3px;
   border-radius: 2px;
-  background-color: #1f513f; /* $cdr-color-text-brand — spruce bar */
+  background-color: var(--cdr-color-text-brand); /* $cdr-color-text-brand — spruce bar */
 }
 
 /* Search field */

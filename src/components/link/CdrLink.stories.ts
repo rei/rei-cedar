@@ -70,7 +70,7 @@ export const InheritColor: Story = {
       return { args };
     },
     template: `
-      <p style="color: #b11020;">
+      <p class="cdr-docs-swatch-red">
         This text is red and the <CdrLink v-bind="args">link inherits the color</CdrLink>.
       </p>
     `,

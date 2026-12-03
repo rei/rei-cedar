@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { storybookViewports as viewports } from '../../storybook-viewports';
+
 // Browser guard for the per-component "Custom properties" pages.
 //
 // These stories are documentation-only, so the things worth checking are that
@@ -24,13 +26,6 @@ const components = [
   'select',
   'switch',
   'toast',
-];
-
-const viewports = [
-  { label: '375x812', width: 375, height: 812 },
-  { label: '768x1024', width: 768, height: 1024 },
-  { label: '1280x800', width: 1280, height: 800 },
-  { label: '1920x1080', width: 1920, height: 1080 },
 ];
 
 const storyUrl = (component: string, story: string) =>

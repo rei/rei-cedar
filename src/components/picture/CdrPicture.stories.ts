@@ -140,7 +140,7 @@ export const SquareRatio: Story = {
       return { args };
     },
     template: `
-      <div style="max-width: 400px;">
+      <div class="cdr-docs-narrow">
         <CdrPicture v-bind="args" />
       </div>
     `,

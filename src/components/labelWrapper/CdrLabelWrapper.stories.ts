@@ -173,7 +173,7 @@ export const MultipleCheckboxes: Story = {
       return { args };
     },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div class="cdr-docs-stack cdr-docs-stack--tight">
         <CdrLabelWrapper v-bind="args">
           <template #input>
             <input type="checkbox" />

@@ -190,9 +190,9 @@ export const WithOverlay: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" fit="cover" />
         </template>
         <template #content>
-          <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start;">
-            <CdrText tag="h2" style="color: white;">Overlay Content</CdrText>
-            <CdrText style="color: white;">
+          <div class="cdr-docs-stack cdr-docs-stack--tight">
+            <CdrText tag="h2" class="cdr-docs-inverse">Overlay Content</CdrText>
+            <CdrText class="cdr-docs-inverse">
               Content overlays the media in this configuration.
             </CdrText>
             <CdrButton modifier="primary">Explore Now</CdrButton>

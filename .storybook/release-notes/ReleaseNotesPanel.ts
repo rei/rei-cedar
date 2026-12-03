@@ -2,6 +2,9 @@ import React from 'react';
 import { releaseNotesData } from '../generated/release-notes.generated';
 import { markdownToHtml } from './markdown-to-html';
 
+// Manager-frame React styles. The manager does not load cdr-reset (root is
+// 16px), so px values are correct here; keep this the only place the addon
+// hardcodes chrome values.
 const panelStyle: React.CSSProperties = {
   padding: '16px 20px',
   fontFamily: 'Graphik, "Graphik fallback", "Helvetica Neue", sans-serif',

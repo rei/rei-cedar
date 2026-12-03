@@ -132,7 +132,7 @@ export const WithIconLeft: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Default banner with icon</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Default banner with icon</p>
           <CdrBanner type="default">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -144,7 +144,7 @@ export const WithIconLeft: Story = {
         </div>
 
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Info banner with icon</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Info banner with icon</p>
           <CdrBanner type="info">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -156,7 +156,7 @@ export const WithIconLeft: Story = {
         </div>
 
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Warning banner with icon</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Warning banner with icon</p>
           <CdrBanner type="warning">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -168,7 +168,7 @@ export const WithIconLeft: Story = {
         </div>
 
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Success banner with icon</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Success banner with icon</p>
           <CdrBanner type="success">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -180,7 +180,7 @@ export const WithIconLeft: Story = {
         </div>
 
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Error banner with icon</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Error banner with icon</p>
           <CdrBanner type="error">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -201,7 +201,7 @@ export const WithIconRight: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with close button</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Banner with close button</p>
           <CdrBanner type="success">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -245,7 +245,7 @@ export const WithInfoAction: Story = {
         <template #info-action>
           <button 
             aria-label="More information"
-            style="background: none; border: none; cursor: pointer; padding: 4px;"
+            class="cdr-docs-raw-button"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
@@ -263,7 +263,7 @@ export const MultipleSlots: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with icon-left and message-body</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Banner with icon-left and message-body</p>
           <CdrBanner type="warning">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -279,7 +279,7 @@ export const MultipleSlots: Story = {
         </div>
 
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with all slots</p>
+          <p class="cdr-docs-note cdr-docs-note--spaced">Banner with all slots</p>
           <CdrBanner type="info">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -290,7 +290,7 @@ export const MultipleSlots: Story = {
             <template #icon-right>
               <button 
                 aria-label="Close"
-                style="background: none; border: none; cursor: pointer; padding: 4px;"
+                class="cdr-docs-raw-button"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
                   <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
@@ -305,7 +305,7 @@ export const MultipleSlots: Story = {
             <template #info-action>
               <button 
                 aria-label="More information"
-                style="background: none; border: none; cursor: pointer; padding: 4px;"
+                class="cdr-docs-raw-button"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
@@ -325,7 +325,7 @@ export const UseCases: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <h3 style="margin-bottom: 8px;">Promotional Message</h3>
+          <h3 class="cdr-docs-block">Promotional Message</h3>
           <CdrBanner type="info">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -337,7 +337,7 @@ export const UseCases: Story = {
         </div>
 
         <div>
-          <h3 style="margin-bottom: 8px;">System Maintenance Notice</h3>
+          <h3 class="cdr-docs-block">System Maintenance Notice</h3>
           <CdrBanner type="warning">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -352,7 +352,7 @@ export const UseCases: Story = {
         </div>
 
         <div>
-          <h3 style="margin-bottom: 8px;">Order Confirmation</h3>
+          <h3 class="cdr-docs-block">Order Confirmation</h3>
           <CdrBanner type="success">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -367,7 +367,7 @@ export const UseCases: Story = {
         </div>
 
         <div>
-          <h3 style="margin-bottom: 8px;">Payment Failed</h3>
+          <h3 class="cdr-docs-block">Payment Failed</h3>
           <CdrBanner type="error">
             <template #icon-left>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
@@ -382,7 +382,7 @@ export const UseCases: Story = {
         </div>
 
         <div>
-          <h3 style="margin-bottom: 8px;">Cookie Consent</h3>
+          <h3 class="cdr-docs-block">Cookie Consent</h3>
           <CdrBanner type="default">
             We use cookies to improve your experience on our site
             <template #message-body>

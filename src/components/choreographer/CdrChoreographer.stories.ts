@@ -66,6 +66,6 @@ export const WithImage: Story = {
       ];
       return { schema };
     },
-    template: '<div style="max-width: 550px;"><CdrChoreographer :schema="schema" /></div>',
+    template: '<div class="cdr-docs-width-550"><CdrChoreographer :schema="schema" /></div>',
   }),
 };

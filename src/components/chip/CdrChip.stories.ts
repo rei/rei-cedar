@@ -88,7 +88,7 @@ export const WithIconRightLongText: Story = {
   render: () => ({
     components: { CdrChip, IconXLg },
     template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <div class="cdr-docs-row">
         <CdrChip>
           Very Long Filter Name That Should Have Proper Spacing
           <template #icon-right>
@@ -178,8 +178,8 @@ export const FilterChip: Story = {
     },
     template: `
       <div>
-        <p style="margin-bottom: 12px; color: #666;">Active Filters:</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <p class="cdr-docs-note cdr-docs-note--spaced">Active Filters:</p>
+        <div class="cdr-docs-row">
           <CdrChip
             v-for="(filter, index) in filters"
             :key="filter"
@@ -192,7 +192,7 @@ export const FilterChip: Story = {
             </template>
           </CdrChip>
         </div>
-        <p v-if="filters.length === 0" style="margin-top: 12px; color: #999;">
+        <p v-if="filters.length === 0" class="cdr-docs-note cdr-docs-note--top">
           No active filters
         </p>
       </div>
@@ -216,8 +216,8 @@ export const FilterChipLongText: Story = {
     },
     template: `
       <div>
-        <p style="margin-bottom: 12px; color: #666;">Active Filters (Long Text):</p>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <p class="cdr-docs-note cdr-docs-note--spaced">Active Filters (Long Text):</p>
+        <div class="cdr-docs-row">
           <CdrChip
             v-for="(filter, index) in filters"
             :key="filter"
@@ -230,7 +230,7 @@ export const FilterChipLongText: Story = {
             </template>
           </CdrChip>
         </div>
-        <p v-if="filters.length === 0" style="margin-top: 12px; color: #999;">
+        <p v-if="filters.length === 0" class="cdr-docs-note cdr-docs-note--top">
           No active filters
         </p>
       </div>
@@ -272,7 +272,7 @@ export const ChipGroupRadio: Story = {
             {{ month }}
           </CdrChip>
         </CdrChipGroup>
-        <p style="margin-top: 16px; color: #666;">Selected: {{ selectedMonth }}</p>
+        <p class="cdr-docs-note cdr-docs-note--top">Selected: {{ selectedMonth }}</p>
       </div>
     `,
   }),
@@ -308,7 +308,7 @@ export const ChipGroupCheckbox: Story = {
             {{ month }}
           </CdrChip>
         </CdrChipGroup>
-        <p style="margin-top: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--top">
           Selected: {{ selectedMonths.length > 0 ? selectedMonths.join(', ') : 'None' }}
         </p>
       </div>
@@ -342,7 +342,7 @@ export const MultipleChips: Story = {
   render: () => ({
     components: { CdrChip, IconHeartStroke },
     template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <div class="cdr-docs-row">
         <CdrChip>Hiking</CdrChip>
         <CdrChip>Camping</CdrChip>
         <CdrChip>Backpacking</CdrChip>
@@ -362,7 +362,7 @@ export const MultipleChipsLongText: Story = {
   render: () => ({
     components: { CdrChip, IconHeartStroke },
     template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <div class="cdr-docs-row">
         <CdrChip>Extended Hiking Activity</CdrChip>
         <CdrChip>Camping Experience Weekend</CdrChip>
         <CdrChip>Backpacking Adventure Trip</CdrChip>
@@ -390,7 +390,7 @@ export const BothIconsLongText: Story = {
   render: () => ({
     components: { CdrChip, IconHeartStroke, IconXLg },
     template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <div class="cdr-docs-row">
         <CdrChip>
           <template #icon-left>
             <IconHeartStroke inherit-color size="small" />

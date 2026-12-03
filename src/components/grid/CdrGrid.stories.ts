@@ -23,11 +23,11 @@ export const Default: Story = {
       return { args, items };
     },
     template: `
-      <CdrGrid v-bind="args" style="grid-template-columns: repeat(3, 1fr);">
+      <CdrGrid v-bind="args" class="cdr-docs-grid--3">
         <div 
           v-for="item in items" 
           :key="item"
-          style="border: 1px solid #999; padding: 24px; text-align: center; background: #f5f5f5;"
+          class="cdr-docs-box cdr-docs-box--large cdr-docs-box--center"
         >
           {{ item }}
         </div>
@@ -43,11 +43,11 @@ export const ThreeColumns: Story = {
       return { items };
     },
     template: `
-      <CdrGrid gutter="medium" style="grid-template-columns: repeat(3, 1fr);">
+      <CdrGrid gutter="medium" class="cdr-docs-grid--3">
         <div 
           v-for="item in items" 
           :key="item"
-          style="border: 2px dashed #2c6ecb; padding: 24px; text-align: center; background: #e8f1fc;"
+          class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center cdr-docs-box--tint-blue"
         >
           Item {{ item }}
         </div>
@@ -64,27 +64,17 @@ export const ResponsiveColumns: Story = {
     },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           Resize the viewport to see the grid change from 1 column (small) to 2 columns (medium) to 3 columns (large).
         </p>
-        <CdrGrid 
-          gutter="small@xs medium@sm large@md" 
-          style="
-            grid-template-columns: 1fr;
-            
-            @media (min-width: 768px) {
-              grid-template-columns: repeat(2, 1fr);
-            }
-            
-            @media (min-width: 1024px) {
-              grid-template-columns: repeat(3, 1fr);
-            }
-          "
+        <CdrGrid
+          gutter="small@xs medium@sm large@md"
+          class="cdr-docs-grid-responsive"
         >
           <div 
             v-for="item in items" 
             :key="item"
-            style="border: 1px solid #999; padding: 16px; text-align: center;"
+            class="cdr-docs-box cdr-docs-box--center"
           >
             {{ item }}
           </div>
@@ -100,30 +90,30 @@ export const GutterSizes: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <h3 style="margin-bottom: 8px;">None</h3>
-          <CdrGrid gutter="none" style="grid-template-columns: repeat(4, 1fr);">
-            <div v-for="i in 4" :key="i" style="border: 1px solid #999; padding: 16px; text-align: center; background: #f5f5f5;">{{ i }}</div>
+          <h3 class="cdr-docs-block">None</h3>
+          <CdrGrid gutter="none" class="cdr-docs-grid--4">
+            <div v-for="i in 4" :key="i" class="cdr-docs-box cdr-docs-box--center cdr-docs-panel--gray-1">{{ i }}</div>
           </CdrGrid>
         </div>
         
         <div>
-          <h3 style="margin-bottom: 8px;">Small</h3>
-          <CdrGrid gutter="small" style="grid-template-columns: repeat(4, 1fr);">
-            <div v-for="i in 4" :key="i" style="border: 1px solid #999; padding: 16px; text-align: center; background: #f5f5f5;">{{ i }}</div>
+          <h3 class="cdr-docs-block">Small</h3>
+          <CdrGrid gutter="small" class="cdr-docs-grid--4">
+            <div v-for="i in 4" :key="i" class="cdr-docs-box cdr-docs-box--center cdr-docs-panel--gray-1">{{ i }}</div>
           </CdrGrid>
         </div>
         
         <div>
-          <h3 style="margin-bottom: 8px;">Medium</h3>
-          <CdrGrid gutter="medium" style="grid-template-columns: repeat(4, 1fr);">
-            <div v-for="i in 4" :key="i" style="border: 1px solid #999; padding: 16px; text-align: center; background: #f5f5f5;">{{ i }}</div>
+          <h3 class="cdr-docs-block">Medium</h3>
+          <CdrGrid gutter="medium" class="cdr-docs-grid--4">
+            <div v-for="i in 4" :key="i" class="cdr-docs-box cdr-docs-box--center cdr-docs-panel--gray-1">{{ i }}</div>
           </CdrGrid>
         </div>
         
         <div>
-          <h3 style="margin-bottom: 8px;">Large</h3>
-          <CdrGrid gutter="large" style="grid-template-columns: repeat(4, 1fr);">
-            <div v-for="i in 4" :key="i" style="border: 1px solid #999; padding: 16px; text-align: center; background: #f5f5f5;">{{ i }}</div>
+          <h3 class="cdr-docs-block">Large</h3>
+          <CdrGrid gutter="large" class="cdr-docs-grid--4">
+            <div v-for="i in 4" :key="i" class="cdr-docs-box cdr-docs-box--center cdr-docs-panel--gray-1">{{ i }}</div>
           </CdrGrid>
         </div>
       </div>
@@ -138,11 +128,11 @@ export const AsList: Story = {
       return { items };
     },
     template: `
-      <CdrGrid tag="ul" gutter="medium" style="grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; margin: 0;">
+      <CdrGrid tag="ul" gutter="medium" class="cdr-docs-grid--3 cdr-docs-list-reset">
         <li 
           v-for="item in items" 
           :key="item"
-          style="border: 1px solid #999; padding: 16px; text-align: center;"
+          class="cdr-docs-box cdr-docs-box--center"
         >
           List Item {{ item }}
         </li>
@@ -155,21 +145,21 @@ export const CardGrid: Story = {
   render: () => ({
     components: { CdrGrid },
     template: `
-      <CdrGrid gutter="large" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
-        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: white;">
-          <div style="height: 150px; background: #e8f1fc; border-radius: 4px; margin-bottom: 12px;"></div>
-          <h4 style="margin: 0 0 8px 0;">Card Title 1</h4>
-          <p style="margin: 0; color: #666; font-size: 14px;">Card description goes here</p>
+      <CdrGrid gutter="large" class="cdr-docs-grid--auto-wide">
+        <div class="cdr-docs-box">
+          <div class="cdr-docs-media cdr-docs-media--blue"></div>
+          <h4 class="cdr-docs-block">Card Title 1</h4>
+          <p class="cdr-docs-note">Card description goes here</p>
         </div>
-        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: white;">
-          <div style="height: 150px; background: #e5f5f0; border-radius: 4px; margin-bottom: 12px;"></div>
-          <h4 style="margin: 0 0 8px 0;">Card Title 2</h4>
-          <p style="margin: 0; color: #666; font-size: 14px;">Card description goes here</p>
+        <div class="cdr-docs-box">
+          <div class="cdr-docs-media cdr-docs-media--green"></div>
+          <h4 class="cdr-docs-block">Card Title 2</h4>
+          <p class="cdr-docs-note">Card description goes here</p>
         </div>
-        <div style="border: 1px solid #ddd; border-radius: 8px; padding: 16px; background: white;">
-          <div style="height: 150px; background: #fef3e5; border-radius: 4px; margin-bottom: 12px;"></div>
-          <h4 style="margin: 0 0 8px 0;">Card Title 3</h4>
-          <p style="margin: 0; color: #666; font-size: 14px;">Card description goes here</p>
+        <div class="cdr-docs-box">
+          <div class="cdr-docs-media cdr-docs-media--warm"></div>
+          <h4 class="cdr-docs-block">Card Title 3</h4>
+          <p class="cdr-docs-note">Card description goes here</p>
         </div>
       </CdrGrid>
     `,
@@ -180,20 +170,17 @@ export const ComplexLayout: Story = {
   render: () => ({
     components: { CdrGrid },
     template: `
-      <CdrGrid 
-        gutter="large" 
-        style="
-          grid-template-columns: repeat(4, 1fr);
-          grid-template-rows: auto;
-        "
+      <CdrGrid
+        gutter="large"
+        class="cdr-docs-grid--4"
       >
-        <div style="grid-column: span 2; border: 2px solid #2c6ecb; padding: 24px; background: #e8f1fc;">
+        <div class="cdr-docs-grid-item--span-2 cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--tint-blue">
           Spans 2 columns
         </div>
-        <div style="border: 1px solid #999; padding: 24px; background: #f5f5f5;">Column 1</div>
-        <div style="border: 1px solid #999; padding: 24px; background: #f5f5f5;">Column 2</div>
-        <div style="border: 1px solid #999; padding: 24px; background: #f5f5f5;">Column 3</div>
-        <div style="grid-column: span 3; border: 2px solid #0a845f; padding: 24px; background: #e5f5f0;">
+        <div class="cdr-docs-box cdr-docs-box--large cdr-docs-panel--gray-1">Column 1</div>
+        <div class="cdr-docs-box cdr-docs-box--large cdr-docs-panel--gray-1">Column 2</div>
+        <div class="cdr-docs-box cdr-docs-box--large cdr-docs-panel--gray-1">Column 3</div>
+        <div class="cdr-docs-grid-item--span-3 cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--tint-green">
           Spans 3 columns
         </div>
       </CdrGrid>

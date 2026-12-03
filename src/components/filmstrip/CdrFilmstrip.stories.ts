@@ -424,13 +424,13 @@ export const EmptyStates: Story = {
     template:
       '<div>' +
       '<p><strong>Empty model.</strong> The adapter returned no frames, so nothing renders — the heading slot included:</p>' +
-      '<div style="border: 1px dashed #757575; padding: 16px;">' +
+      '<div class="cdr-docs-region cdr-docs-region--dashed">' +
       '<CdrFilmstrip :model="emptyModel" :adapter="emptyAdapter">' +
       '<template #heading><h3>This heading will not render</h3></template>' +
       '</CdrFilmstrip>' +
       '</div>' +
       '<p><strong>Missing adapter.</strong> Cedar logs one console warning ("No adapter provided for CdrFilmstrip") and renders nothing:</p>' +
-      '<div style="border: 1px dashed #757575; padding: 16px;">' +
+      '<div class="cdr-docs-region cdr-docs-region--dashed">' +
       '<CdrFilmstrip :model="emptyModel" />' +
       '</div>' +
       '</div>',

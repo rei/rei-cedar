@@ -53,7 +53,7 @@ export const Default: Story = {
     setup() {
       return { args };
     },
-    template: '<CdrImg v-bind="args" style="max-width: 600px;" />',
+    template: '<CdrImg v-bind="args" class="cdr-docs-wide" />',
   }),
 };
 
@@ -63,32 +63,32 @@ export const AspectRatios: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">16:9 (Landscape)</p>
+          <p class="cdr-docs-note">16:9 (Landscape)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Landscape" 
             ratio="16/9"
-            style="max-width: 600px; background-color: lightskyblue;"
+            class="cdr-docs-wide cdr-docs-panel--sky"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">4:3 (Standard)</p>
+          <p class="cdr-docs-note">4:3 (Standard)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Standard" 
             ratio="4/3"
-            style="max-width: 600px; background-color: lightskyblue;"
+            class="cdr-docs-wide cdr-docs-panel--sky"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">1:1 (Square)</p>
+          <p class="cdr-docs-note">1:1 (Square)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Square" 
             ratio="1/1"
-            style="max-width: 400px; background-color: lightskyblue;"
+            class="cdr-docs-narrow cdr-docs-panel--sky"
           />
         </div>
       </div>
@@ -102,24 +102,24 @@ export const ObjectFit: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Cover (default)</p>
+          <p class="cdr-docs-note">Cover (default)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Cover" 
             ratio="4/1"
             fit="cover"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Contain</p>
+          <p class="cdr-docs-note">Contain</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Contain" 
             ratio="4/1"
             fit="contain"
-            style="max-width: 600px; background-color: lightskyblue;"
+            class="cdr-docs-wide cdr-docs-panel--sky"
           />
         </div>
       </div>
@@ -133,50 +133,50 @@ export const ObjectPosition: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Center (default)</p>
+          <p class="cdr-docs-note">Center (default)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Center" 
             ratio="4/1"
             fit="cover"
             position="center"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Top</p>
+          <p class="cdr-docs-note">Top</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Top" 
             ratio="4/1"
             fit="cover"
             position="top"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Bottom Left</p>
+          <p class="cdr-docs-note">Bottom Left</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Bottom left" 
             ratio="4/1"
             fit="cover"
             position="bottom left"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Custom (10% 75%)</p>
+          <p class="cdr-docs-note">Custom (10% 75%)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Custom position" 
             ratio="4/1"
             fit="cover"
             position="10% 75%"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
       </div>
@@ -190,43 +190,43 @@ export const BorderRadius: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Soft (token)</p>
+          <p class="cdr-docs-note">Soft (token)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Soft radius" 
             radius="soft"
-            style="max-width: 400px;"
+            class="cdr-docs-narrow"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Softer (token)</p>
+          <p class="cdr-docs-note">Softer (token)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Softer radius" 
             radius="softer"
-            style="max-width: 400px;"
+            class="cdr-docs-narrow"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Round (token)</p>
+          <p class="cdr-docs-note">Round (token)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Round" 
             radius="round"
             ratio="1/1"
-            style="max-width: 300px;"
+            class="cdr-docs-width-300"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">Custom (33%)</p>
+          <p class="cdr-docs-note">Custom (33%)</p>
           <CdrImg 
             src="https://www.rei.com/dam/gerlach_090622_0135_web_lg.jpeg?t=ea16by9md" 
             alt="Custom radius" 
             radius="33%"
-            style="max-width: 400px;"
+            class="cdr-docs-narrow"
           />
         </div>
       </div>
@@ -240,7 +240,7 @@ export const Combined: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
+          <p class="cdr-docs-note">
             Square aspect ratio + Round border + Cover fit
           </p>
           <CdrImg 
@@ -250,12 +250,12 @@ export const Combined: Story = {
             fit="cover"
             radius="round"
             position="center"
-            style="max-width: 300px;"
+            class="cdr-docs-width-300"
           />
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">
+          <p class="cdr-docs-note">
             16:9 aspect ratio + Soft border + Cover fit + Top position
           </p>
           <CdrImg 
@@ -265,7 +265,7 @@ export const Combined: Story = {
             fit="cover"
             radius="soft"
             position="top"
-            style="max-width: 600px;"
+            class="cdr-docs-wide"
           />
         </div>
       </div>
@@ -278,7 +278,7 @@ export const ResponsiveImage: Story = {
     components: { CdrImg },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           This image uses srcset for responsive loading. The browser will choose the appropriate size.
         </p>
         <CdrImg 
@@ -291,7 +291,7 @@ export const ResponsiveImage: Story = {
           sizes="(max-width: 600px) 400px, (max-width: 1000px) 800px, 1200px"
           alt="Responsive image" 
           ratio="16/9"
-          style="max-width: 100%;"
+          class="cdr-docs-fluid"
         />
       </div>
     `,
@@ -303,10 +303,10 @@ export const LazyLoading: Story = {
     components: { CdrImg },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           This image uses lazy loading. It will only load when it comes into the viewport.
         </p>
-        <div style="height: 100vh; background: #f5f5f5; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+        <div class="cdr-docs-stage-full">
           <p>Scroll down to see the lazy-loaded image</p>
         </div>
         <CdrImg 
@@ -314,7 +314,7 @@ export const LazyLoading: Story = {
           alt="Lazy loaded image" 
           loading="lazy"
           ratio="16/9"
-          style="max-width: 600px;"
+          class="cdr-docs-wide"
         />
       </div>
     `,

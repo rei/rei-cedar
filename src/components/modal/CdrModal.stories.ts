@@ -204,7 +204,7 @@ export const AlertDialog: Story = {
           <CdrText>
             Are you sure you want to delete this item? This action cannot be undone.
           </CdrText>
-          <div style="display: flex; gap: 8px; margin-top: 16px;">
+          <div class="cdr-docs-row cdr-docs-mt-one-x">
             <CdrButton modifier="primary" @click="handleDelete">Delete</CdrButton>
             <CdrButton modifier="secondary" @click="closeModal">Cancel</CdrButton>
           </div>
