@@ -1,12 +1,10 @@
 <template>
-  <div
-    class="custom-frame"
-    :data-focus="true"
-    tabindex="0"
-  >
+  <div class="custom-frame">
+    <!-- Decorative image: the title, category, and description below carry the
+         content, so the alt text stays empty instead of repeating them. -->
     <img
       :src="imageUrl"
-      :alt="title"
+      alt=""
       class="custom-frame__image"
     />
     <div class="custom-frame__content">
@@ -23,6 +21,13 @@ interface Props {
   description: string;
   imageUrl: string;
   category: string;
+  /**
+   * CdrFilmstripEngine passes every frame a managed roving tabindex. This
+   * frame is static content with no primary action, so the prop is declared
+   * to keep the value off the root element and never rendered — a static card
+   * must not become a tab stop or show a focus ring.
+   */
+  tabindex?: string;
 }
 
 defineProps<Props>();
@@ -39,13 +44,7 @@ defineProps<Props>();
   background: $cdr-color-background-secondary;
   border-radius: $cdr-radius-softer;
   min-width: 200px;
-  cursor: pointer;
   transition: box-shadow $cdr-duration-2-x $cdr-timing-function-ease;
-
-  &:focus-visible {
-    outline: 2px solid $cdr-color-border-brand;
-    outline-offset: 2px;
-  }
 
   &:hover {
     box-shadow: $cdr-prominence-raised;
