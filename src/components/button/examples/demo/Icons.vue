@@ -202,10 +202,7 @@
       </cdr-button>
     </div>
     <div class="button-example inset">
-      <div
-        class="button-text-wrap"
-        style="max-width: 300px"
-      >
+      <div class="button-text-wrap cdr-docs-width-300">
         <cdr-button
           size="medium"
           modifier="secondary"

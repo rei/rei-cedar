@@ -151,7 +151,7 @@
     </cdr-link>
 
     <h3>Variant: Inherit Color</h3>
-    <div style="color: red">
+    <div class="cdr-docs-inherit-red">
       <cdr-link
         href="#foo"
         :inherit-color="true"
@@ -181,7 +181,7 @@
     </cdr-link>
 
     <h3>Combined: Standalone + Inherit Color</h3>
-    <div style="color: green">
+    <div class="cdr-docs-inherit-green">
       <cdr-link
         href="#foo"
         modifier="standalone"

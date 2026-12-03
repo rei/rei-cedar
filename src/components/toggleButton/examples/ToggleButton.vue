@@ -1,10 +1,10 @@
 <template>
-  <div style="width: 550px">
+  <div class="cdr-docs-w-55">
     <h3>With max-width inline styles added</h3>
 
     <cdr-toggle-group
       v-model="units"
-      style="max-width: 13.5rem"
+      class="cdr-docs-width-135"
     >
       <cdr-toggle-button toggleValue="centimeters">cm</cdr-toggle-button>
       <cdr-toggle-button toggleValue="inches">in</cdr-toggle-button>
@@ -12,7 +12,7 @@
 
     <cdr-toggle-group
       v-model="dimensions"
-      style="max-width: 29rem"
+      class="cdr-docs-width-290"
     >
       <cdr-toggle-button toggleValue="Width">Width</cdr-toggle-button>
       <cdr-toggle-button toggleValue="Height">Height</cdr-toggle-button>
@@ -21,7 +21,7 @@
 
     <cdr-toggle-group
       v-model="showhide"
-      style="max-width: 23rem"
+      class="cdr-docs-width-230"
     >
       <cdr-toggle-button toggleValue="show">
         <icon-eye-show />
@@ -35,7 +35,7 @@
 
     <cdr-toggle-group
       v-model="showhide"
-      style="max-width: 13rem"
+      class="cdr-docs-width-130"
     >
       <cdr-toggle-button toggleValue="show">
         <icon-eye-show />
@@ -46,7 +46,7 @@
     </cdr-toggle-group>
   </div>
 
-  <div style="width: 550px">
+  <div class="cdr-docs-w-55">
     <h3>No max-width styling (expands to size of container)</h3>
 
     <cdr-toggle-group v-model="units">
@@ -80,7 +80,7 @@
       </cdr-toggle-button>
     </cdr-toggle-group>
   </div>
-  <div style="width: 550px">
+  <div class="cdr-docs-w-55">
     <h3>Large Size and no max-width styling</h3>
 
     <cdr-toggle-group

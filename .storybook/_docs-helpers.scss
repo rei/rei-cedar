@@ -173,7 +173,7 @@
 
 .cdr-docs-panel--sky {
   // Placeholder background for image demos.
-  background-color: lightskyblue;
+  @extend .cdr-docs-bg-sky;
 }
 
 .cdr-docs-tooltip-stage {
@@ -545,4 +545,122 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+// ── Additional demo helpers for example components ───────────────────────────
+// The values below are demo geometry or arbitrary test hues that have no
+// Cedar token equivalent. Each is named and commented so the literal appears
+// exactly once.
+
+.cdr-docs-w-5 {
+  width: 5rem; // 50px demo geometry
+}
+
+.cdr-docs-w-55 {
+  width: 55rem; // 550px demo geometry
+}
+
+.cdr-docs-w-full {
+  width: 100%;
+}
+
+.cdr-docs-width-130 {
+  max-width: 13rem; // 130px
+}
+
+.cdr-docs-width-135 {
+  max-width: 13.5rem; // 135px
+}
+
+.cdr-docs-width-200 {
+  max-width: 20rem; // 200px
+}
+
+.cdr-docs-width-230 {
+  max-width: 23rem; // 230px
+}
+
+.cdr-docs-width-290 {
+  max-width: 29rem; // 290px
+}
+
+.cdr-docs-width-500 {
+  max-width: 50rem; // 500px
+}
+
+.cdr-docs-h-10 {
+  height: 10rem; // 100px demo geometry
+}
+
+.cdr-docs-min-h-screen {
+  min-height: 100vh;
+}
+
+.cdr-docs-clamped {
+  max-width: clamp(30rem, 25vw, 30vw); // demo geometry; viewport units are not Cedar tokens
+}
+
+.cdr-docs-border {
+  border: 1px solid $cdr-color-border-primary;
+}
+
+.cdr-docs-clear {
+  clear: both;
+}
+
+.cdr-docs-fit-content {
+  position: relative;
+  width: max-content;
+}
+
+.cdr-docs-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cdr-docs-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cdr-docs-mb-four-x {
+  margin-bottom: $cdr-space-four-x;
+}
+
+.cdr-docs-my-four-x {
+  margin: $cdr-space-four-x 0;
+}
+
+.cdr-docs-mb-quarter-x {
+  margin-bottom: $cdr-space-quarter-x;
+}
+
+.cdr-docs-description {
+  color: $cdr-color-text-secondary;
+  margin: 0 0 $cdr-space-one-x;
+}
+
+.cdr-docs-bg-sky {
+  background-color: lightskyblue;
+}
+
+.cdr-docs-inherit-blue {
+  color: blue;
+}
+
+.cdr-docs-inherit-orange {
+  color: orange;
+}
+
+.cdr-docs-inherit-green {
+  color: green;
+}
+
+.cdr-docs-inherit-red {
+  color: red;
+}
+
+.cdr-docs-inherit-darkgreen {
+  color: darkgreen;
+  fill: darkgreen;
 }

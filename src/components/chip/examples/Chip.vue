@@ -43,7 +43,7 @@
 
     <hr />
     <h3>filter chip</h3>
-    <div style="height: 100px">
+    <div class="cdr-docs-h-10">
       <cdr-checkbox
         v-model="tents"
         id="tents"

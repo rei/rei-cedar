@@ -12,14 +12,14 @@
         alt=""
         :src="cedarImage"
         ratio="16/9"
-        style="background-color: lightskyblue"
+        class="cdr-docs-bg-sky"
       />
       <h4>Ratio Without object fit</h4>
       <cdr-img
         alt=""
         :src="cedarImage"
         ratio="4/1"
-        style="background-color: lightskyblue"
+        class="cdr-docs-bg-sky"
       />
       <h4>Ratio with object fit contain</h4>
       <cdr-img
@@ -27,7 +27,7 @@
         :src="cedarImage"
         ratio="4/1"
         fit="contain"
-        style="background-color: lightskyblue"
+        class="cdr-docs-bg-sky"
       />
       <h4>Ratio with object fit cover</h4>
       <cdr-img
