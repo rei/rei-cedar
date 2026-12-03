@@ -49,27 +49,32 @@ for (const story of canvasStories) {
 }
 
 test('the docs page documents the API contract', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/iframe.html?id=components-filmstrip--docs&viewMode=docs', {
-    waitUntil: 'networkidle',
-  });
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/iframe.html?id=components-filmstrip--docs&viewMode=docs', {
+      waitUntil: 'networkidle',
+    });
 
-  const body = page.locator('body');
-  await expect(body).toContainText('CdrFilmstripConfig');
-  await expect(body).toContainText('resizeStrategy');
-  await expect(body).toContainText('useDefaultResizeStrategy');
-  await expect(body).toContainText('viewportTabindex');
-  await expect(body).toContainText('focusSelector');
-  await expect(body).toContainText('ariaMessage');
-  await expect(body).toContainText('arrowClick');
-  await expect(body).toContainText('scrollNavigate');
-  await expect(body).toContainText('Frame focus contract');
-  await expect(body).toContainText('Resolution order', { ignoreCase: true });
+    const body = page.locator('body');
+    await expect(body).toContainText('CdrFilmstripConfig');
+    await expect(body).toContainText('resizeStrategy');
+    await expect(body).toContainText('useDefaultResizeStrategy');
+    await expect(body).toContainText('viewportTabindex');
+    await expect(body).toContainText('focusSelector');
+    await expect(body).toContainText('ariaMessage');
+    await expect(body).toContainText('arrowClick');
+    await expect(body).toContainText('scrollNavigate');
+    await expect(body).toContainText('Frame focus contract');
+    await expect(body).toContainText('Resolution order', { ignoreCase: true });
 
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-  );
-  expect(overflow).toBe(false);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflow, `docs page must not overflow at ${viewport.width}px`).toBe(false);
+  }
 });
 
 test('the viewport joins the tab order before frame actions', async ({ page }) => {

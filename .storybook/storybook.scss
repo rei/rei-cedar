@@ -127,6 +127,16 @@
   border-collapse: collapse;
   width: 100%;
 
+  // Reference tables carry long tokens (e.g. `useDefaultResizeStrategy`);
+  // without wrapping they push the docs page past narrow viewports.
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+  }
+
   thead {
     background: compat.$cdr-color-background-primary;
   }
