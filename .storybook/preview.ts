@@ -27,6 +27,21 @@ const preview: Preview = {
       toc: false,
     },
     options: {
+      // Navigation IA — component-first, on purpose.
+      //
+      // Cedar Storybook browses the *components that consume* the design
+      // vocabulary; the Tokens Storybook browses the vocabulary itself. The
+      // two surfaces therefore share vocabulary, not IA: token names and
+      // taxonomy terms mean the same thing in both places, but the nav order
+      // follows a component consumer's path — orient (Introduction), see what
+      // changed (Release Notes), learn the rules (Foundations), learn the
+      // override surface (Guides), then browse components.
+      //
+      // Decided 2026-11-17 in 015ee9b7c and re-affirmed by the 2026-11-24
+      // content-design assessment in the rei-cedar-ops repo
+      // (discovery/cedar-storybook-content-design-assessment.md, "Alignment
+      // with Tokens Storybook" → "Shared vocabulary, not shared IA"). Do not
+      // re-litigate without a dated decision replacing it.
       storySort: {
         order: ['Introduction', 'Release Notes', 'Foundations', 'Guides', 'Components'],
       },
