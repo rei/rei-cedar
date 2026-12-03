@@ -1,19 +1,46 @@
 <template>
-  <CdrFilmstrip
-    class="custom-data-filmstrip"
-    :model="customModel"
-    :adapter="adapter"
-  />
+  <div class="custom-data-example">
+    <div class="custom-data-example__copy">
+      <p class="custom-data-example__eyebrow">How to hook up custom data</p>
+      <p class="custom-data-example__body">
+        Pass your app data as
+        <code>model</code>
+        and your translation function as
+        <code>adapter</code>
+        . The adapter maps each item to a frame with a stable
+        <code>key</code>
+        and the props your frame component expects. Cedar renders the frames; your data shape stays
+        yours.
+      </p>
+    </div>
+
+    <CdrFilmstrip
+      class="custom-data-filmstrip"
+      :model="customModel"
+      :adapter="adapter"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import CdrFilmstrip from '../../CdrFilmstrip.vue';
 import { adapter } from './adapter';
 import type { CustomModel } from './types';
 
+const props = withDefaults(
+  defineProps<{
+    /** Number of frames visible at the large breakpoint. */
+    framesVisible?: number;
+  }>(),
+  {
+    framesVisible: 3,
+  },
+);
+
 // Replace this with your actual data. The adapter in `adapter.ts` is the only
 // place that knows how to translate it into filmstrip frames.
-const customModel: CustomModel = {
+const customModel = computed<CustomModel>(() => ({
   items: [
     {
       id: '1',
@@ -51,14 +78,40 @@ const customModel: CustomModel = {
       category: 'Lighting',
     },
   ],
-  framesVisible: 3,
-};
+  framesVisible: props.framesVisible,
+}));
 </script>
 
 <style lang="scss" scoped>
 @use '@rei/cdr-tokens/scss' as *;
 
+.custom-data-example {
+  display: grid;
+  gap: $cdr-space-one-x;
+
+  &__copy {
+    max-width: 70ch;
+  }
+
+  &__eyebrow {
+    @include cdr-text-utility-sans-strong-200;
+    margin: 0 0 $cdr-space-quarter-x;
+  }
+
+  &__body {
+    @include cdr-text-body-300;
+    margin: 0;
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95em;
+    }
+  }
+}
+
 .custom-data-filmstrip {
+  width: 100%;
+  min-width: 0;
   margin-left: -$cdr-space-one-x;
   margin-right: -$cdr-space-one-x;
 
