@@ -86,13 +86,13 @@ export const CustomLabels: Story = {
     template: `
       <CdrToggleGroup v-model="selected" v-bind="restArgs">
         <CdrToggleButton toggle-value="1">
-          <span style="font-weight: bold;">1 Day</span>
+          <span class="cdr-docs-strong">1 Day</span>
         </CdrToggleButton>
         <CdrToggleButton toggle-value="7">
-          <span style="font-weight: bold;">7 Days</span>
+          <span class="cdr-docs-strong">7 Days</span>
         </CdrToggleButton>
         <CdrToggleButton toggle-value="30">
-          <span style="font-weight: bold;">30 Days</span>
+          <span class="cdr-docs-strong">30 Days</span>
         </CdrToggleButton>
       </CdrToggleGroup>
     `,
@@ -170,7 +170,7 @@ export const InteractiveExample: Story = {
       return { viewMode, sortBy };
     },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div class="cdr-docs-stack cdr-docs-stack--large">
         <div>
           <h4>View Mode: {{ viewMode }}</h4>
           <CdrToggleGroup v-model="viewMode">

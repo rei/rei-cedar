@@ -3,7 +3,7 @@
     <h3>Resilience Tests</h3>
 
     <h4>List in small container</h4>
-    <div style="width: 50px">
+    <div class="cdr-docs-w-5">
       <cdr-list modifier="unordered">
         <li>foofofofofofofofofofofofofo</li>
         <li>

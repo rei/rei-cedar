@@ -42,7 +42,7 @@ export const Default: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Open Popover</CdrButton>
@@ -68,7 +68,7 @@ export const PositionTop: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Show Above</CdrButton>
@@ -91,7 +91,7 @@ export const PositionBottom: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Show Below</CdrButton>
@@ -114,7 +114,7 @@ export const PositionLeft: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Show Left</CdrButton>
@@ -137,7 +137,7 @@ export const PositionRight: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Show Right</CdrButton>
@@ -160,14 +160,14 @@ export const WithLinks: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Open Menu</CdrButton>
           </template>
           <div>
             <CdrText>Quick links:</CdrText>
-            <ul style="list-style: none; padding: 0; margin: 8px 0 0 0;">
+            <ul class="cdr-docs-list-reset cdr-docs-mt-half-x">
               <li><CdrLink href="https://www.rei.com">REI Home</CdrLink></li>
               <li><CdrLink href="https://www.rei.com/adventures">Adventures</CdrLink></li>
               <li><CdrLink href="https://www.rei.com/stewardship">Stewardship</CdrLink></li>
@@ -190,7 +190,7 @@ export const LongContent: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrPopover v-bind="args">
           <template #trigger>
             <CdrButton>Learn More</CdrButton>
@@ -235,9 +235,9 @@ export const ProgrammaticControl: Story = {
       return { restArgs, isOpen, openPopover, closePopover };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
-        <div style="margin-bottom: 16px;">
-          <CdrButton @click="openPopover" style="margin-right: 8px;">Open</CdrButton>
+      <div class="cdr-docs-spacer">
+        <div class="cdr-docs-block--large">
+          <CdrButton @click="openPopover" class="cdr-docs-mr-half-x">Open</CdrButton>
           <CdrButton @click="closePopover" modifier="secondary">Close</CdrButton>
         </div>
         <CdrPopover v-bind="restArgs" :open="isOpen" @closed="closePopover">

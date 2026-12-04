@@ -25,19 +25,37 @@
 // Namespaced to avoid variable conflicts with docsite tokens.
 @use './_tokens-compat' as compat;
 
+// ── Named docs values ────────────────────────────────────────────────────────
+// Values with no token equivalent, named once with their reason. Everything
+// else in this file comes from Cedar tokens or the type mixins.
+$docs-page-max-width: 120rem; // 1200px; Cedar has no container-width token.
+$docs-content-max-width: 80rem; // 800px reading width, mirrors the doc site.
+$docs-page-bottom-space: 8rem; // Long-page breathing room; beyond the space scale on purpose.
+$docs-h1-size: 3.6rem; // Docsite content-styles mirror: the docsite heading
+$docs-h1-leading: 4.4rem; // tokens stop at 2.4rem, so these scales are named.
+$docs-h2-size: 2.8rem;
+$docs-h2-leading: 3.6rem;
+$docs-summary-h2-size: 2.4rem; // Matches $cdr-text-heading-sans-600-size.
+$docs-summary-h2-leading: 3.2rem;
+$docs-underline-offset: 0.2rem; // 2px typographic hairline; below the space floor.
+$docs-code-surface: #202421; // Docsite code.json colors are not compiled to
+$docs-code-text: #f6f7f4; // SCSS variables; mirrored here and named.
+$docs-code-radius: 1rem; // Not a radius-scale step; matches the doc site.
+$docs-callout-bar: 0.4rem; // 4px accent bar for blockquotes/callouts.
+
 // ── Page surface ─────────────────────────────────────────────────────────────
 // Used with layout:'fullscreen' stories to provide a proper page container
 // with background, padding, and max-width matching ConsumerContract pages.
 .docs-page {
   background: compat.$cdr-color-background-primary;
-  max-width: 1200px;
+  max-width: $docs-page-max-width;
   margin: 0 auto;
-  padding: $cdr-space-four-x $cdr-space-three-x 8rem;
+  padding: $cdr-space-four-x $cdr-space-three-x $docs-page-bottom-space;
 }
 
 .cdr-doc-content {
   // ── Layout ────────────────────────────────────────────────────────────────
-  max-width: 800px;
+  max-width: $docs-content-max-width;
 
   // ── Body text ──────────────────────────────────────────────────────────────
   @include cdr-text-body-300;
@@ -57,8 +75,8 @@
   h1 {
     @include cdr-text-heading-sans-600;
 
-    font-size: 3.6rem;
-    line-height: 4.4rem;
+    font-size: $docs-h1-size;
+    line-height: $docs-h1-leading;
     margin: 0 0 $cdr-space-half-x;
     color: $cdr-color-text-emphasis;
   }
@@ -66,8 +84,8 @@
   h2 {
     @include cdr-text-heading-sans-600;
 
-    font-size: 2.8rem;
-    line-height: 3.6rem;
+    font-size: $docs-h2-size;
+    line-height: $docs-h2-leading;
     margin: $cdr-space-two-x 0 $cdr-space-half-x;
     color: $cdr-color-text-primary;
   }
@@ -99,7 +117,7 @@
   a {
     color: var(--cdr-color-text-link-rest);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: $docs-underline-offset;
 
     &:hover {
       color: var(--cdr-color-text-link-hover);
@@ -126,7 +144,8 @@
     max-width: 50ch;
 
     li {
-      padding-left: 1rem;
+      // 1rem (10px) snapped to the nearest space step (12px).
+      padding-left: $cdr-space-three-quarter-x;
     }
   }
 
@@ -192,14 +211,16 @@
   // ── Code blocks ─────────────────────────────────────────────────────────────
   // Dark theme matching ConsumerContract story styling.
   pre {
-    background: #202421;
-    color: #f6f7f4;
+    background: $docs-code-surface;
+    color: $docs-code-text;
     border: none;
-    border-radius: 1rem;
+    border-radius: $docs-code-radius;
     padding: $cdr-space-one-and-a-half-x;
     overflow-x: auto;
     margin: $cdr-space-one-and-a-half-x 0;
     font-family: $cdr-font-family-mono-brand-font;
+
+    // Matches the utility-sans-100 type step (12px).
     font-size: 1.2rem;
     line-height: 1.7;
 
@@ -222,7 +243,7 @@
 
   // ── Blockquote / callout ───────────────────────────────────────────────────
   blockquote {
-    border-left: 4px solid $cdr-color-border-secondary;
+    border-left: $docs-callout-bar solid $cdr-color-border-secondary;
     margin: $cdr-space-two-x 0;
     padding: $cdr-space-one-x $cdr-space-one-and-a-half-x;
     color: $cdr-color-text-secondary;
@@ -290,7 +311,7 @@
 
     // Wrapper div for accordion content
     .accordion-content {
-      padding: 0 1.2rem;
+      padding: 0 $cdr-space-three-quarter-x;
     }
 
     // Lists inside accordion panels
@@ -369,16 +390,17 @@
 
     &::before {
       content: '\25B6'; // right-pointing triangle
+      // Matches the utility-sans-100 type step (12px).
       font-size: 1.2rem;
-      transition: transform 0.2s ease;
+      transition: transform $cdr-duration-2-x $cdr-timing-function-ease;
       flex-shrink: 0;
     }
 
     h2 {
       display: inline;
       margin: 0;
-      font-size: 2.4rem;
-      line-height: 3.2rem;
+      font-size: $docs-summary-h2-size;
+      line-height: $docs-summary-h2-leading;
     }
   }
 

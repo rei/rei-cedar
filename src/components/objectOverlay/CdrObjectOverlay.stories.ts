@@ -33,7 +33,7 @@ export const CenterCenter: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="text-align: center; color: white;">
+          <div class="cdr-docs-box--center cdr-docs-inverse">
             <CdrText tag="h2">Centered Content</CdrText>
             <CdrButton modifier="primary">Explore Now</CdrButton>
           </div>
@@ -59,7 +59,7 @@ export const LeftTop: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="color: white; background: rgba(0, 0, 0, 0.5); padding: 16px; border-radius: 4px;">
+          <div class="cdr-docs-overlay cdr-docs-overlay--dark">
             <CdrText tag="h3">Top Left</CdrText>
             <CdrText>Positioned in top left corner</CdrText>
           </div>
@@ -85,7 +85,7 @@ export const RightBottom: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="color: white; background: rgba(0, 0, 0, 0.5); padding: 16px; border-radius: 4px;">
+          <div class="cdr-docs-overlay cdr-docs-overlay--dark">
             <CdrText>Bottom Right Content</CdrText>
           </div>
         </template>
@@ -110,7 +110,7 @@ export const CenterTop: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="text-align: center; color: white;">
+          <div class="cdr-docs-box--center cdr-docs-inverse">
             <CdrText tag="h2">Top Centered</CdrText>
             <CdrButton>Take Action</CdrButton>
           </div>
@@ -136,7 +136,7 @@ export const CenterBottom: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="text-align: center; color: white; background: rgba(0, 0, 0, 0.6); padding: 24px; border-radius: 8px;">
+          <div class="cdr-docs-box--center cdr-docs-overlay cdr-docs-overlay--darker">
             <CdrText tag="h3">Bottom Centered Banner</CdrText>
             <CdrText>Perfect for captions or calls to action</CdrText>
           </div>
@@ -162,10 +162,10 @@ export const LeftCenter: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="color: white; background: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 4px; max-width: 300px;">
+          <div class="cdr-docs-overlay cdr-docs-overlay--deep">
             <CdrText tag="h3">Left Aligned</CdrText>
             <CdrText>Vertically centered on the left side</CdrText>
-            <CdrButton modifier="primary" style="margin-top: 8px;">Learn More</CdrButton>
+            <CdrButton modifier="primary" class="cdr-docs-mt-half-x">Learn More</CdrButton>
           </div>
         </template>
       </CdrObjectOverlay>
@@ -197,13 +197,13 @@ export const ResponsivePosition: Story = {
           <CdrImg :src="imageSrc" alt="Outdoor landscape" ratio="16/9" fit="cover" />
         </template>
         <template #content>
-          <div style="color: white; background: rgba(0, 0, 0, 0.6); padding: 20px; border-radius: 4px;">
+          <div class="cdr-docs-overlay cdr-docs-overlay--pill">
             <CdrText tag="h3">Responsive Positioning</CdrText>
             <CdrText>
               This overlay changes position at different breakpoints. 
               Bottom center on mobile, left center on desktop.
             </CdrText>
-            <CdrButton modifier="primary" style="margin-top: 8px;">Get Started</CdrButton>
+            <CdrButton modifier="primary" class="cdr-docs-mt-half-x">Get Started</CdrButton>
           </div>
         </template>
       </CdrObjectOverlay>

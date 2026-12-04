@@ -40,7 +40,8 @@ defineProps<Props>();
   padding: $cdr-space-one-x;
   background: $cdr-color-background-secondary;
   border-radius: $cdr-radius-softer;
-  min-width: 220px;
+  // 220px demo geometry; not a space-scale step.
+  min-width: 22rem;
 
   &__title {
     @include cdr-text-heading-sans-400;

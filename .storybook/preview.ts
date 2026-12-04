@@ -13,6 +13,7 @@ import '../src/styles/cdr-palette.scss';
 // Custom styles for Storybook
 import './storybook.scss';
 import './_content.scss';
+import './_docs-helpers.scss';
 
 const preview: Preview = {
   parameters: {

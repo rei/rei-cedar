@@ -56,13 +56,13 @@ export const PullQuote: Story = {
     },
     template: `
       <div>
-        <p style="max-width: 600px; margin-bottom: 24px;">
+        <p class="cdr-docs-wide cdr-docs-block--large">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod 
           tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, 
           quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
         </p>
         <CdrQuote v-bind="args" />
-        <p style="max-width: 600px; margin-top: 24px;">
+        <p class="cdr-docs-wide cdr-docs-note--top-large">
           Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore 
           eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt 
           in culpa qui officia deserunt mollit anim id est laborum.
@@ -131,7 +131,7 @@ export const InlineQuote: Story = {
       return { args };
     },
     template: `
-      <p style="max-width: 600px;">
+      <p class="cdr-docs-wide">
         As Tolkien famously wrote, <CdrQuote v-bind="args" />, reminding us 
         that exploration and discovery are valuable pursuits.
       </p>

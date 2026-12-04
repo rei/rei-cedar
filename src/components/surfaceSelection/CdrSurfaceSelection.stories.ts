@@ -19,7 +19,7 @@ export const Default: Story = {
     },
     template: `
       <CdrSurfaceSelection v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Selection Option</h3>
           <p>Click to select this option</p>
         </div>
@@ -40,7 +40,7 @@ export const Checked: Story = {
     },
     template: `
       <CdrSurfaceSelection v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Selected Option</h3>
           <p>This option is currently selected</p>
         </div>
@@ -61,7 +61,7 @@ export const Disabled: Story = {
     },
     template: `
       <CdrSurfaceSelection v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Disabled Option</h3>
           <p>This option cannot be selected</p>
         </div>
@@ -82,7 +82,7 @@ export const Loading: Story = {
     },
     template: `
       <CdrSurfaceSelection v-bind="args">
-        <div style="padding: 24px;">
+        <div class="cdr-docs-region cdr-docs-region--large">
           <h3>Loading Option</h3>
           <p>This option is currently loading</p>
         </div>
@@ -103,7 +103,7 @@ export const RadioButton: Story = {
     },
     template: `
       <CdrSurfaceSelection v-bind="args">
-        <div style="padding: 20px;">
+        <div class="cdr-docs-region">
           <h4>Radio Option</h4>
           <p>One of several mutually exclusive options</p>
         </div>
@@ -124,16 +124,16 @@ export const InteractiveGroup: Story = {
       return { selected };
     },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="cdr-docs-stack">
         <CdrSurfaceSelection
           v-for="i in 3"
           :key="i"
           :checked="selected === i"
           role="radio"
           @click="selected = i"
-          style="cursor: pointer;"
+          class="cdr-docs-target"
         >
-          <div style="padding: 20px;">
+          <div class="cdr-docs-region">
             <h4>Option {{ i }}</h4>
             <p>{{ selected === i ? 'Selected' : 'Click to select' }}</p>
           </div>

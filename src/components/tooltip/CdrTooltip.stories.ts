@@ -31,7 +31,7 @@ export const Default: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Hover for tooltip</CdrButton>
@@ -53,7 +53,7 @@ export const TopPosition: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Top Tooltip</CdrButton>
@@ -75,7 +75,7 @@ export const BottomPosition: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Bottom Tooltip</CdrButton>
@@ -97,7 +97,7 @@ export const LeftPosition: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Left Tooltip</CdrButton>
@@ -119,7 +119,7 @@ export const RightPosition: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Right Tooltip</CdrButton>
@@ -138,8 +138,8 @@ export const AllPositions: Story = {
   render: () => ({
     components: { CdrTooltip, CdrButton },
     template: `
-      <div style="padding: 150px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 100px;">
-        <div style="text-align: center;">
+      <div class="cdr-docs-tooltip-stage">
+        <div class="cdr-docs-box--center">
           <CdrTooltip position="top">
             <template #trigger>
               <CdrButton>Top</CdrButton>
@@ -148,7 +148,7 @@ export const AllPositions: Story = {
           </CdrTooltip>
         </div>
         
-        <div style="text-align: center;">
+        <div class="cdr-docs-box--center">
           <CdrTooltip position="bottom">
             <template #trigger>
               <CdrButton>Bottom</CdrButton>
@@ -157,7 +157,7 @@ export const AllPositions: Story = {
           </CdrTooltip>
         </div>
         
-        <div style="text-align: center;">
+        <div class="cdr-docs-box--center">
           <CdrTooltip position="left">
             <template #trigger>
               <CdrButton>Left</CdrButton>
@@ -166,7 +166,7 @@ export const AllPositions: Story = {
           </CdrTooltip>
         </div>
         
-        <div style="text-align: center;">
+        <div class="cdr-docs-box--center">
           <CdrTooltip position="right">
             <template #trigger>
               <CdrButton>Right</CdrButton>
@@ -186,7 +186,7 @@ export const LongContent: Story = {
       return { args };
     },
     template: `
-      <div style="padding: 100px; text-align: center;">
+      <div class="cdr-docs-spacer">
         <CdrTooltip v-bind="args">
           <template #trigger>
             <CdrButton>Hover for detailed info</CdrButton>
@@ -206,7 +206,7 @@ export const MultipleTooltips: Story = {
   render: () => ({
     components: { CdrTooltip, CdrButton },
     template: `
-      <div style="padding: 100px; display: flex; gap: 24px; justify-content: center;">
+      <div class="cdr-docs-tooltip-stage--flex">
         <CdrTooltip position="top">
           <template #trigger>
             <CdrButton>Save</CdrButton>

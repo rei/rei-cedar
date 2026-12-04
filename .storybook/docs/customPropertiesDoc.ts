@@ -10,7 +10,7 @@ import { componentHookDocs } from '../generated/component-hook-docs.generated';
 // The CSS is a real stylesheet so Vite injects it into the preview iframe. A
 // <style> element inside a Vue template string is stripped by the runtime
 // compiler, which silently dropped the chrome before this module imported it.
-import './customPropertiesDoc.css';
+import './customPropertiesDoc.scss';
 
 // Retained so the story templates keep a stable import; the chrome itself now
 // comes from the stylesheet above. Leaving the interpolation empty is harmless.

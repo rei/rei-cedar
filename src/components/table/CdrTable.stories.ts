@@ -198,7 +198,7 @@ export const Responsive: Story = {
       return { args };
     },
     template: `
-      <div style="max-width: 400px; border: 1px dashed #ccc;">
+      <div class="cdr-docs-narrow cdr-docs-region--dashed">
         <CdrTable v-bind="args">
           <thead>
             <tr>

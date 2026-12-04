@@ -2,7 +2,7 @@
   <div class="foo">
     <h2>choreographer</h2>
     <h3>Standalone card built from schema</h3>
-    <div style="max-width: 550px; margin-bottom: 6.4rem">
+    <div class="cdr-docs-width-550 cdr-docs-mb-four-x">
       <CdrChoreographer :schema="schemaB" />
     </div>
     <CdrChoreographer :schema="schemaA" />

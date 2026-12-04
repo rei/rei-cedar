@@ -120,11 +120,11 @@ export const LivePlayground: Story = {
         </p>
         <div class="playground">
           <div class="playground-stage" :style="overrideStyle">
-            <CdrCard style="max-width: 260px; padding: 16px;">
+            <CdrCard class="cdr-docs-width-260 cdr-docs-region">
               <CdrLink href="#" class="cdr-card__link" modifier="standalone">
-                <h3 style="margin: 0 0 8px 0;">Card link title</h3>
+                <h3 class="cdr-docs-block">Card link title</h3>
               </CdrLink>
-              <p style="margin: 0;">Body copy inherits the card text hook.</p>
+              <p class="cdr-docs-flush">Body copy inherits the card text hook.</p>
             </CdrCard>
           </div>
           <div class="playground-controls">

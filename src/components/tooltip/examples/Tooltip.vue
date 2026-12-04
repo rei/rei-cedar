@@ -73,7 +73,7 @@
       </cdr-radio>
     </cdr-form-group>
 
-    <div style="clear: both" />
+    <div class="cdr-docs-clear" />
 
     <cdr-tooltip
       :position="position"
@@ -96,10 +96,7 @@
 
     <hr />
 
-    <div
-      style="position: relative; width: max-content"
-      :class="containerClass"
-    >
+    <div :class="['cdr-docs-fit-content', containerClass]">
       <cdr-button
         @mouseover="open = true"
         @mouseleave="open = false"

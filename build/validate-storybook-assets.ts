@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Verifies the built Storybook output: every asset referenced by the static
+// build (css/html/js) must exist on disk, so a broken import fails CI instead
+// of shipping a 404 to consumers. Run after `build-storybook`.
+
 const outputDir = path.resolve(process.argv[2] ?? 'storybook-static');
 const sourceExtensions = new Set(['.css', '.html', '.js']);
 const assetExtensions = new Set([
@@ -107,14 +111,16 @@ const collectReferences = (sourceFile: string, source: string): string[] => {
 const missingReferences: MissingReference[] = [];
 
 if (!fs.existsSync(outputDir)) {
-  console.error(`Storybook output directory does not exist: ${outputDir}`);
+  process.stderr.write(`Storybook output directory does not exist: ${outputDir}\n`);
   process.exit(1);
 }
 
 const outputFiles = walkFiles(outputDir);
 
 if (outputFiles.some(hasJekyllIgnoredPath) && !fs.existsSync(path.join(outputDir, '.nojekyll'))) {
-  console.error('Storybook output contains underscore-prefixed assets but is missing .nojekyll.');
+  process.stderr.write(
+    'Storybook output contains underscore-prefixed assets but is missing .nojekyll.\n',
+  );
   process.exit(1);
 }
 
@@ -135,13 +141,13 @@ for (const sourceFile of outputFiles) {
 }
 
 if (missingReferences.length > 0) {
-  console.error('Storybook contains references to missing static assets:');
+  process.stderr.write('Storybook contains references to missing static assets:\n');
 
   for (const { sourceFile, reference } of missingReferences) {
-    console.error(`- ${path.relative(outputDir, sourceFile)} -> ${reference}`);
+    process.stderr.write(`- ${path.relative(outputDir, sourceFile)} -> ${reference}\n`);
   }
 
   process.exit(1);
 }
 
-console.log('Storybook static asset references are valid.');
+process.stdout.write('Storybook static asset references are valid.\n');

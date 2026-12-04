@@ -71,10 +71,7 @@
       </cdr-list>
     </cdr-text>
 
-    <cdr-text
-      class="cdr-text-dev--body-500"
-      style="margin-top: 16px"
-    >
+    <cdr-text class="cdr-text-dev--body-500 cdr-docs-mt-one-x">
       an ordered list nested in a text style will alter the entire list including decorations
       <cdr-list
         tag="ol"

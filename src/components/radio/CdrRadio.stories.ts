@@ -40,7 +40,7 @@ export const Default: Story = {
         <CdrRadio v-bind="restArgs" v-model="selected" customValue="option3">
           Option 3
         </CdrRadio>
-        <p style="margin-top: 16px;">Selected: {{ selected }}</p>
+        <p class="cdr-docs-section--top">Selected: {{ selected }}</p>
       </div>
     `,
   }),
@@ -184,7 +184,7 @@ export const SecondaryBackground: Story = {
       return { restArgs, selected };
     },
     template: `
-      <div style="background-color: #f5f5f5; padding: 16px;">
+      <div class="cdr-docs-surface">
         <CdrRadio v-bind="restArgs" v-model="selected" customValue="option1">
           Option 1 on Secondary Background
         </CdrRadio>

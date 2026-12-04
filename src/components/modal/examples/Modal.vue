@@ -50,8 +50,8 @@
 
       <!-- eslint-disable-next-line -->
       <div
-        style="display: flex; justify-content: space-between; align-items: center"
         v-if="overflowContent"
+        class="cdr-docs-flex-between"
       >
         <cdr-link>Lorem Ipsum Etsum Flotsam Jetsons</cdr-link>
         <cdr-button>boop</cdr-button>

@@ -1,7 +1,6 @@
 <template>
   <div data-backstop="cta-buttons">
     <div
-      style="inset"
       v-for="(section, index) in data"
       :key="index"
       :data-backstop="section.backstop ? section.backstop : null"

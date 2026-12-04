@@ -1,8 +1,8 @@
 <template>
-  <div style="min-height: 100vh">
+  <div class="cdr-docs-min-h-screen">
     <CdrToggleGroup
       v-model="palettes"
-      style="max-width: clamp(300px, 25vw, 30vw)"
+      class="cdr-docs-clamped"
     >
       <CdrToggleButton toggle-value="default">Default</CdrToggleButton>
       <CdrToggleButton toggle-value="sandstone">Sandstone</CdrToggleButton>

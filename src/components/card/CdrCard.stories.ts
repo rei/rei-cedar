@@ -23,7 +23,7 @@ export const Default: Story = {
       return { args };
     },
     template: `
-      <CdrCard v-bind="args" style="max-width: 300px; padding: 16px;">
+      <CdrCard v-bind="args" class="cdr-docs-region">
         <CdrText>
           <h3>Card Title</h3>
           <p>This is some card content that describes the item or provides additional context.</p>
@@ -37,17 +37,17 @@ export const ProductCard: Story = {
   render: () => ({
     components: { CdrCard, CdrButton, CdrLink, CdrText },
     template: `
-      <CdrCard style="max-width: 280px;">
-        <div style="aspect-ratio: 1; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-          <span style="color: #666;">Product Image</span>
+      <CdrCard class="cdr-docs-width-280">
+        <div class="cdr-docs-media--square">
+          <span class="cdr-docs-note">Product Image</span>
         </div>
-        <div style="padding: 16px;">
+        <div class="cdr-docs-region">
           <CdrText>
             <CdrLink href="#" modifier="standalone">
-              <h3 style="margin: 0 0 8px 0;">Trail Running Shoes</h3>
+              <h3 class="cdr-docs-block">Trail Running Shoes</h3>
             </CdrLink>
-            <p style="color: #666; margin: 0 0 8px 0;">Lightweight and durable for all terrains</p>
-            <p style="font-weight: bold; margin: 0 0 16px 0;">$129.99</p>
+            <p class="cdr-docs-note cdr-docs-note--spaced">Lightweight and durable for all terrains</p>
+            <p class="cdr-docs-strong cdr-docs-block--large">$129.99</p>
           </CdrText>
           <CdrButton full-width>Add to Cart</CdrButton>
         </div>
@@ -60,17 +60,17 @@ export const ArticleCard: Story = {
   render: () => ({
     components: { CdrCard, CdrLink, CdrText },
     template: `
-      <CdrCard style="max-width: 350px;">
-        <div style="aspect-ratio: 16/9; background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%); display: flex; align-items: center; justify-content: center;">
-          <span style="color: white;">Featured Image</span>
+      <CdrCard class="cdr-docs-width-350">
+        <div class="cdr-docs-media--wide">
+          <span class="cdr-docs-inverse">Featured Image</span>
         </div>
-        <div style="padding: 16px;">
+        <div class="cdr-docs-region">
           <CdrText>
-            <span style="text-transform: uppercase; font-size: 12px; color: #666; letter-spacing: 1px;">Expert Advice</span>
-            <h3 style="margin: 8px 0;">
+            <span class="cdr-docs-eyebrow">Expert Advice</span>
+            <h3 class="cdr-docs-my-half-x">
               <CdrLink href="#">10 Tips for Your First Backpacking Trip</CdrLink>
             </h3>
-            <p style="color: #666; margin: 0;">Learn essential skills and gear recommendations from our outdoor experts.</p>
+            <p class="cdr-docs-note cdr-docs-flush">Learn essential skills and gear recommendations from our outdoor experts.</p>
           </CdrText>
         </div>
       </CdrCard>
@@ -82,29 +82,29 @@ export const CardGrid: Story = {
   render: () => ({
     components: { CdrCard, CdrLink, CdrText },
     template: `
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
-        <CdrCard style="padding: 16px;">
+      <div class="cdr-docs-grid cdr-docs-grid--auto">
+        <CdrCard class="cdr-docs-region">
           <CdrText>
             <CdrLink href="#" modifier="standalone"><h4>Camping</h4></CdrLink>
-            <p style="font-size: 14px; color: #666;">Tents, sleeping bags, and more</p>
+            <p class="cdr-docs-note cdr-docs-note--spaced">Tents, sleeping bags, and more</p>
           </CdrText>
         </CdrCard>
-        <CdrCard style="padding: 16px;">
+        <CdrCard class="cdr-docs-region">
           <CdrText>
             <CdrLink href="#" modifier="standalone"><h4>Hiking</h4></CdrLink>
-            <p style="font-size: 14px; color: #666;">Boots, packs, and trail gear</p>
+            <p class="cdr-docs-note cdr-docs-note--spaced">Boots, packs, and trail gear</p>
           </CdrText>
         </CdrCard>
-        <CdrCard style="padding: 16px;">
+        <CdrCard class="cdr-docs-region">
           <CdrText>
             <CdrLink href="#" modifier="standalone"><h4>Climbing</h4></CdrLink>
-            <p style="font-size: 14px; color: #666;">Ropes, harnesses, and hardware</p>
+            <p class="cdr-docs-note cdr-docs-note--spaced">Ropes, harnesses, and hardware</p>
           </CdrText>
         </CdrCard>
-        <CdrCard style="padding: 16px;">
+        <CdrCard class="cdr-docs-region">
           <CdrText>
             <CdrLink href="#" modifier="standalone"><h4>Cycling</h4></CdrLink>
-            <p style="font-size: 14px; color: #666;">Bikes, helmets, and accessories</p>
+            <p class="cdr-docs-note cdr-docs-note--spaced">Bikes, helmets, and accessories</p>
           </CdrText>
         </CdrCard>
       </div>
@@ -116,13 +116,13 @@ export const InfoCard: Story = {
   render: () => ({
     components: { CdrCard, CdrText, CdrButton },
     template: `
-      <CdrCard style="max-width: 400px; padding: 24px; text-align: center;">
+      <CdrCard class="cdr-docs-region cdr-docs-region--large cdr-docs-box--center">
         <CdrText>
-          <div style="width: 64px; height: 64px; background: #2d5a27; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
-            <span style="color: white; font-size: 24px;">✓</span>
+          <div class="cdr-docs-badge">
+            <span class="cdr-docs-badge__text">✓</span>
           </div>
-          <h3 style="margin: 0 0 8px 0;">Thank You!</h3>
-          <p style="color: #666; margin: 0 0 16px 0;">Your membership has been renewed. You'll receive a confirmation email shortly.</p>
+          <h3 class="cdr-docs-block">Thank You!</h3>
+          <p class="cdr-docs-note cdr-docs-note--block">Your membership has been renewed. You'll receive a confirmation email shortly.</p>
         </CdrText>
         <CdrButton modifier="secondary">View Account</CdrButton>
       </CdrCard>
@@ -140,7 +140,7 @@ export const AsSection: Story = {
       return { args };
     },
     template: `
-      <CdrCard v-bind="args" style="padding: 24px;">
+      <CdrCard v-bind="args" class="cdr-docs-region cdr-docs-region--large">
         <CdrText>
           <h2>Section Card</h2>
           <p>This card uses a section tag instead of article, suitable for grouping related content.</p>

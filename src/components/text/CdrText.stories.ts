@@ -49,7 +49,7 @@ export const AllPresets: Story = {
       CdrUtilitySerif,
     },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div class="cdr-docs-stack cdr-docs-stack--large">
         <div>
           <h4>Heading Display</h4>
           <CdrHeadingDisplay>This is a display heading</CdrHeadingDisplay>
@@ -116,7 +116,7 @@ export const Headings: Story = {
   render: () => ({
     components: { CdrHeadingDisplay, CdrHeadingSans, CdrHeadingSerif, CdrSubheadingSans },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="cdr-docs-stack">
         <CdrHeadingDisplay>Display Heading</CdrHeadingDisplay>
         <CdrHeadingSans>Sans Heading Level 1</CdrHeadingSans>
         <CdrHeadingSerif>Serif Heading Level 1</CdrHeadingSerif>
@@ -130,7 +130,7 @@ export const UtilityText: Story = {
   render: () => ({
     components: { CdrUtilitySans, CdrUtilitySerif },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="cdr-docs-stack cdr-docs-stack--tight">
         <CdrUtilitySans>Utility sans-serif for labels and small text</CdrUtilitySans>
         <CdrUtilitySerif>Utility serif for accents and special cases</CdrUtilitySerif>
       </div>

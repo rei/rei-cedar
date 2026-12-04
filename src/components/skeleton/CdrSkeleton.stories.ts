@@ -54,7 +54,7 @@ export const BoneTypes: Story = {
   render: () => ({
     components: { CdrSkeleton, CdrSkeletonBone },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 24px;">
+      <div class="cdr-docs-stack cdr-docs-stack--large">
         <div>
           <h3>Default</h3>
           <CdrSkeleton>
@@ -122,7 +122,7 @@ export const MultipleCards: Story = {
       return { args };
     },
     template: `
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div class="cdr-docs-grid cdr-docs-grid--3">
         <CdrSkeleton v-bind="args">
           <CdrSkeletonBone type="rectangle" />
           <CdrSkeletonBone type="heading" />

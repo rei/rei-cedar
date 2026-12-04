@@ -175,7 +175,7 @@ export const SecondaryBackground: Story = {
       return { args, selected };
     },
     template: `
-      <div style="background: #f7f5f0; padding: 24px; border-radius: 4px;">
+      <div class="cdr-docs-surface">
         <CdrSelect v-bind="args" v-model="selected" />
       </div>
     `,

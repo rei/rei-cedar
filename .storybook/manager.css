@@ -90,9 +90,10 @@
  *   Primary labels:  cdr-text-utility-sans-400 (1.8rem), weight 500
  *   Nav links:       cdr-text-utility-sans-300 (1.6rem)
  *   Category labels: cdr-text-utility-sans-strong-100 (1.2rem)
- *   Color:           $cdr-color-text-emphasis (#2e2e2b)
- *   Hover bg:        $cdr-color-background-primary (#f7f5f3)
- *   Active bg:       #edeae3 (warm-grey-200)
+ *   Color:           $cdr-color-text-emphasis
+ *   Hover bg:        $cdr-color-background-primary
+ *   Active bg:       warm-grey-200 — no exact Cedar token; uses the closest
+ *                    background token
  *   Border-radius:   8px
  *   Selected:        spruce bar indicator on left (no icons, no blue)
  */
@@ -124,7 +125,7 @@
 /* All tree items — base styling */
 [role='treeitem'] {
   border-radius: 8px;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   position: relative;
   transition:
     background-color 0.2s ease,
@@ -132,41 +133,42 @@
 }
 
 [role='treeitem']:hover {
-  background-color: #f7f5f3; /* $cdr-color-background-primary */
-  color: #2e2e2b;
+  background-color: var(--cdr-color-background-primary); /* $cdr-color-background-primary */
+  color: var(--cdr-color-text-emphasis);
 }
 
 [role='treeitem']:active {
-  background-color: #edeae3; /* warm-grey-200 */
-  color: #2e2e2b;
+  /* warm-grey-200 has no exact Cedar token; use the closest background token. */
+  background-color: var(--cdr-color-background-secondary);
+  color: var(--cdr-color-text-emphasis);
 }
 
 /* Root/group items — section headers (like doc site primary labels) */
 [data-nodetype='root'],
 [data-nodetype='group'] {
   font-weight: 500;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   letter-spacing: 0.02em;
 }
 
 /* Component items */
 [data-nodetype='component'] {
   font-weight: 400;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
 }
 
 /* Story and docs links */
 [data-nodetype='story'],
 [data-nodetype='docs'] {
   font-weight: 400;
-  color: #4b4a48; /* $cdr-color-text-secondary */
+  color: var(--cdr-color-text-secondary); /* $cdr-color-text-secondary */
 }
 
 /* Selected state — spruce bar on left, like doc site [aria-current='page'] */
 [data-selected='true'],
 [aria-current='true'] {
   background-color: transparent;
-  color: #2e2e2b; /* $cdr-color-text-emphasis */
+  color: var(--cdr-color-text-emphasis); /* $cdr-color-text-emphasis */
   font-weight: 500;
 }
 
@@ -179,7 +181,7 @@
   height: 50%;
   width: 3px;
   border-radius: 2px;
-  background-color: #1f513f; /* $cdr-color-text-brand — spruce bar */
+  background-color: var(--cdr-color-text-brand); /* $cdr-color-text-brand — spruce bar */
 }
 
 /* Search field */

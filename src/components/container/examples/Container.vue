@@ -3,21 +3,21 @@
     <h2>container</h2>
     <h3>container static</h3>
     <cdr-container>
-      <div style="width: 100%; border: 1px solid black">container</div>
+      <div class="cdr-docs-w-full cdr-docs-border">container</div>
     </cdr-container>
     <br />
     <div class="tokens-container">
-      <div style="width: 100%; border: 1px solid black">container (mixin)</div>
+      <div class="cdr-docs-w-full cdr-docs-border">container (mixin)</div>
     </div>
 
     <h3>container fluid</h3>
     <cdr-container modifier="fluid">
-      <div style="width: 100%; border: 1px solid black">container fluid</div>
+      <div class="cdr-docs-w-full cdr-docs-border">container fluid</div>
     </cdr-container>
 
     <br />
     <div class="tokens-container-fluid">
-      <div style="width: 100%; border: 1px solid black">container fluid (mixin)</div>
+      <div class="cdr-docs-w-full cdr-docs-border">container fluid (mixin)</div>
     </div>
   </div>
 </template>

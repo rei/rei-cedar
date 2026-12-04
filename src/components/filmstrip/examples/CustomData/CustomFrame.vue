@@ -43,7 +43,8 @@ defineProps<Props>();
   padding: $cdr-space-one-x;
   background: $cdr-color-background-secondary;
   border-radius: $cdr-radius-softer;
-  min-width: 200px;
+  // 200px demo geometry; not a space-scale step.
+  min-width: 20rem;
   transition: box-shadow $cdr-duration-2-x $cdr-timing-function-ease;
 
   &:hover {
@@ -52,7 +53,8 @@ defineProps<Props>();
 
   &__image {
     width: 100%;
-    height: 150px;
+    // 150px demo image height.
+    height: 15rem;
     object-fit: cover;
     border-radius: $cdr-radius-softer;
   }

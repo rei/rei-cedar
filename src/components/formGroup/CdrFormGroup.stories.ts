@@ -63,7 +63,7 @@ export const WithCheckboxes: Story = {
         <CdrCheckbox v-model="interests" custom-value="climbing">Climbing</CdrCheckbox>
         <CdrCheckbox v-model="interests" custom-value="biking">Biking</CdrCheckbox>
       </CdrFormGroup>
-      <p style="margin-top: 16px; color: #666;">Selected: {{ interests.join(', ') || 'None' }}</p>
+      <p class="cdr-docs-note cdr-docs-note--top">Selected: {{ interests.join(', ') || 'None' }}</p>
     `,
   }),
 };
@@ -82,7 +82,7 @@ export const WithRadios: Story = {
         <CdrRadio v-model="size" name="size" value="large">Large</CdrRadio>
         <CdrRadio v-model="size" name="size" value="xlarge">Extra Large</CdrRadio>
       </CdrFormGroup>
-      <p style="margin-top: 16px; color: #666;">Selected: {{ size }}</p>
+      <p class="cdr-docs-note cdr-docs-note--top">Selected: {{ size }}</p>
     `,
   }),
 };
@@ -187,7 +187,7 @@ export const CustomLabel: Story = {
     template: `
       <CdrFormGroup>
         <template #label>
-          <h3 style="margin: 0; color: #2c6ecb;">Custom Styled Label</h3>
+          <h3 class="cdr-docs-accent-blue">Custom Styled Label</h3>
         </template>
         <CdrCheckbox v-model="selected" custom-value="option1">Option 1</CdrCheckbox>
         <CdrCheckbox v-model="selected" custom-value="option2">Option 2</CdrCheckbox>
