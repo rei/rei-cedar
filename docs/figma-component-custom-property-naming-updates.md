@@ -5,7 +5,9 @@ Context: PR #260 (`pr/semantic-token-hooks-batch`, head `9f599f0bf8`) custom pro
 
 This document captures the **approved CSS/custom-property naming direction** and the **Figma variable names that need updating** so Figma follows CSS.
 
-Status values in the tables below are evaluated against the Figma web-light export snapshot in `docs/figma/web-light.tokens.7.json` (copied from the 2026-12-03 design export):
+Status values in the tables below are evaluated against the Figma web-light export snapshot in `docs/figma/web-light.tokens.8.json` (copied from the 2026-12-07 design export).
+
+The v8 snapshot renames Figma `block-quote` to `quote`, adds `quote.border` aliased to `Primary/border`, narrows the quote text scopes to `TEXT_FILL`, and binds `accordion` label/content surfaces and text to the `Primary` intent. No color values changed from v7, so the statuses below are unchanged.
 
 - `Migrated` — Figma path and Cedar target are aligned.
 - `Figma: Migrated / Cedar: <state>` — the Figma variable name is correct, but the Cedar hook or contract still needs work.
