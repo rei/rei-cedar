@@ -18,6 +18,12 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       states: [],
     },
     {
+      name: '--cdr-accordion-label-surface',
+      doc: "Label accordion's background color.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-trace)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
       name: '--cdr-accordion-label-text',
       doc: "Label accordion's text color.",
       resolvesTo: 'var(--cdr-control-text-neutral-prominent)',
@@ -32,7 +38,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-accordion-label-surface-hover',
       doc: "Label accordion's background color on hover.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-neutral)',
       states: [],
     },
     {
@@ -84,21 +90,15 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       states: [],
     },
     {
-      name: '--cdr-accordion-label-surface',
-      doc: "Label accordion's background color.",
-      resolvesTo: 'var(--cdr-accordion-label-surface)',
-      states: ['hover', 'focus', 'active'],
+      name: '--cdr-accordion-content-surface',
+      doc: "Content accordion's background color.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-trace)',
+      states: [],
     },
     {
       name: '--cdr-accordion-content-text',
       doc: "Content accordion's text color.",
       resolvesTo: 'var(--cdr-control-text-neutral-prominent)',
-      states: [],
-    },
-    {
-      name: '--cdr-accordion-content-surface',
-      doc: "Content accordion's background color.",
-      resolvesTo: 'var(--cdr-accordion-content-surface)',
       states: [],
     },
   ],
