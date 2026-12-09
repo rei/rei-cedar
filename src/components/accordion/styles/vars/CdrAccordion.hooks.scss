@@ -9,6 +9,12 @@
   // ITEM_DOC: Accordion's border color. Override with --cdr-accordion-border.
   --cdr-accordion-border: var(--cdr-accordion-border, var(--cdr-control-border-neutral-faint));
 
+  // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
+  --cdr-accordion-label-surface: var(
+    --cdr-accordion-label-surface,
+    var(--cdr-control-surface-neutral-trace)
+  );
+
   // ITEM_DOC: Label accordion's text color. Override with --cdr-accordion-label-text.
   --cdr-accordion-label-text: var(
     --cdr-accordion-label-text,
@@ -24,7 +30,7 @@
   // ITEM_DOC: Label accordion's background color on hover. Override with --cdr-accordion-label-surface-hover.
   --cdr-accordion-label-surface-hover: var(
     --cdr-accordion-label-surface-hover,
-    var(--cdr-control-surface-neutral-faint)
+    var(--cdr-control-surface-neutral)
   );
 
   // ITEM_DOC: Label accordion's text color on hover. Override with --cdr-accordion-label-text-hover.
@@ -75,15 +81,15 @@
     var(--cdr-control-icon-neutral-prominent)
   );
 
-  // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
-  --cdr-accordion-label-surface: var(--cdr-accordion-label-surface, transparent);
+  // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
+  --cdr-accordion-content-surface: var(
+    --cdr-accordion-content-surface,
+    var(--cdr-control-surface-neutral-trace)
+  );
 
   // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
   --cdr-accordion-content-text: var(
     --cdr-accordion-content-text,
     var(--cdr-control-text-neutral-prominent)
   );
-
-  // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
-  --cdr-accordion-content-surface: var(--cdr-accordion-content-surface, transparent);
 }

@@ -5,8 +5,8 @@ import { literal, token } from '../../../build/component-tokens/types';
  * CdrAccordion color scopes correspond to its frame, interactive header,
  * and text-bearing content panel.
  *
- * Hooks are generated; the header/content transparent rest surfaces are
- * value-carrying `extras` so their documented hooks keep working.
+ * Hooks are generated; the header/content rest surfaces map to the semantic
+ * `neutral-trace` surface so their documented hooks match the Figma export.
  */
 const contract: ComponentTokenContract = {
   component: 'cdr-accordion',
@@ -65,9 +65,13 @@ const contract: ComponentTokenContract = {
     header: {
       identity: 'neutral',
       element: 'label',
-      rest: { text: 'neutral-prominent', icon: 'neutral-prominent' },
+      rest: {
+        surface: 'neutral-trace',
+        text: 'neutral-prominent',
+        icon: 'neutral-prominent',
+      },
       hover: {
-        surface: 'neutral-faint',
+        surface: 'neutral',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
@@ -81,12 +85,13 @@ const contract: ComponentTokenContract = {
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
-      extras: { surface: literal('transparent') },
     },
     content: {
       identity: 'neutral',
-      rest: { text: 'neutral-prominent' },
-      extras: { surface: literal('transparent') },
+      rest: {
+        surface: 'neutral-trace',
+        text: 'neutral-prominent',
+      },
     },
   },
 };
