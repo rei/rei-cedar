@@ -16,21 +16,29 @@ describe('CdrAccordion token contract', () => {
   it('separates frame, header, and content color scopes', () => {
     expect(Object.keys(contract.variants)).toEqual(['frame', 'header', 'content']);
     expect(contract.variants.header.rest).toEqual({
+      surface: 'neutral-trace',
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
     });
-    expect(contract.variants.content.rest).toEqual({ text: 'neutral-prominent' });
+    expect(contract.variants.content.rest).toEqual({
+      surface: 'neutral-trace',
+      text: 'neutral-prominent',
+    });
   });
 
-  it('declares the same effective header colors for hover, focus-visible, and active', () => {
+  it('declares Figma-aligned header colors with distinct hover and focus/active surfaces', () => {
     const header = contract.variants.header;
     expect(header.hover).toEqual({
+      surface: 'neutral',
+      text: 'neutral-prominent',
+      icon: 'neutral-prominent',
+    });
+    expect(header['focus-visible']).toEqual({
       surface: 'neutral-faint',
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
     });
-    expect(header['focus-visible']).toEqual(header.hover);
-    expect(header.active).toEqual(header.hover);
+    expect(header.active).toEqual(header['focus-visible']);
     expect(header.disabled).toBeUndefined();
   });
 });
