@@ -78,7 +78,7 @@ describe('CdrBanner token contract', () => {
     expect(defaultStatus.rest).toEqual({
       surface: 'natural-faint',
       border: 'natural',
-      icon: { fullPath: 'feedback-border-natural' },
+      icon: 'natural', // Figma v9 messaging.icon-fill
     });
     expect(defaultStatus.extras).toEqual({
       outline: { kind: 'literal', value: 'var(--cdr-feedback-border-natural-faint)' },
@@ -86,13 +86,13 @@ describe('CdrBanner token contract', () => {
         kind: 'literal',
         value: 'var(--cdr-feedback-surface-natural)',
       },
-      'icon-stroke': { kind: 'literal', value: 'var(--cdr-feedback-icon-neutral)' },
+      'icon-stroke': { kind: 'literal', value: 'var(--cdr-graphic-border-natural)' },
     });
 
     expect(info.rest).toEqual({
       surface: 'info-faint',
       border: 'info',
-      icon: { fullPath: 'feedback-border-info' },
+      icon: 'info', // Figma v9 messaging.info.icon-fill
     });
     expect(info.extras?.outline).toEqual({
       kind: 'literal',
@@ -106,7 +106,7 @@ describe('CdrBanner token contract', () => {
     expect(success.rest).toEqual({
       surface: 'success-faint',
       border: 'success',
-      icon: { fullPath: 'feedback-border-success' },
+      icon: 'success', // Figma v9 messaging.success.icon-fill
     });
     expect(success.extras?.outline).toEqual({
       kind: 'literal',
@@ -116,7 +116,7 @@ describe('CdrBanner token contract', () => {
     expect(warning.rest).toEqual({
       surface: 'warning-faint',
       border: 'warning',
-      icon: { fullPath: 'feedback-border-warning' },
+      icon: 'warning', // Figma v9 messaging.warning.icon-fill
     });
     expect(warning.extras?.outline).toEqual({
       kind: 'literal',
@@ -138,11 +138,11 @@ describe('CdrBanner token contract', () => {
     });
   });
 
-  it('keeps the icon stroke neutral across every status', () => {
+  it('keeps the icon stroke aligned to Figma v9 across every status', () => {
     for (const status of ['default', 'info', 'success', 'warning', 'error'] as const) {
       expect(contract.variants[status].extras?.['icon-stroke']).toEqual({
         kind: 'literal',
-        value: 'var(--cdr-feedback-icon-neutral)',
+        value: 'var(--cdr-graphic-border-natural)', // Figma v9 messaging.*.icon-stroke
       });
     }
   });
