@@ -66,22 +66,26 @@ const contract: ComponentTokenContract = {
       identity: 'neutral',
       element: 'label',
       rest: {
+        // Figma v9: accordion.label.surface = #FFFFFF (Primary/surface) -> neutral-trace
         surface: 'neutral-trace',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
       hover: {
-        surface: 'neutral', // Figma v9: accordion.label.surface-hover = #EAE7E4 (color/control/surface/neutral)
+        // Figma v9: accordion.label.surface-hover (renamed surface-active) = neutral-subtle
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
       'focus-visible': {
-        surface: 'neutral-faint', // No Figma v9 token; Cedar-only state (ruling needed)
+        // No Figma v9 token; use same as hover per design direction
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
       active: {
-        surface: 'neutral-faint', // No Figma v9 token; Cedar-only state (ruling needed)
+        // No Figma v9 token; use same as hover per design direction
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },

@@ -26,24 +26,16 @@ describe('CdrAccordion token contract', () => {
     });
   });
 
-  it('declares Figma-aligned header state colors (hover from Figma; focus/active Cedar-only)', () => {
+  it('declares Figma-aligned header state colors (hover/focus/active use surface-active per design)', () => {
     const header = contract.variants.header;
-    expect(header.hover).toEqual({
-      surface: 'neutral', // Figma v9: accordion.label.surface-hover = #EAE7E4
+    const activeSurface = {
+      surface: 'neutral-subtle', // Figma v9: accordion.label.surface-hover (renamed surface-active) = neutral-subtle
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
-    });
-    // No Figma v9 tokens for focus/active surfaces; keep existing Cedar semantic pending ruling.
-    expect(header['focus-visible']).toEqual({
-      surface: 'neutral-faint',
-      text: 'neutral-prominent',
-      icon: 'neutral-prominent',
-    });
-    expect(header.active).toEqual({
-      surface: 'neutral-faint',
-      text: 'neutral-prominent',
-      icon: 'neutral-prominent',
-    });
+    };
+    expect(header.hover).toEqual(activeSurface);
+    expect(header['focus-visible']).toEqual(activeSurface);
+    expect(header.active).toEqual(activeSurface);
     expect(header.disabled).toBeUndefined();
   });
 });
