@@ -28,9 +28,9 @@ $card-colors: (
     text: var(--cdr-card-text, var(--cdr-text-neutral-prominent)),
   ),
   link: (
-    // ITEM_DOC: Link card's text color. Override with --cdr-card-link-text.
+    // ITEM_DOC: Card link's text color. Override with --cdr-card-link-text.
     text: var(--cdr-card-link-text, var(--cdr-action-text-neutral-bold)),
-    // ITEM_DOC: Link card's text color on hover. Override with --cdr-card-link-text-hover.
+    // ITEM_DOC: Card link's text color on hover. Override with --cdr-card-link-text-hover.
     text-hover: var(--cdr-card-link-text-hover, var(--cdr-action-text-trigger)),
   ),
 );

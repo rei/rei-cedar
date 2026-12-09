@@ -88,6 +88,7 @@ const contract: ComponentTokenContract = {
     },
     content: {
       identity: 'neutral',
+      element: 'content',
       rest: {
         surface: 'neutral-trace',
         text: 'neutral-prominent',

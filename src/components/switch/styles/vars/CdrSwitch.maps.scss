@@ -70,22 +70,22 @@ $switch-colors: (
     fill-focus-visible: var(--cdr-switch-icon-checked-focus, var(--cdr-control-icon-neutral)),
   ),
   handle: (
-    // ITEM_DOC: Handle switch's background color. Override with --cdr-switch-handle-surface.
+    // ITEM_DOC: Switch handle's background color. Override with --cdr-switch-handle-surface.
     background: var(--cdr-switch-handle-surface, var(--cdr-control-surface-natural-bold)),
-    // ITEM_DOC: Handle switch's border color. Override with --cdr-switch-handle-border.
+    // ITEM_DOC: Switch handle's border color. Override with --cdr-switch-handle-border.
     border: var(--cdr-switch-handle-border, var(--cdr-control-border-neutral)),
-    // ITEM_DOC: Handle switch's border color on hover. Override with --cdr-switch-handle-border-hover.
+    // ITEM_DOC: Switch handle's border color on hover. Override with --cdr-switch-handle-border-hover.
     border-hover: var(--cdr-switch-handle-border-hover, var(--cdr-control-border-neutral-bold)),
   ),
   handle-checked: (
-    // ITEM_DOC: Handle switch's checked background color. Override with --cdr-switch-handle-surface-checked.
+    // ITEM_DOC: Switch handle's checked background color. Override with --cdr-switch-handle-surface-checked.
     background: var(--cdr-switch-handle-surface-checked, var(--cdr-control-surface-natural-bold)),
-    // ITEM_DOC: Handle switch's checked border color on hover. Override with --cdr-switch-handle-border-checked-hover.
+    // ITEM_DOC: Switch handle's checked border color on hover. Override with --cdr-switch-handle-border-checked-hover.
     border-hover: var(
         --cdr-switch-handle-border-checked-hover,
         var(--cdr-control-border-neutral-bold)
       ),
-    // ITEM_DOC: Handle switch's checked border color on focus. Override with --cdr-switch-handle-border-checked-focus.
+    // ITEM_DOC: Switch handle's checked border color on focus. Override with --cdr-switch-handle-border-checked-focus.
     border-focus-visible: var(
         --cdr-switch-handle-border-checked-focus,
         var(--cdr-control-border-neutral-faint)

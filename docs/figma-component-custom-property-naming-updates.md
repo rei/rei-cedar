@@ -207,7 +207,7 @@ These are the Cedar contract/style changes required to match the now-correct Fig
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------- |
 | `accordion.content.surface` falls back to `transparent`                     | Move `surface` from `content.extras` to `content.rest.surface` and map to `neutral-trace` (#FFFFFF) per Figma | `src/components/accordion/CdrAccordion.tokens.ts`, generated maps/hooks | Migrated |
 | `accordion.label.surface` not emitted (transparent `header.extras.surface`) | Add `surface` to `header.rest` and map to `neutral-trace` (#FFFFFF) per Figma                                 | `src/components/accordion/CdrAccordion.tokens.ts`, generated maps/hooks | Migrated |
-| `accordion.label.surface-hover` fallback is `neutral-faint` (#F7F7F5)       | Update to `neutral` (#EAE7E4) per Figma alias `color/control/surface/neutral`                                 | `src/components/accordion/CdrAccordion.tokens.ts`                       | Migrated |
+| `accordion.label.surface-hover` fallback is `neutral-faint` (#FCFCFB)       | Update to `neutral` (#EAE7E4) per Figma alias `color/control/surface/neutral`                                 | `src/components/accordion/CdrAccordion.tokens.ts`                       | Migrated |
 
 > Accordion mapping corrections landed in the component-verification-006 PR. The
 > generated `CdrAccordion.hooks.scss` now emits `--cdr-accordion-label-surface`,

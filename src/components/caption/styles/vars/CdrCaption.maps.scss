@@ -41,7 +41,7 @@ $caption-colors: (
     text: var(--cdr-caption-text, var(--cdr-text-neutral-prominent)),
   ),
   cite: (
-    // ITEM_DOC: Cite caption's text color. Override with --cdr-caption-cite-text.
+    // ITEM_DOC: Caption cite's text color. Override with --cdr-caption-cite-text.
     text: var(--cdr-caption-cite-text, var(--cdr-text-neutral)),
   ),
 );

@@ -48,13 +48,13 @@ $link-colors: (
     text-active: var(--cdr-link-text-active, var(--cdr-action-text-trigger-bold)),
   ),
   neutral: (
-    // ITEM_DOC: Neutral link's text color. Override with --cdr-link-neutral-text.
+    // ITEM_DOC: Link neutral's text color. Override with --cdr-link-neutral-text.
     text: var(--cdr-link-neutral-text, var(--cdr-action-text-neutral-bold)),
-    // ITEM_DOC: Neutral link's text color on hover. Override with --cdr-link-neutral-text-hover.
+    // ITEM_DOC: Link neutral's text color on hover. Override with --cdr-link-neutral-text-hover.
     text-hover: var(--cdr-link-neutral-text-hover, var(--cdr-action-text-neutral-bold)),
-    // ITEM_DOC: Neutral link's text color on focus. Override with --cdr-link-neutral-text-focus.
+    // ITEM_DOC: Link neutral's text color on focus. Override with --cdr-link-neutral-text-focus.
     text-focus-visible: var(--cdr-link-neutral-text-focus, var(--cdr-action-text-neutral-bold)),
-    // ITEM_DOC: Neutral link's text color when active. Override with --cdr-link-neutral-text-active.
+    // ITEM_DOC: Link neutral's text color when active. Override with --cdr-link-neutral-text-active.
     text-active: var(--cdr-link-neutral-text-active, var(--cdr-action-text-neutral-bold)),
   ),
 );

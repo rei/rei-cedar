@@ -48,39 +48,39 @@
     var(--cdr-control-border-neutral-faint)
   );
 
-  // ITEM_DOC: Secondary input's background color. Override with --cdr-input-secondary-surface.
+  // ITEM_DOC: Input secondary's background color. Override with --cdr-input-secondary-surface.
   --cdr-input-secondary-surface: var(
     --cdr-input-secondary-surface,
     var(--cdr-control-surface-neutral-trace)
   );
 
-  // ITEM_DOC: Secondary input's background color on focus. Override with --cdr-input-secondary-surface-focus.
+  // ITEM_DOC: Input secondary's background color on focus. Override with --cdr-input-secondary-surface-focus.
   --cdr-input-secondary-surface-focus: var(
     --cdr-input-secondary-surface-focus,
     var(--cdr-control-surface-neutral-trace)
   );
 
-  // ITEM_DOC: Error input's background color. Override with --cdr-input-error-surface.
+  // ITEM_DOC: Input error's background color. Override with --cdr-input-error-surface.
   --cdr-input-error-surface: var(
     --cdr-input-error-surface,
     var(--cdr-feedback-surface-error-trace)
   );
 
-  // ITEM_DOC: Error input's border color. Override with --cdr-input-error-border.
+  // ITEM_DOC: Input error's border color. Override with --cdr-input-error-border.
   --cdr-input-error-border: var(--cdr-input-error-border, var(--cdr-feedback-border-error));
 
-  // ITEM_DOC: Placeholder input's text color. Override with --cdr-input-placeholder-text.
+  // ITEM_DOC: Input placeholder's text color. Override with --cdr-input-placeholder-text.
   --cdr-input-placeholder-text: var(--cdr-input-placeholder-text, var(--cdr-control-text-neutral));
 
-  // ITEM_DOC: Placeholder input's text color when disabled. Override with --cdr-input-placeholder-text-disabled.
+  // ITEM_DOC: Input placeholder's text color when disabled. Override with --cdr-input-placeholder-text-disabled.
   --cdr-input-placeholder-text-disabled: var(
     --cdr-input-placeholder-text-disabled,
     var(--cdr-control-text-neutral-faint)
   );
 
-  // ITEM_DOC: Helper input's text color. Override with --cdr-input-helper-text.
+  // ITEM_DOC: Input helper's text color. Override with --cdr-input-helper-text.
   --cdr-input-helper-text: var(--cdr-input-helper-text, var(--cdr-control-text-neutral));
 
-  // ITEM_DOC: Label input's border color. Override with --cdr-input-label-border.
+  // ITEM_DOC: Input label's border color. Override with --cdr-input-label-border.
   --cdr-input-label-border: var(--cdr-input-label-border, var(--cdr-control-border-neutral));
 }

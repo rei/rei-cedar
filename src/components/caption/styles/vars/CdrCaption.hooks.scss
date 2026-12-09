@@ -9,6 +9,6 @@
   // ITEM_DOC: Summary caption's text color. Override with --cdr-caption-text.
   --cdr-caption-text: var(--cdr-caption-text, var(--cdr-text-neutral-prominent));
 
-  // ITEM_DOC: Cite caption's text color. Override with --cdr-caption-cite-text.
+  // ITEM_DOC: Caption cite's text color. Override with --cdr-caption-cite-text.
   --cdr-caption-cite-text: var(--cdr-caption-cite-text, var(--cdr-text-neutral));
 }

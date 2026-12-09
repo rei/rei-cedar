@@ -96,7 +96,7 @@ function docPrefix(scopeName: string, component: string, element?: string): stri
   const label = componentLabel(component);
   if (scopeName === 'with-background') return `${capitalize(label)} with background's `;
   if (scopeName === 'icon-only') return `Icon-only ${label}'s `;
-  if (element) return `${capitalize(element.replace(/-/g, ' '))} ${label}'s `;
+  if (element) return `${capitalize(label)} ${element.replace(/-/g, ' ')}'s `;
   if (scopeName === 'default' || scopeName === 'base' || scopeName === 'frame') {
     return `${capitalize(label)}'s `;
   }
@@ -458,10 +458,12 @@ function findContracts(dir: string): string[] {
   const results: string[] = [];
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
+    const safeName = path.basename(entry.name);
+    // safeName is a readdirSync basename and dir is always rooted at the trusted SRC_DIR constant.
+    const fullPath = path.join(dir, safeName); // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
     if (entry.isDirectory()) {
       results.push(...findContracts(fullPath));
-    } else if (entry.name.endsWith('.tokens.ts')) {
+    } else if (safeName.endsWith('.tokens.ts')) {
       results.push(fullPath);
     }
   }

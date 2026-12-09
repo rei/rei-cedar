@@ -47,7 +47,7 @@ $pagination-colors: (
     fill-disabled: var(--cdr-pagination-icon-disabled, var(--cdr-action-icon-neutral-subtle)),
   ),
   current: (
-    // ITEM_DOC: Current pagination's border color. Override with --cdr-pagination-current-border.
+    // ITEM_DOC: Pagination current's border color. Override with --cdr-pagination-current-border.
     border: var(--cdr-pagination-current-border, var(--cdr-action-border-trigger)),
   ),
 );

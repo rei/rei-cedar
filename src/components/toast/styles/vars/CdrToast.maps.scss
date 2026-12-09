@@ -46,69 +46,69 @@ $toast-colors: (
     icon-stroke: var(--cdr-toast-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   info: (
-    // ITEM_DOC: Info toast's background color. Override with --cdr-toast-info-surface.
+    // ITEM_DOC: Toast info's background color. Override with --cdr-toast-info-surface.
     background: var(--cdr-toast-info-surface, var(--cdr-feedback-surface-info-faint)),
-    // ITEM_DOC: Info toast's border color. Override with --cdr-toast-info-border.
+    // ITEM_DOC: Toast info's border color. Override with --cdr-toast-info-border.
     border: var(--cdr-toast-info-border, var(--cdr-feedback-border-info)),
-    // ITEM_DOC: Info toast's icon color. Override with --cdr-toast-info-icon.
+    // ITEM_DOC: Toast info's icon color. Override with --cdr-toast-info-icon.
     fill: var(--cdr-toast-info-icon, var(--cdr-feedback-border-info)),
-    // ITEM_DOC: Info toast's outline. Override with --cdr-toast-info-outline.
+    // ITEM_DOC: Toast info's outline. Override with --cdr-toast-info-outline.
     outline: var(--cdr-toast-info-outline, var(--cdr-feedback-border-info-faint)),
-    // ITEM_DOC: Info toast's icon left surface. Override with --cdr-toast-info-icon-left-surface.
+    // ITEM_DOC: Toast info's icon left surface. Override with --cdr-toast-info-icon-left-surface.
     icon-left-surface: var(--cdr-toast-info-icon-left-surface, var(--cdr-feedback-surface-info)),
-    // ITEM_DOC: Info toast's icon stroke. Override with --cdr-toast-info-icon-stroke.
+    // ITEM_DOC: Toast info's icon stroke. Override with --cdr-toast-info-icon-stroke.
     icon-stroke: var(--cdr-toast-info-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   success: (
-    // ITEM_DOC: Success toast's background color. Override with --cdr-toast-success-surface.
+    // ITEM_DOC: Toast success's background color. Override with --cdr-toast-success-surface.
     background: var(--cdr-toast-success-surface, var(--cdr-feedback-surface-success-faint)),
-    // ITEM_DOC: Success toast's border color. Override with --cdr-toast-success-border.
+    // ITEM_DOC: Toast success's border color. Override with --cdr-toast-success-border.
     border: var(--cdr-toast-success-border, var(--cdr-feedback-border-success)),
-    // ITEM_DOC: Success toast's icon color. Override with --cdr-toast-success-icon.
+    // ITEM_DOC: Toast success's icon color. Override with --cdr-toast-success-icon.
     fill: var(--cdr-toast-success-icon, var(--cdr-feedback-border-success)),
-    // ITEM_DOC: Success toast's outline. Override with --cdr-toast-success-outline.
+    // ITEM_DOC: Toast success's outline. Override with --cdr-toast-success-outline.
     outline: var(--cdr-toast-success-outline, var(--cdr-feedback-border-success-faint)),
-    // ITEM_DOC: Success toast's icon left surface. Override with --cdr-toast-success-icon-left-surface.
+    // ITEM_DOC: Toast success's icon left surface. Override with --cdr-toast-success-icon-left-surface.
     icon-left-surface: var(
         --cdr-toast-success-icon-left-surface,
         var(--cdr-feedback-surface-success)
       ),
-    // ITEM_DOC: Success toast's icon stroke. Override with --cdr-toast-success-icon-stroke.
+    // ITEM_DOC: Toast success's icon stroke. Override with --cdr-toast-success-icon-stroke.
     icon-stroke: var(--cdr-toast-success-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   warning: (
-    // ITEM_DOC: Warning toast's background color. Override with --cdr-toast-warning-surface.
+    // ITEM_DOC: Toast warning's background color. Override with --cdr-toast-warning-surface.
     background: var(--cdr-toast-warning-surface, var(--cdr-feedback-surface-warning-faint)),
-    // ITEM_DOC: Warning toast's border color. Override with --cdr-toast-warning-border.
+    // ITEM_DOC: Toast warning's border color. Override with --cdr-toast-warning-border.
     border: var(--cdr-toast-warning-border, var(--cdr-feedback-border-warning)),
-    // ITEM_DOC: Warning toast's icon color. Override with --cdr-toast-warning-icon.
+    // ITEM_DOC: Toast warning's icon color. Override with --cdr-toast-warning-icon.
     fill: var(--cdr-toast-warning-icon, var(--cdr-feedback-border-warning)),
-    // ITEM_DOC: Warning toast's outline. Override with --cdr-toast-warning-outline.
+    // ITEM_DOC: Toast warning's outline. Override with --cdr-toast-warning-outline.
     outline: var(--cdr-toast-warning-outline, var(--cdr-feedback-border-warning-faint)),
-    // ITEM_DOC: Warning toast's icon left surface. Override with --cdr-toast-warning-icon-left-surface.
+    // ITEM_DOC: Toast warning's icon left surface. Override with --cdr-toast-warning-icon-left-surface.
     icon-left-surface: var(
         --cdr-toast-warning-icon-left-surface,
         var(--cdr-feedback-surface-warning)
       ),
-    // ITEM_DOC: Warning toast's icon stroke. Override with --cdr-toast-warning-icon-stroke.
+    // ITEM_DOC: Toast warning's icon stroke. Override with --cdr-toast-warning-icon-stroke.
     icon-stroke: var(--cdr-toast-warning-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   error: (
-    // ITEM_DOC: Error toast's background color. Override with --cdr-toast-error-surface.
+    // ITEM_DOC: Toast error's background color. Override with --cdr-toast-error-surface.
     background: var(--cdr-toast-error-surface, var(--cdr-feedback-surface-error-trace)),
-    // ITEM_DOC: Error toast's border color. Override with --cdr-toast-error-border.
+    // ITEM_DOC: Toast error's border color. Override with --cdr-toast-error-border.
     border: var(--cdr-toast-error-border, var(--cdr-feedback-border-error)),
-    // ITEM_DOC: Error toast's icon color. Override with --cdr-toast-error-icon.
+    // ITEM_DOC: Toast error's icon color. Override with --cdr-toast-error-icon.
     fill: var(--cdr-toast-error-icon, var(--cdr-feedback-icon-error)),
-    // ITEM_DOC: Error toast's outline. Override with --cdr-toast-error-outline.
+    // ITEM_DOC: Toast error's outline. Override with --cdr-toast-error-outline.
     outline: var(--cdr-toast-error-outline, var(--cdr-feedback-border-error-faint)),
-    // ITEM_DOC: Error toast's icon left surface. Override with --cdr-toast-error-icon-left-surface.
+    // ITEM_DOC: Toast error's icon left surface. Override with --cdr-toast-error-icon-left-surface.
     icon-left-surface: var(--cdr-toast-error-icon-left-surface, var(--cdr-feedback-surface-error)),
-    // ITEM_DOC: Error toast's icon stroke. Override with --cdr-toast-error-icon-stroke.
+    // ITEM_DOC: Toast error's icon stroke. Override with --cdr-toast-error-icon-stroke.
     icon-stroke: var(--cdr-toast-error-icon-stroke, var(--cdr-feedback-icon-neutral)),
   ),
   close-button: (
-    // ITEM_DOC: Close button toast's icon color. Override with --cdr-toast-close-button-icon.
+    // ITEM_DOC: Toast close button's icon color. Override with --cdr-toast-close-button-icon.
     fill: var(--cdr-toast-close-button-icon, var(--cdr-text-neutral-bold)),
   ),
 );

@@ -42,7 +42,7 @@
     var(--cdr-action-icon-neutral-subtle)
   );
 
-  // ITEM_DOC: Current pagination's border color. Override with --cdr-pagination-current-border.
+  // ITEM_DOC: Pagination current's border color. Override with --cdr-pagination-current-border.
   --cdr-pagination-current-border: var(
     --cdr-pagination-current-border,
     var(--cdr-action-border-trigger)
