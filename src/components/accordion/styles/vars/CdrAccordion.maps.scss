@@ -11,45 +11,45 @@
 // ============================================================================
 
 $accordion-defaults: (
-  container-position: relative,
-  container-list-style: none,
-  container-border-width: 1px,
-  container-border-style: solid,
-  button-border: none,
-  button-cursor: pointer,
-  button-display: flex,
-  button-justify-content: space-between,
-  button-position: relative,
-  button-padding: tokens.$cdr-space-inset-one-x,
-  button-text-align: left,
-  button-width: 100%,
-  label-margin-bottom: 0,
-  header-margin: 0,
-  header-padding: 0,
-  header-font-weight: unset,
-  header-font-style: unset,
-  header-font-size: unset,
-  unwrapped-header-margin: tokens.$cdr-space-one-x,
-  icon-margin-left: tokens.$cdr-space-one-x,
-  icon-transition-duration: tokens.$cdr-duration-3-x,
-  icon-transition-timing: tokens.$cdr-timing-function-ease-out,
-  content-container-overflow: hidden,
+  container-position:                    relative,
+  container-list-style:                  none,
+  container-border-width:                1px,
+  container-border-style:                solid,
+  button-border:                         none,
+  button-cursor:                         pointer,
+  button-display:                        flex,
+  button-justify-content:                space-between,
+  button-position:                       relative,
+  button-padding:                        tokens.$cdr-space-inset-one-x,
+  button-text-align:                     left,
+  button-width:                          100%,
+  label-margin-bottom:                   0,
+  header-margin:                         0,
+  header-padding:                        0,
+  header-font-weight:                    unset,
+  header-font-style:                     unset,
+  header-font-size:                      unset,
+  unwrapped-header-margin:               tokens.$cdr-space-one-x,
+  icon-margin-left:                      tokens.$cdr-space-one-x,
+  icon-transition-duration:              tokens.$cdr-duration-3-x,
+  icon-transition-timing:                tokens.$cdr-timing-function-ease-out,
+  content-container-overflow:            hidden,
   content-container-transition-duration: tokens.$cdr-duration-3-x,
   content-container-transition-property: max-height,
-  content-container-transition-timing: cubic-bezier(0.15, 0, 0.15, 1),
-  content-padding-top: tokens.$cdr-space-half-x,
-  content-padding-inline: tokens.$cdr-space-one-x,
-  content-padding-bottom: tokens.$cdr-space-one-x,
-  content-fade-duration: tokens.$cdr-duration-1-x,
-  content-fade-timing: linear,
-  content-opacity: 0,
-  compact-button-padding: tokens.$cdr-space-inset-three-quarter-x,
-  compact-content-padding-top: tokens.$cdr-space-quarter-x,
-  compact-content-padding-inline: tokens.$cdr-space-three-quarter-x,
-  compact-content-padding-bottom: tokens.$cdr-space-three-quarter-x,
-  border-aligned-margin-inline: tokens.$cdr-space-inset-one-x,
-  border-aligned-button-offset: tokens.$cdr-space-one-x,
-  compact-border-aligned-button-offset: tokens.$cdr-space-three-quarter-x,
+  content-container-transition-timing:   cubic-bezier(0.15, 0, 0.15, 1),
+  content-padding-top:                   tokens.$cdr-space-half-x,
+  content-padding-inline:                tokens.$cdr-space-one-x,
+  content-padding-bottom:                tokens.$cdr-space-one-x,
+  content-fade-duration:                 tokens.$cdr-duration-1-x,
+  content-fade-timing:                   linear,
+  content-opacity:                       0,
+  compact-button-padding:                tokens.$cdr-space-inset-three-quarter-x,
+  compact-content-padding-top:           tokens.$cdr-space-quarter-x,
+  compact-content-padding-inline:        tokens.$cdr-space-three-quarter-x,
+  compact-content-padding-bottom:        tokens.$cdr-space-three-quarter-x,
+  border-aligned-margin-inline:          tokens.$cdr-space-inset-one-x,
+  border-aligned-button-offset:          tokens.$cdr-space-one-x,
+  compact-border-aligned-button-offset:  tokens.$cdr-space-three-quarter-x,
 );
 
 // ============================================================================
@@ -62,50 +62,35 @@ $accordion-colors: (
     border: var(--cdr-accordion-border, var(--cdr-control-border-neutral-faint)),
   ),
   header: (
+    // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
+    background: var(--cdr-accordion-label-surface, var(--cdr-control-surface-neutral-trace)),
     // ITEM_DOC: Label accordion's text color. Override with --cdr-accordion-label-text.
     text: var(--cdr-accordion-label-text, var(--cdr-control-text-neutral-prominent)),
     // ITEM_DOC: Label accordion's icon color. Override with --cdr-accordion-label-icon.
     fill: var(--cdr-accordion-label-icon, var(--cdr-control-icon-neutral-prominent)),
     // ITEM_DOC: Label accordion's background color on hover. Override with --cdr-accordion-label-surface-hover.
-    background-hover: var(
-        --cdr-accordion-label-surface-hover,
-        var(--cdr-control-surface-neutral-faint)
-      ),
+    background-hover: var(--cdr-accordion-label-surface-hover, var(--cdr-control-surface-neutral)),
     // ITEM_DOC: Label accordion's text color on hover. Override with --cdr-accordion-label-text-hover.
     text-hover: var(--cdr-accordion-label-text-hover, var(--cdr-control-text-neutral-prominent)),
     // ITEM_DOC: Label accordion's icon color on hover. Override with --cdr-accordion-label-icon-hover.
     fill-hover: var(--cdr-accordion-label-icon-hover, var(--cdr-control-icon-neutral-prominent)),
     // ITEM_DOC: Label accordion's background color on focus. Override with --cdr-accordion-label-surface-focus.
-    background-focus-visible: var(
-        --cdr-accordion-label-surface-focus,
-        var(--cdr-control-surface-neutral-faint)
-      ),
+    background-focus-visible: var(--cdr-accordion-label-surface-focus, var(--cdr-control-surface-neutral-faint)),
     // ITEM_DOC: Label accordion's text color on focus. Override with --cdr-accordion-label-text-focus.
-    text-focus-visible: var(
-        --cdr-accordion-label-text-focus,
-        var(--cdr-control-text-neutral-prominent)
-      ),
+    text-focus-visible: var(--cdr-accordion-label-text-focus, var(--cdr-control-text-neutral-prominent)),
     // ITEM_DOC: Label accordion's icon color on focus. Override with --cdr-accordion-label-icon-focus.
-    fill-focus-visible: var(
-        --cdr-accordion-label-icon-focus,
-        var(--cdr-control-icon-neutral-prominent)
-      ),
+    fill-focus-visible: var(--cdr-accordion-label-icon-focus, var(--cdr-control-icon-neutral-prominent)),
     // ITEM_DOC: Label accordion's background color when active. Override with --cdr-accordion-label-surface-active.
-    background-active: var(
-        --cdr-accordion-label-surface-active,
-        var(--cdr-control-surface-neutral-faint)
-      ),
+    background-active: var(--cdr-accordion-label-surface-active, var(--cdr-control-surface-neutral-faint)),
     // ITEM_DOC: Label accordion's text color when active. Override with --cdr-accordion-label-text-active.
     text-active: var(--cdr-accordion-label-text-active, var(--cdr-control-text-neutral-prominent)),
     // ITEM_DOC: Label accordion's icon color when active. Override with --cdr-accordion-label-icon-active.
     fill-active: var(--cdr-accordion-label-icon-active, var(--cdr-control-icon-neutral-prominent)),
-    // ITEM_DOC: Label accordion's background color. Override with --cdr-accordion-label-surface.
-    surface: var(--cdr-accordion-label-surface, transparent),
   ),
   content: (
+    // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
+    background: var(--cdr-accordion-content-surface, var(--cdr-control-surface-neutral-trace)),
     // ITEM_DOC: Content accordion's text color. Override with --cdr-accordion-content-text.
     text: var(--cdr-accordion-content-text, var(--cdr-control-text-neutral-prominent)),
-    // ITEM_DOC: Content accordion's background color. Override with --cdr-accordion-content-surface.
-    surface: var(--cdr-accordion-content-surface, transparent),
   ),
 );

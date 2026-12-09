@@ -16,21 +16,34 @@ describe('CdrAccordion token contract', () => {
   it('separates frame, header, and content color scopes', () => {
     expect(Object.keys(contract.variants)).toEqual(['frame', 'header', 'content']);
     expect(contract.variants.header.rest).toEqual({
+      surface: 'neutral-trace',
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
     });
-    expect(contract.variants.content.rest).toEqual({ text: 'neutral-prominent' });
+    expect(contract.variants.content.rest).toEqual({
+      surface: 'neutral-trace',
+      text: 'neutral-prominent',
+    });
   });
 
-  it('declares the same effective header colors for hover, focus-visible, and active', () => {
+  it('declares Figma-aligned header state colors (hover from Figma; focus/active Cedar-only)', () => {
     const header = contract.variants.header;
     expect(header.hover).toEqual({
+      surface: 'neutral', // Figma v9: accordion.label.surface-hover = #EAE7E4
+      text: 'neutral-prominent',
+      icon: 'neutral-prominent',
+    });
+    // No Figma v9 tokens for focus/active surfaces; keep existing Cedar semantic pending ruling.
+    expect(header['focus-visible']).toEqual({
       surface: 'neutral-faint',
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
     });
-    expect(header['focus-visible']).toEqual(header.hover);
-    expect(header.active).toEqual(header.hover);
+    expect(header.active).toEqual({
+      surface: 'neutral-faint',
+      text: 'neutral-prominent',
+      icon: 'neutral-prominent',
+    });
     expect(header.disabled).toBeUndefined();
   });
 });
