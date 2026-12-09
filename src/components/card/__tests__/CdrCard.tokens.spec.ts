@@ -6,7 +6,8 @@ describe('CdrCard token contract', () => {
   });
 
   it('maps the base surface and text to Universal tokens', () => {
-    expect(contract.variants.base.rest.surface).toEqual({ fullPath: 'surface-natural' });
+    // Figma v9: card.surface = #FFFFFF (Primary/surface) -> neutral-trace
+    expect(contract.variants.base.rest.surface).toEqual('neutral-trace');
     expect(contract.variants.base.rest.text).toEqual({ fullPath: 'text-neutral-prominent' });
   });
 
