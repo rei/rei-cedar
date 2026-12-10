@@ -24,7 +24,7 @@
   // ITEM_DOC: Label accordion's background color on hover. Override with --cdr-accordion-label-surface-hover.
   --cdr-accordion-label-surface-hover: var(
     --cdr-accordion-label-surface-hover,
-    var(--cdr-control-surface-neutral-faint)
+    var(--cdr-control-surface-neutral-subtle)
   );
 
   // ITEM_DOC: Label accordion's text color on hover. Override with --cdr-accordion-label-text-hover.
@@ -42,7 +42,7 @@
   // ITEM_DOC: Label accordion's background color on focus. Override with --cdr-accordion-label-surface-focus.
   --cdr-accordion-label-surface-focus: var(
     --cdr-accordion-label-surface-focus,
-    var(--cdr-control-surface-neutral-faint)
+    var(--cdr-control-surface-neutral-subtle)
   );
 
   // ITEM_DOC: Label accordion's text color on focus. Override with --cdr-accordion-label-text-focus.
@@ -60,7 +60,7 @@
   // ITEM_DOC: Label accordion's background color when active. Override with --cdr-accordion-label-surface-active.
   --cdr-accordion-label-surface-active: var(
     --cdr-accordion-label-surface-active,
-    var(--cdr-control-surface-neutral-faint)
+    var(--cdr-control-surface-neutral-subtle)
   );
 
   // ITEM_DOC: Label accordion's text color when active. Override with --cdr-accordion-label-text-active.
