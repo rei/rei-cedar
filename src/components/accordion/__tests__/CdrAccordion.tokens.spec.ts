@@ -16,14 +16,16 @@ describe('CdrAccordion token contract', () => {
   it('separates frame, header, and content color scopes', () => {
     expect(Object.keys(contract.variants)).toEqual(['frame', 'header', 'content']);
     expect(contract.variants.header.rest).toEqual({
-      surface: 'neutral-trace',
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
     });
-    expect(contract.variants.content.rest).toEqual({
-      surface: 'neutral-trace',
-      text: 'neutral-prominent',
-    });
+    expect(contract.variants.content.rest).toEqual({ text: 'neutral-prominent' });
+  });
+
+  it('keeps label and content rest surfaces transparent so border-aligned widths never show', () => {
+    const transparent = { kind: 'literal', value: 'transparent' };
+    expect(contract.variants.header.extras?.surface).toEqual(transparent);
+    expect(contract.variants.content.extras?.surface).toEqual(transparent);
   });
 
   it('declares Figma-aligned header state colors (hover/focus/active use surface-active per design)', () => {

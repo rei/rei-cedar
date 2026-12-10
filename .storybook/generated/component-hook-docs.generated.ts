@@ -32,7 +32,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-accordion-label-surface-hover',
       doc: "Label accordion's background color on hover.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
       states: [],
     },
     {
@@ -50,7 +50,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-accordion-label-surface-focus',
       doc: "Label accordion's background color on focus.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
       states: [],
     },
     {
@@ -68,7 +68,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-accordion-label-surface-active',
       doc: "Label accordion's background color when active.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
       states: [],
     },
     {

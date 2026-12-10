@@ -44,7 +44,7 @@
   &__button {
     @include tokens.cdr-text-utility-sans-strong-300;
 
-    background-color: map.get(maps.$accordion-colors, header, background);
+    background-color: map.get(maps.$accordion-colors, header, surface);
     border: var(--cdr-accordion-button-border);
     color: map.get(maps.$accordion-colors, header, text);
     cursor: var(--cdr-accordion-button-cursor);
@@ -116,7 +116,7 @@
   &__content {
     @include tokens.cdr-text-body-300;
 
-    background-color: map.get(maps.$accordion-colors, content, background);
+    background-color: map.get(maps.$accordion-colors, content, surface);
     color: map.get(maps.$accordion-colors, content, text);
     padding: var(--cdr-accordion-content-padding-top) var(--cdr-accordion-content-padding-inline)
       var(--cdr-accordion-content-padding-bottom);
