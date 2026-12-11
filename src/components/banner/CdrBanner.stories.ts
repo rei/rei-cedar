@@ -1,6 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
+import { ref } from 'vue';
+import CdrLink from '../link/CdrLink.vue';
+import IconXLg from '../icon/comps/x-lg.vue';
 import CdrBanner from './CdrBanner.vue';
 import CdrButton from '../button/CdrButton.vue';
+import IconQuestionFill from '../icon/comps/question-fill.vue';
+import IconInformationFill from '../icon/comps/information-fill.vue';
+import IconInformationStroke from '../icon/comps/information-stroke.vue';
+import IconWarningFill from '../icon/comps/warning-fill.vue';
+import IconCheckFill from '../icon/comps/check-fill.vue';
+import IconErrorFill from '../icon/comps/error-fill.vue';
 import { statusTypeOptions } from '../../types/componentOptions';
 
 const meta: Meta<typeof CdrBanner> = {
@@ -31,7 +40,15 @@ export const Default: Story = {
     type: 'default',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -44,7 +61,15 @@ export const Info: Story = {
     type: 'info',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -57,7 +82,15 @@ export const Warning: Story = {
     type: 'warning',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -70,7 +103,15 @@ export const Success: Story = {
     type: 'success',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -83,7 +124,15 @@ export const Error: Story = {
     type: 'error',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -93,14 +142,100 @@ export const Error: Story = {
 
 export const AllTypes: Story = {
   render: () => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     template: `
       <div class="story-spacing story-spacing--vertical">
-        <CdrBanner type="default">Default banner message</CdrBanner>
-        <CdrBanner type="info">Informational banner message</CdrBanner>
-        <CdrBanner type="warning">Warning banner message</CdrBanner>
-        <CdrBanner type="success">Success banner message</CdrBanner>
-        <CdrBanner type="error">Error banner message</CdrBanner>
+        <CdrBanner type="default">
+          <template #icon-left><IconQuestionFill /></template>
+          Default banner message
+        </CdrBanner>
+        <CdrBanner type="info">
+          <template #icon-left><IconInformationFill /></template>
+          Informational banner message
+        </CdrBanner>
+        <CdrBanner type="warning">
+          <template #icon-left><IconWarningFill /></template>
+          Warning banner message
+        </CdrBanner>
+        <CdrBanner type="success">
+          <template #icon-left><IconCheckFill /></template>
+          Success banner message
+        </CdrBanner>
+        <CdrBanner type="error">
+          <template #icon-left><IconErrorFill /></template>
+          Error banner message
+        </CdrBanner>
+      </div>
+    `,
+  }),
+};
+
+export const FigmaExamples: Story = {
+  render: () => ({
+    components: {
+      CdrBanner,
+      CdrButton,
+      CdrLink,
+      IconInformationStroke,
+      IconXLg,
+    },
+    setup() {
+      const statuses = [
+        { type: 'default', icon: IconQuestionFill },
+        { type: 'info', icon: IconInformationFill },
+        { type: 'warning', icon: IconWarningFill },
+        { type: 'error', icon: IconErrorFill },
+        { type: 'success', icon: IconCheckFill },
+      ];
+      const examples = [
+        { info: true, dismiss: false, body: false },
+        { info: true, dismiss: true, body: false },
+        { info: false, dismiss: false, body: false },
+        { info: false, dismiss: true, body: false },
+        { info: false, dismiss: false, body: true },
+        { info: false, dismiss: true, body: true },
+      ];
+      const dismissed = ref<Record<string, boolean>>({});
+      return { statuses, examples, dismissed };
+    },
+    template: `
+      <div id="banner-examples" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 3.2rem; max-width: 120rem;">
+        <section v-for="status in statuses" :key="status.type" :aria-label="status.type + ' banners'">
+          <h2 style="font-size: 1.6rem; margin: 0 0 1.6rem;">{{ status.type }}</h2>
+          <div style="display: grid; gap: 1.6rem;">
+            <template v-for="(example, index) in examples" :key="index">
+              <CdrBanner v-if="!dismissed[status.type + index]" :type="status.type">
+                <template #icon-left><component :is="status.icon" /></template>
+                <span><strong style="font-weight: 500;">Praesent dapibus, neque id cursus faucibus:</strong> tortor neque egestas augue, eu vulputate magna eros eu erat.</span>
+                <template v-if="example.dismiss" #icon-right>
+                  <CdrButton :icon-only="true" :aria-label="'Dismiss ' + status.type + ' banner ' + (index + 1)" @click="dismissed[status.type + index] = true">
+                    <template #icon><IconXLg /></template>
+                  </CdrButton>
+                </template>
+                <template v-if="example.body" #message-body>
+                  <div :id="'banner-details-' + status.type + index">
+                    Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat.
+                    Aliquam <CdrLink href="#banner-examples">erat volutpat</CdrLink>.
+                    Nam dui mi, tincidunt quis, accumsan porttitor.
+                  </div>
+                </template>
+                <template v-if="example.info" #info-action>
+                  <CdrLink :href="'#banner-details-' + status.type + '4'" :aria-label="'More information about ' + status.type + ' banner ' + (index + 1)">
+                    <IconInformationStroke />
+                  </CdrLink>
+                </template>
+              </CdrBanner>
+            </template>
+          </div>
+        </section>
       </div>
     `,
   }),
@@ -111,7 +246,15 @@ export const WithMessageBody: Story = {
     type: 'info',
   },
   render: (args) => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     setup() {
       return { args };
     },
@@ -128,16 +271,22 @@ export const WithMessageBody: Story = {
 
 export const WithIconLeft: Story = {
   render: () => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Default banner with icon</p>
           <CdrBanner type="default">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-              </svg>
+              <IconQuestionFill />
             </template>
             We use cookies to improve your experience
           </CdrBanner>
@@ -147,9 +296,7 @@ export const WithIconLeft: Story = {
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Info banner with icon</p>
           <CdrBanner type="info">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-              </svg>
+              <IconInformationFill />
             </template>
             Free shipping on orders over $50
           </CdrBanner>
@@ -159,9 +306,7 @@ export const WithIconLeft: Story = {
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Warning banner with icon</p>
           <CdrBanner type="warning">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
-              </svg>
+              <IconWarningFill />
             </template>
             Limited stock available. Order soon!
           </CdrBanner>
@@ -171,9 +316,7 @@ export const WithIconLeft: Story = {
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Success banner with icon</p>
           <CdrBanner type="success">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
+              <IconCheckFill />
             </template>
             Your order has been placed successfully!
           </CdrBanner>
@@ -183,9 +326,7 @@ export const WithIconLeft: Story = {
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Error banner with icon</p>
           <CdrBanner type="error">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
+              <IconErrorFill />
             </template>
             There was an error processing your request.
           </CdrBanner>
@@ -197,16 +338,14 @@ export const WithIconLeft: Story = {
 
 export const WithIconRight: Story = {
   render: () => ({
-    components: { CdrBanner, CdrButton },
+    components: { CdrBanner, CdrButton, IconCheckFill },
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with close button</p>
           <CdrBanner type="success">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
+              <IconCheckFill />
             </template>
             This is a banner with a close button
             <template #icon-right>
@@ -233,13 +372,19 @@ export const WithIconRight: Story = {
 
 export const WithInfoAction: Story = {
   render: () => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     template: `
       <CdrBanner type="info">
         <template #icon-left>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-          </svg>
+          <IconInformationFill />
         </template>
         Banner with info-action slot
         <template #info-action>
@@ -247,9 +392,7 @@ export const WithInfoAction: Story = {
             aria-label="More information"
             style="background: none; border: none; cursor: pointer; padding: 4px;"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-            </svg>
+            <IconInformationStroke />
           </button>
         </template>
       </CdrBanner>
@@ -259,16 +402,22 @@ export const WithInfoAction: Story = {
 
 export const MultipleSlots: Story = {
   render: () => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with icon-left and message-body</p>
           <CdrBanner type="warning">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
-              </svg>
+              <IconWarningFill />
             </template>
             Banner with a message body
             <template #message-body>
@@ -282,9 +431,7 @@ export const MultipleSlots: Story = {
           <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Banner with all slots</p>
           <CdrBanner type="info">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-              </svg>
+              <IconInformationFill />
             </template>
             Complete banner with all available slots
             <template #icon-right>
@@ -307,9 +454,7 @@ export const MultipleSlots: Story = {
                 aria-label="More information"
                 style="background: none; border: none; cursor: pointer; padding: 4px;"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                </svg>
+                <IconInformationStroke />
               </button>
             </template>
           </CdrBanner>
@@ -321,7 +466,15 @@ export const MultipleSlots: Story = {
 
 export const UseCases: Story = {
   render: () => ({
-    components: { CdrBanner },
+    components: {
+      CdrBanner,
+      IconQuestionFill,
+      IconInformationFill,
+      IconInformationStroke,
+      IconWarningFill,
+      IconCheckFill,
+      IconErrorFill,
+    },
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
@@ -340,9 +493,7 @@ export const UseCases: Story = {
           <h3 style="margin-bottom: 8px;">System Maintenance Notice</h3>
           <CdrBanner type="warning">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
-              </svg>
+              <IconWarningFill />
             </template>
             Scheduled maintenance on Sunday, 2am-4am EST
             <template #message-body>
@@ -355,9 +506,7 @@ export const UseCases: Story = {
           <h3 style="margin-bottom: 8px;">Order Confirmation</h3>
           <CdrBanner type="success">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-              </svg>
+              <IconCheckFill />
             </template>
             Your order #12345 has been confirmed!
             <template #message-body>
@@ -370,9 +519,7 @@ export const UseCases: Story = {
           <h3 style="margin-bottom: 8px;">Payment Failed</h3>
           <CdrBanner type="error">
             <template #icon-left>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-              </svg>
+              <IconErrorFill />
             </template>
             Unable to process payment
             <template #message-body>
