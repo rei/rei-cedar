@@ -96,7 +96,10 @@ for (const width of [375, 768, 1280]) {
     expect(await examples.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(
       true,
     );
-    await examples.screenshot({ path: testInfo.outputPath(`kitchen-sink-banner-${width}.png`) });
+    await examples
+      .locator('[data-banner-example]')
+      .first()
+      .screenshot({ path: testInfo.outputPath(`kitchen-sink-banner-${width}.png`) });
     const dismiss = examples.getByRole('button', { name: 'Dismiss info banner 5', exact: true });
     await dismiss.focus();
     await page.keyboard.press('Space');
