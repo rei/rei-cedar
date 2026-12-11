@@ -46,7 +46,7 @@ const contract: ComponentTokenContract = {
     'message-padding': token('cdr-space-half-x'),
     'message-body-padding': token('cdr-space-half-x'),
     // Icon left
-    'icon-left-size': literal('2.2rem'),
+    'icon-left-size': literal('2rem'),
     'icon-left-margin': token('cdr-space-quarter-x'),
     'icon-left-stroke-width': literal('0.4rem'),
     'icon-left-paint-order': literal('stroke fill'),
@@ -55,7 +55,7 @@ const contract: ComponentTokenContract = {
     // Info action
     'info-action-max-height': literal('3.2rem'),
     'info-action-width': literal('4rem'),
-    'info-action-icon-size': literal('2.2rem'),
+    'info-action-icon-size': literal('2rem'),
     // Elevation
     prominence: token('cdr-prominence-raised'),
   },
@@ -66,12 +66,15 @@ const contract: ComponentTokenContract = {
       rest: {
         surface: 'natural-faint',
         border: 'natural',
-        icon: { fullPath: 'feedback-border-natural' },
+        // Figma v9 messaging.icon-fill = color/feedback/icon/natural (#746E63)
+        icon: 'natural',
+        // Figma v9 messaging.text = color/feedback/text/natural (#4C473B)
+        text: 'natural',
       },
       extras: {
         outline: literal('var(--cdr-feedback-border-natural-faint)'),
         'icon-left-surface': literal('var(--cdr-feedback-surface-natural)'),
-        'icon-stroke': literal('var(--cdr-feedback-icon-neutral)'),
+        'icon-stroke': literal('var(--cdr-graphic-border-natural)'),
       },
     },
 
@@ -80,12 +83,15 @@ const contract: ComponentTokenContract = {
       rest: {
         surface: 'info-faint',
         border: 'info',
-        icon: { fullPath: 'feedback-border-info' },
+        // Figma v9 messaging.info.icon-fill = color/feedback/icon/info (#257D81)
+        icon: 'info',
+        // Figma v9 messaging.info.text = color/feedback/text/info
+        text: 'info',
       },
       extras: {
         outline: literal('var(--cdr-feedback-border-info-faint)'),
         'icon-left-surface': literal('var(--cdr-feedback-surface-info)'),
-        'icon-stroke': literal('var(--cdr-feedback-icon-neutral)'),
+        'icon-stroke': literal('var(--cdr-graphic-border-natural)'),
       },
     },
 
@@ -94,12 +100,15 @@ const contract: ComponentTokenContract = {
       rest: {
         surface: 'success-faint',
         border: 'success',
-        icon: { fullPath: 'feedback-border-success' },
+        // Figma v9 messaging.success.icon-fill = color/feedback/icon/success (#3D8044)
+        icon: 'success',
+        // Figma v9 messaging.success.text = color/feedback/text/success
+        text: 'success',
       },
       extras: {
         outline: literal('var(--cdr-feedback-border-success-faint)'),
         'icon-left-surface': literal('var(--cdr-feedback-surface-success)'),
-        'icon-stroke': literal('var(--cdr-feedback-icon-neutral)'),
+        'icon-stroke': literal('var(--cdr-graphic-border-natural)'),
       },
     },
 
@@ -108,12 +117,15 @@ const contract: ComponentTokenContract = {
       rest: {
         surface: 'warning-faint',
         border: 'warning',
-        icon: { fullPath: 'feedback-border-warning' },
+        // Figma v9 messaging.warning.icon-fill = color/feedback/icon/warning (#8A6A00)
+        icon: 'warning',
+        // Figma v9 messaging.warning.text = color/feedback/text/warning
+        text: 'warning',
       },
       extras: {
         outline: literal('var(--cdr-feedback-border-warning-faint)'),
         'icon-left-surface': literal('var(--cdr-feedback-surface-warning)'),
-        'icon-stroke': literal('var(--cdr-feedback-icon-neutral)'),
+        'icon-stroke': literal('var(--cdr-graphic-border-natural)'),
       },
     },
 
@@ -123,18 +135,24 @@ const contract: ComponentTokenContract = {
         surface: 'error-trace',
         border: 'error',
         icon: 'error',
+        // Figma v9 messaging.error.text = color/feedback/text/error
+        text: 'error',
       },
       extras: {
         outline: literal('var(--cdr-feedback-border-error-faint)'),
         'icon-left-surface': literal('var(--cdr-feedback-surface-error)'),
-        'icon-stroke': literal('var(--cdr-feedback-icon-neutral)'),
+        'icon-stroke': literal('var(--cdr-graphic-border-natural)'),
       },
     },
 
     // White message-body panel shown under the primary message.
+    // Primary UI intent: neutral surface + primary text.
     'message-body': {
       identity: 'natural',
-      rest: { surface: 'neutral-trace' },
+      rest: {
+        surface: 'neutral-trace',
+        text: { fullPath: 'text-primary' },
+      },
     },
 
     // Plain neutral icon in the right slot (Universal part).

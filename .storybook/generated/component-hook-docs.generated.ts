@@ -110,6 +110,12 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       states: [],
     },
     {
+      name: '--cdr-banner-text',
+      doc: "Banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-natural)',
+      states: [],
+    },
+    {
       name: '--cdr-banner-border',
       doc: "Banner's border color.",
       resolvesTo: 'var(--cdr-feedback-border-natural)',
@@ -118,7 +124,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-icon',
       doc: "Banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-natural)',
+      resolvesTo: 'var(--cdr-feedback-icon-natural)',
       states: [],
     },
     {
@@ -136,13 +142,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-icon-stroke',
       doc: "Banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-info-surface',
       doc: "Info banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-info-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-info-text',
+      doc: "Info banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-info)',
       states: [],
     },
     {
@@ -154,7 +166,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-info-icon',
       doc: "Info banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-info)',
+      resolvesTo: 'var(--cdr-feedback-icon-info)',
       states: [],
     },
     {
@@ -172,13 +184,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-info-icon-stroke',
       doc: "Info banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-success-surface',
       doc: "Success banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-success-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-success-text',
+      doc: "Success banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-success)',
       states: [],
     },
     {
@@ -190,7 +208,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-success-icon',
       doc: "Success banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-success)',
+      resolvesTo: 'var(--cdr-feedback-icon-success)',
       states: [],
     },
     {
@@ -208,13 +226,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-success-icon-stroke',
       doc: "Success banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-warning-surface',
       doc: "Warning banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-warning-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-warning-text',
+      doc: "Warning banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-warning)',
       states: [],
     },
     {
@@ -226,7 +250,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-warning-icon',
       doc: "Warning banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-warning)',
+      resolvesTo: 'var(--cdr-feedback-icon-warning)',
       states: [],
     },
     {
@@ -244,13 +268,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-warning-icon-stroke',
       doc: "Warning banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-error-surface',
       doc: "Error banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-error-trace)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-error-text',
+      doc: "Error banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-error)',
       states: [],
     },
     {
@@ -280,13 +310,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-error-icon-stroke',
       doc: "Error banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-message-body-surface',
       doc: "Message body banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-neutral-trace)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-message-body-text',
+      doc: "Message body banner's text color.",
+      resolvesTo: 'var(--cdr-text-primary)',
       states: [],
     },
     {

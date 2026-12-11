@@ -16,7 +16,7 @@ describe('CdrBanner token contract', () => {
       kind: 'token',
       name: 'cdr-space-half-x',
     });
-    expect(contract.defaults['icon-left-size']).toEqual({ kind: 'literal', value: '2.2rem' });
+    expect(contract.defaults['icon-left-size']).toEqual({ kind: 'literal', value: '2rem' });
     expect(contract.defaults['icon-left-margin']).toEqual({
       kind: 'token',
       name: 'cdr-space-quarter-x',
@@ -37,7 +37,7 @@ describe('CdrBanner token contract', () => {
     expect(contract.defaults['info-action-width']).toEqual({ kind: 'literal', value: '4rem' });
     expect(contract.defaults['info-action-icon-size']).toEqual({
       kind: 'literal',
-      value: '2.2rem',
+      value: '2rem',
     });
     expect(contract.defaults.prominence).toEqual({
       kind: 'token',
@@ -71,14 +71,15 @@ describe('CdrBanner token contract', () => {
     ]);
   });
 
-  it('maps each status to faint surfaces, status borders, and tinted icon bubbles', () => {
+  it('maps each status to faint surfaces, status borders, tinted icon bubbles, and status text', () => {
     const { default: defaultStatus, info, success, warning, error } = contract.variants;
 
     expect(defaultStatus.identity).toBe('natural');
     expect(defaultStatus.rest).toEqual({
       surface: 'natural-faint',
       border: 'natural',
-      icon: { fullPath: 'feedback-border-natural' },
+      icon: 'natural', // Figma v9 messaging.icon-fill
+      text: 'natural', // Figma v9 messaging.text
     });
     expect(defaultStatus.extras).toEqual({
       outline: { kind: 'literal', value: 'var(--cdr-feedback-border-natural-faint)' },
@@ -86,13 +87,14 @@ describe('CdrBanner token contract', () => {
         kind: 'literal',
         value: 'var(--cdr-feedback-surface-natural)',
       },
-      'icon-stroke': { kind: 'literal', value: 'var(--cdr-feedback-icon-neutral)' },
+      'icon-stroke': { kind: 'literal', value: 'var(--cdr-graphic-border-natural)' },
     });
 
     expect(info.rest).toEqual({
       surface: 'info-faint',
       border: 'info',
-      icon: { fullPath: 'feedback-border-info' },
+      icon: 'info', // Figma v9 messaging.info.icon-fill
+      text: 'info', // Figma v9 messaging.info.text
     });
     expect(info.extras?.outline).toEqual({
       kind: 'literal',
@@ -106,7 +108,8 @@ describe('CdrBanner token contract', () => {
     expect(success.rest).toEqual({
       surface: 'success-faint',
       border: 'success',
-      icon: { fullPath: 'feedback-border-success' },
+      icon: 'success', // Figma v9 messaging.success.icon-fill
+      text: 'success', // Figma v9 messaging.success.text
     });
     expect(success.extras?.outline).toEqual({
       kind: 'literal',
@@ -116,7 +119,8 @@ describe('CdrBanner token contract', () => {
     expect(warning.rest).toEqual({
       surface: 'warning-faint',
       border: 'warning',
-      icon: { fullPath: 'feedback-border-warning' },
+      icon: 'warning', // Figma v9 messaging.warning.icon-fill
+      text: 'warning', // Figma v9 messaging.warning.text
     });
     expect(warning.extras?.outline).toEqual({
       kind: 'literal',
@@ -127,6 +131,7 @@ describe('CdrBanner token contract', () => {
       surface: 'error-trace',
       border: 'error',
       icon: 'error',
+      text: 'error', // Figma v9 messaging.error.text
     });
     expect(error.extras?.outline).toEqual({
       kind: 'literal',
@@ -138,17 +143,20 @@ describe('CdrBanner token contract', () => {
     });
   });
 
-  it('keeps the icon stroke neutral across every status', () => {
+  it('keeps the icon stroke aligned to Figma v9 across every status', () => {
     for (const status of ['default', 'info', 'success', 'warning', 'error'] as const) {
       expect(contract.variants[status].extras?.['icon-stroke']).toEqual({
         kind: 'literal',
-        value: 'var(--cdr-feedback-icon-neutral)',
+        value: 'var(--cdr-graphic-border-natural)', // Figma v9 messaging.*.icon-stroke
       });
     }
   });
 
   it('assigns the part scopes their own categories via fullPath', () => {
-    expect(contract.variants['message-body'].rest).toEqual({ surface: 'neutral-trace' });
+    expect(contract.variants['message-body'].rest).toEqual({
+      surface: 'neutral-trace',
+      text: { fullPath: 'text-primary' },
+    });
     expect(contract.variants['icon-right'].rest).toEqual({
       icon: { fullPath: 'text-neutral-bold' },
     });
