@@ -1,12 +1,33 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
+import { computed } from 'vue';
 import CdrButton from './CdrButton.vue';
+import IconXLg from '../icon/comps/x-lg.vue';
+import IconPlusLg from '../icon/comps/plus-lg.vue';
+import IconCheckLg from '../icon/comps/check-lg.vue';
+import IconHeartFill from '../icon/comps/heart-fill.vue';
+import IconInformationFill from '../icon/comps/information-fill.vue';
+import IconPlayFill from '../icon/comps/play-fill.vue';
 import {
   buttonModifierOptions,
   buttonTagOptions,
   buttonTypeOptions,
 } from '../../types/componentOptions';
 
-const meta: Meta<typeof CdrButton> = {
+const iconOptions = {
+  'x-lg': IconXLg,
+  'plus-lg': IconPlusLg,
+  'check-lg': IconCheckLg,
+  'heart-fill': IconHeartFill,
+  'information-fill': IconInformationFill,
+  'play-fill': IconPlayFill,
+} as const;
+
+type IconName = keyof typeof iconOptions;
+
+const iconControlOptions = ['none', ...Object.keys(iconOptions)] as const;
+type IconControlName = (typeof iconControlOptions)[number];
+
+const meta: Meta<typeof CdrButton & { icon: IconControlName; 'icon-left': IconControlName }> = {
   title: 'Components/Button',
   component: CdrButton,
   tags: ['autodocs'],
@@ -18,6 +39,8 @@ const meta: Meta<typeof CdrButton> = {
     fullWidth: false,
     iconOnly: false,
     withBackground: false,
+    icon: 'x-lg',
+    'icon-left': 'none',
   },
   argTypes: {
     tag: {
@@ -71,8 +94,55 @@ const meta: Meta<typeof CdrButton> = {
         defaultValue: { summary: 'false' },
       },
     },
+    icon: {
+      control: 'select',
+      options: iconControlOptions,
+      description: 'Icon for the icon-only slot (Storybook control only)',
+      table: {
+        category: 'Slots',
+      },
+    },
+    'icon-left': {
+      control: 'select',
+      options: iconControlOptions,
+      description: 'Icon for the icon-left slot (Storybook control only)',
+      table: {
+        category: 'Slots',
+      },
+    },
   },
 };
+
+const renderButton = (label: string) => (args: any) => ({
+  components: { CdrButton },
+  setup() {
+    const iconComponent = computed(() => {
+      const name = args.icon as IconControlName;
+      return name && name !== 'none' ? iconOptions[name as IconName] : null;
+    });
+    const iconLeftComponent = computed(() => {
+      const name = args['icon-left'] as IconControlName;
+      return name && name !== 'none' ? iconOptions[name as IconName] : null;
+    });
+    const buttonArgs = computed(() => {
+      const { icon, 'icon-left': iconLeft, ...rest } = args;
+      return rest;
+    });
+    const ariaLabel = computed(() => (args.iconOnly ? label : undefined));
+    return { args, buttonArgs, iconComponent, iconLeftComponent, ariaLabel, label };
+  },
+  template: `
+    <CdrButton v-bind="buttonArgs" :aria-label="ariaLabel">
+      <template v-if="args.iconOnly && iconComponent" #icon>
+        <component :is="iconComponent" inherit-color />
+      </template>
+      <template v-if="!args.iconOnly && iconLeftComponent" #icon-left>
+        <component :is="iconLeftComponent" inherit-color />
+      </template>
+      <template v-if="!args.iconOnly">{{ label }}</template>
+    </CdrButton>
+  `,
+});
 
 export default meta;
 type Story = StoryObj<typeof CdrButton>;
@@ -81,65 +151,35 @@ export const Primary: Story = {
   args: {
     modifier: 'primary',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Add to Cart</CdrButton>',
-  }),
+  render: renderButton('Add to Cart'),
 };
 
 export const Secondary: Story = {
   args: {
     modifier: 'secondary',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Save for Later</CdrButton>',
-  }),
+  render: renderButton('Save for Later'),
 };
 
 export const Sale: Story = {
   args: {
     modifier: 'sale',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Shop Sale</CdrButton>',
-  }),
+  render: renderButton('Shop Sale'),
 };
 
 export const Dark: Story = {
   args: {
     modifier: 'dark',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Dark Button</CdrButton>',
-  }),
+  render: renderButton('Dark Button'),
 };
 
 export const LinkStyle: Story = {
   args: {
     modifier: 'link',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Link Style Button</CdrButton>',
-  }),
+  render: renderButton('Link Style Button'),
 };
 
 export const Sizes: Story = {
@@ -159,13 +199,7 @@ export const FullWidth: Story = {
   args: {
     fullWidth: true,
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args">Full Width Button</CdrButton>',
-  }),
+  render: renderButton('Full Width Button'),
 };
 
 export const AllVariants: Story = {
@@ -190,13 +224,20 @@ export const AsAnchor: Story = {
     tag: 'a',
     modifier: 'primary',
   },
-  render: (args: typeof meta.args) => ({
-    components: { CdrButton },
-    setup() {
-      return { args };
-    },
-    template: '<CdrButton v-bind="args" href="#">Button as Link</CdrButton>',
-  }),
+  render: (args: any) => {
+    const base = renderButton('Button as Link')(args);
+    return {
+      ...base,
+      template: `
+    <CdrButton v-bind="buttonArgs" :aria-label="ariaLabel" href="#">
+      <template v-if="args.iconOnly" #icon>
+        <component :is="iconComponent" inherit-color />
+      </template>
+      <template v-if="!args.iconOnly">{{ label }}</template>
+    </CdrButton>
+  `,
+    };
+  },
 };
 
 export const Disabled: Story = {
@@ -216,18 +257,18 @@ export const Disabled: Story = {
 
 export const IconOnly: Story = {
   render: () => ({
-    components: { CdrButton },
+    components: { CdrButton, IconXLg },
     template: `
       <div class="story-spacing">
-        <CdrButton icon-only aria-label="Add to cart">
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8" />
-          </svg>
+        <CdrButton icon-only aria-label="Close">
+          <template #icon>
+            <IconXLg inherit-color />
+          </template>
         </CdrButton>
-        <CdrButton icon-only disabled aria-label="Add to cart (disabled)">
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8" />
-          </svg>
+        <CdrButton icon-only disabled aria-label="Close (disabled)">
+          <template #icon>
+            <IconXLg inherit-color />
+          </template>
         </CdrButton>
       </div>
     `,
@@ -236,18 +277,18 @@ export const IconOnly: Story = {
 
 export const IconOnlyWithBackground: Story = {
   render: () => ({
-    components: { CdrButton },
+    components: { CdrButton, IconXLg },
     template: `
       <div class="story-spacing">
-        <CdrButton icon-only with-background aria-label="Play">
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8" />
-          </svg>
+        <CdrButton icon-only with-background aria-label="Close">
+          <template #icon>
+            <IconXLg inherit-color />
+          </template>
         </CdrButton>
-        <CdrButton icon-only with-background disabled aria-label="Play (disabled)">
-          <svg slot="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="8" />
-          </svg>
+        <CdrButton icon-only with-background disabled aria-label="Close (disabled)">
+          <template #icon>
+            <IconXLg inherit-color />
+          </template>
         </CdrButton>
       </div>
     `,

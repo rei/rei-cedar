@@ -1,9 +1,11 @@
-/* ======================================================================== */
-/* GENERATED — cdr-button token assignments (action family)
-/* Recipe: pressable
-/* Source: src/components/button/CdrButton.tokens.ts
-/* Regenerate: npx tsx build/generate-component-maps.ts
-/* ======================================================================== */
+/* ========================================================================
+   GENERATED — cdr-button token assignments (action family)
+   Recipe: pressable
+   Source: src/components/button/CdrButton.tokens.ts
+   Regenerate: npx tsx build/generate-component-maps.ts
+   ======================================================================== */
+
+/* stylelint-disable selector-class-pattern, media-feature-range-notation -- generated modifiers and legacy media queries */
 
 .cdr-button {
   /* defaults */
@@ -37,6 +39,7 @@
 .cdr-button.cdr-button--has-icon-left {
   padding-left: calc(var(--cdr-button-icon-padding) - var(--cdr-button-icon-gap));
 }
+
 .cdr-button.cdr-button--has-icon-right {
   padding-right: calc(var(--cdr-button-icon-padding) - var(--cdr-button-icon-gap));
 }
@@ -184,6 +187,7 @@
   --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
   --cdr-button-icon-size: 2rem;
+
   width: auto;
 }
 
@@ -193,6 +197,7 @@
   --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-one-x);
   --cdr-button-icon-size: var(--cdr-icon-size);
+
   width: auto;
 }
 
@@ -202,6 +207,7 @@
   --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
   --cdr-button-icon-size: var(--cdr-icon-size);
+
   width: auto;
 }
 
@@ -212,6 +218,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -221,6 +228,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -230,6 +238,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -246,6 +255,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -255,6 +265,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -264,6 +275,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -280,6 +292,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -289,6 +302,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -298,6 +312,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -314,6 +329,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -323,6 +339,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -332,6 +349,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 

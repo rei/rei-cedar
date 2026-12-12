@@ -6,10 +6,9 @@
     >
       <h3>CdrButton + CdrIcon Comps</h3>
       <cdr-button size="large">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <icon-check-lg inherit-color />
+        </template>
         Large and Icon
       </cdr-button>
       <cdr-button
@@ -17,43 +16,40 @@
         href="https://rei.com"
         size="large"
       >
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <icon-check-lg inherit-color />
+        </template>
         Anchor and Icon
       </cdr-button>
 
       <cdr-button size="medium">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <icon-check-lg inherit-color />
+        </template>
         Medium and Icon
       </cdr-button>
       <cdr-button size="small">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-left
-          size="small"
-        />
+        <template #icon-left>
+          <icon-check-lg
+            inherit-color
+            size="small"
+          />
+        </template>
         Small and Icon
       </cdr-button>
       <cdr-button size="small">
-        <icon-check-sm
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <icon-check-sm inherit-color />
+        </template>
         Small (different) Icon
       </cdr-button>
 
       <br />
 
       <cdr-button size="large">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <icon-check-lg inherit-color />
+        </template>
         Large and Icon
       </cdr-button>
       <cdr-button
@@ -61,51 +57,47 @@
         href="https://rei.com"
         size="large"
       >
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <icon-check-lg inherit-color />
+        </template>
         Anchor and Icon
       </cdr-button>
 
       <cdr-button size="medium">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <icon-check-lg inherit-color />
+        </template>
         Medium and Icon
       </cdr-button>
       <cdr-button size="small">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-right
-          size="small"
-        />
+        <template #icon-right>
+          <icon-check-lg
+            inherit-color
+            size="small"
+          />
+        </template>
         Small and Icon
       </cdr-button>
       <cdr-button size="small">
-        <icon-check-sm
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <icon-check-sm inherit-color />
+        </template>
         Small (different) Icon
       </cdr-button>
 
       <br />
 
       <cdr-button size="large">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <icon-check-lg inherit-color />
+        </template>
         Large and left Icon
       </cdr-button>
 
       <cdr-button size="large">
-        <icon-check-lg
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <icon-check-lg inherit-color />
+        </template>
         Large and right Icon
       </cdr-button>
     </div>
@@ -115,11 +107,12 @@
         size="large"
         modifier="secondary"
       >
-        <cdr-icon
-          inherit-color
-          v-slot:icon-left
-          use="#download"
-        />
+        <template #icon-left>
+          <cdr-icon
+            inherit-color
+            use="#download"
+          />
+        </template>
         Button and Icon
       </cdr-button>
       <cdr-button
@@ -127,53 +120,58 @@
         modifier="secondary"
         disabled
       >
-        <cdr-icon
-          inherit-color
-          v-slot:icon-left
-          use="#download"
-        />
+        <template #icon-left>
+          <cdr-icon
+            inherit-color
+            use="#download"
+          />
+        </template>
         Button and Icon
       </cdr-button>
       <cdr-button
         size="medium"
         modifier="secondary"
       >
-        <cdr-icon
-          inherit-color
-          v-slot:icon-left
-          use="#twitter"
-        />
+        <template #icon-left>
+          <cdr-icon
+            inherit-color
+            use="#twitter"
+          />
+        </template>
         Twitter
       </cdr-button>
       <cdr-button
         size="small"
         modifier="secondary"
       >
-        <cdr-icon
-          inherit-color
-          v-slot:icon-left
-          use="#instagram"
-        />
+        <template #icon-left>
+          <cdr-icon
+            inherit-color
+            use="#instagram"
+          />
+        </template>
         Instagram
       </cdr-button>
     </div>
     <div class="button-example inset">
       <cdr-button size="large large@xs medium@sm small@lg">
-        <cdr-icon
-          use="#clock"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <cdr-icon
+            use="#clock"
+            inherit-color
+          />
+        </template>
         Responsive Left
       </cdr-button>
 
       <cdr-button size="large large@xs medium@sm small@lg">
         Responsive Right
-        <cdr-icon
-          use="#clock"
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <cdr-icon
+            use="#clock"
+            inherit-color
+          />
+        </template>
       </cdr-button>
     </div>
     <div class="button-example inset">
@@ -181,11 +179,12 @@
         size="large"
         :full-width="true"
       >
-        <cdr-icon
-          use="#clock"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon-left>
+          <cdr-icon
+            use="#clock"
+            inherit-color
+          />
+        </template>
         Full Width Icon Left
       </cdr-button>
       <cdr-button
@@ -193,11 +192,12 @@
         size="large"
         :full-width="true"
       >
-        <cdr-icon
-          use="#clock"
-          inherit-color
-          v-slot:icon-right
-        />
+        <template #icon-right>
+          <cdr-icon
+            use="#clock"
+            inherit-color
+          />
+        </template>
         Full Width Icon Right
       </cdr-button>
     </div>
@@ -210,11 +210,12 @@
           size="medium"
           modifier="secondary"
         >
-          <cdr-icon
-            inherit-color
-            v-slot:icon-left
-            use="#twitter"
-          />
+          <template #icon-left>
+            <cdr-icon
+              inherit-color
+              use="#twitter"
+            />
+          </template>
           <!-- eslint-disable-next-line -->
           The text of this button will wrap onto multiple lines (with icon on the left)!
         </cdr-button>
@@ -224,11 +225,12 @@
           modifier="secondary"
           class="stack"
         >
-          <cdr-icon
-            inherit-color
-            v-slot:icon-right
-            use="#twitter"
-          />
+          <template #icon-right>
+            <cdr-icon
+              inherit-color
+              use="#twitter"
+            />
+          </template>
           <!-- eslint-disable-next-line -->
           The text of this button will wrap onto multiple lines (with icon on the right)!
         </cdr-button>
@@ -238,26 +240,20 @@
       <h3>Icon only button</h3>
       <cdr-button
         :icon-only="true"
-        :full-width="true"
-        size="small"
         aria-label="Check our Twitter feed"
         data-backstop="cdr-button--icon-only"
       >
-        <cdr-icon
-          use="#twitter"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-twitter inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         icon-only
         aria-label="Close"
       >
-        <cdr-icon
-          use="#x-lg"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-x-lg inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         tag="a"
@@ -265,32 +261,26 @@
         :icon-only="true"
         aria-label="This link goes elsewhere"
       >
-        <cdr-icon
-          use="#external-link"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-external-link inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         :icon-only="true"
         aria-label="Play"
       >
-        <cdr-icon
-          use="#play"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-play-fill inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         :icon-only="true"
-        aria-label="Play"
+        aria-label="Play (disabled)"
         disabled
       >
-        <cdr-icon
-          use="#play"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-play-fill inherit-color />
+        </template>
       </cdr-button>
     </div>
     <div class="button-example inset dark">
@@ -300,22 +290,18 @@
         aria-label="A Twitter button"
         data-backstop="cdr-button--icon-only-with-background"
       >
-        <cdr-icon
-          use="#twitter"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-twitter inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         icon-only
         :with-background="true"
         aria-label="Close"
       >
-        <cdr-icon
-          use="#x-lg"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-x-lg inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         tag="a"
@@ -324,34 +310,28 @@
         :with-background="true"
         aria-label="An external link"
       >
-        <cdr-icon
-          use="#external-link"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-external-link inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         icon-only
         :with-background="true"
         aria-label="Play"
       >
-        <cdr-icon
-          use="#play"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-play-fill inherit-color />
+        </template>
       </cdr-button>
       <cdr-button
         icon-only
-        aria-label="Play"
+        aria-label="Play (disabled)"
         :with-background="true"
         disabled
       >
-        <cdr-icon
-          use="#play"
-          inherit-color
-          v-slot:icon-left
-        />
+        <template #icon>
+          <icon-play-fill inherit-color />
+        </template>
       </cdr-button>
     </div>
   </div>
