@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "findings.schema.json",
+  "title": "Cedar scanner findings",
+  "description": "Advisory output from the scanner skills. Carries evidence and a suggested route, never an ID, status, or filename. Only the pm skill creates candidates from accepted findings.",
+  "type": "object",
+  "required": ["scanner", "summary", "findings", "not-scanned"],
+  "additionalProperties": false,
+  "properties": {
+    "scanner": {
+      "type": "string",
+      "enum": ["backlog-detective"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conclusion first: what the scan covered and the headline result."
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "not-scanned": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Repos, paths, or time windows the scan did not cover."
+    }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "required": ["dedupe-key", "location", "signal", "evidence", "suggested-epic", "suggested-impact", "route", "ba-hypothesis"],
+      "additionalProperties": false,
+      "properties": {
+        "dedupe-key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable key for merging repeat sightings of the same root cause."
+        },
+        "location": { "type": "string", "minLength": 1, "description": "path/to/file:line or stable artifact reference." },
+        "signal": { "type": "string", "minLength": 1, "description": "What was observed, not what should be done." },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "description": "Citable paths, commits, or measurements."
+        },
+        "suggested-epic": { "type": "string", "minLength": 1, "description": "Must match a directory name in AGENTS.md; human confirms." },
+        "suggested-impact": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"],
+          "description": "Suggestion only; the canonical writer sets impact and priority directory."
+        },
+        "route": {
+          "type": "string",
+          "enum": ["promote", "investigate", "defer", "communicate"],
+          "description": "communicate is the default for external-team findings, per AGENTS.md."
+        },
+        "ba-hypothesis": {
+          "type": ["string", "null"],
+          "description": "Business-analyst hypothesis from Detective BA mode, or null when BA mode was skipped; cite why in evidence."
+        }
+      }
+    }
+  }
+}

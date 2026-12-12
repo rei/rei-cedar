@@ -18,6 +18,7 @@
     "dist/",
     "node_modules/",
     "templates/",
+    ".devin/",
     "src/components/icon/comps/",
     "coverage/",
     "storybook-static/",

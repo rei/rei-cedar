@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ruling.schema.json",
+  "title": "Cedar agent ruling",
+  "description": "One machine-readable output shape for every Cedar agent. Domain verdicts keep their existing vocabulary; `sink` names the candidate field the verdict writes.",
+  "type": "object",
+  "required": [
+    "agent",
+    "verdict",
+    "sink",
+    "summary",
+    "findings",
+    "not-verified"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "agent": {
+      "type": "string",
+      "enum": [
+        "reviewer",
+        "design-reviewer",
+        "detective"
+      ]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "APPROVE",
+        "CHANGES_REQUESTED",
+        "QUESTIONS",
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "NEEDS-HUMAN",
+        "APPROVED",
+        "REWORK",
+        "ESCALATE",
+        "BLOCK",
+        "ADVISORY"
+      ]
+    },
+    "sink": {
+      "type": "string",
+      "enum": [
+        "review-verdict",
+        "qa-result",
+        "design-verdict",
+        "content-verdict",
+        "none"
+      ],
+      "description": "Candidate field that receives this verdict, or none for advisory agents."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conclusion first: the intent of the surface or change, then the ruling."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/finding"
+      }
+    },
+    "not-verified": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Checks that could not be run. Never claim coverage you did not inspect."
+    }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "required": [
+        "severity",
+        "domain",
+        "location",
+        "before",
+        "after",
+        "why",
+        "criterion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFO"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Principle or standard the finding belongs to."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "path/to/file:line or stable artifact reference."
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1,
+          "description": "User impact, not a style preference."
+        },
+        "criterion": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Named WCAG/scoring/acceptance criterion, or the rule in AGENTS.md."
+        }
+      }
+    }
+  }
+}
