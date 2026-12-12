@@ -92,7 +92,14 @@ export const LivePlayground: Story = {
   render: () => ({
     components: { CdrSelect, CustomPropertyPlayground },
     data() {
-      return { selected: '', opts: ['Small', 'Medium', 'Large'] };
+      return {
+        scopes: [
+          { match: 'secondary', label: 'Secondary' },
+          { match: 'error', label: 'Error' },
+        ],
+        selected: '',
+        opts: ['Small', 'Medium', 'Large'],
+      };
     },
     template: `
       <CustomPropertyPlayground

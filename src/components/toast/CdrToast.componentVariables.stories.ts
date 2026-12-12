@@ -93,7 +93,17 @@ export const LivePlayground: Story = {
   render: () => ({
     components: { CdrToast, CdrButton, CustomPropertyPlayground },
     data() {
-      return { isOpen: false, type: 'info' };
+      return {
+        scopes: [
+          { match: 'info', label: 'Info' },
+          { match: 'success', label: 'Success' },
+          { match: 'warning', label: 'Warning' },
+          { match: 'error', label: 'Error' },
+          { match: 'close-button', label: 'Close button' },
+        ],
+        isOpen: false,
+        type: 'info',
+      };
     },
     template: `
       <CustomPropertyPlayground

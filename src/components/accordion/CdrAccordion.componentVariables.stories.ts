@@ -91,6 +91,14 @@ export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
     components: { CdrAccordion, CustomPropertyPlayground },
+    data() {
+      return {
+        scopes: [
+          { match: 'label', label: 'Label' },
+          { match: 'content', label: 'Content' },
+        ],
+      };
+    },
     template: `
       <CustomPropertyPlayground
         component="accordion"

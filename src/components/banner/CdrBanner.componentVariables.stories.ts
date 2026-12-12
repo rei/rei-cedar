@@ -91,7 +91,17 @@ export const LivePlayground: Story = {
   render: () => ({
     components: { CdrBanner, CustomPropertyPlayground },
     data() {
-      return { type: 'info' };
+      return {
+        scopes: [
+          { match: 'info', label: 'Info' },
+          { match: 'success', label: 'Success' },
+          { match: 'warning', label: 'Warning' },
+          { match: 'error', label: 'Error' },
+          { match: 'message-body', label: 'Message body' },
+          { match: 'icon-right', label: 'Right icon' },
+        ],
+        type: 'info',
+      };
     },
     template: `
       <CustomPropertyPlayground

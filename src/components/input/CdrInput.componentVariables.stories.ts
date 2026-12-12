@@ -92,7 +92,13 @@ export const LivePlayground: Story = {
   render: () => ({
     components: { CdrInput, CustomPropertyPlayground },
     data() {
-      return { model: '' };
+      return {
+        scopes: [
+          { match: 'secondary', label: 'Secondary' },
+          { match: 'error', label: 'Error' },
+        ],
+        model: '',
+      };
     },
     template: `
       <CustomPropertyPlayground
