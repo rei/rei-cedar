@@ -40,6 +40,39 @@ const buttonAdapter: FigmaComponentAdapter = {
   contract,
 
   bindings: [
+    // Shared disabled/loading palette (v9). One Figma variable backs the same
+    // disabled slot across every variant; secondary keeps its own surface and
+    // text tokens, and the retired per-variant `button/disabled/*` variables
+    // are kept for external references only.
+    {
+      figma: 'button/surface-disabled',
+      targets: [
+        slot('primary', 'disabled', 'surface'),
+        slot('dark', 'disabled', 'surface'),
+        slot('sale', 'disabled', 'surface'),
+      ],
+    },
+    {
+      figma: 'button/text-disabled',
+      targets: [
+        slot('primary', 'disabled', 'text'),
+        slot('primary', 'disabled', 'icon', 'value'),
+        slot('dark', 'disabled', 'text'),
+        slot('dark', 'disabled', 'icon', 'value'),
+        slot('sale', 'disabled', 'text'),
+        slot('sale', 'disabled', 'icon', 'value'),
+      ],
+    },
+    {
+      figma: 'button/border-disabled',
+      targets: [
+        slot('primary', 'disabled', 'border'),
+        slot('secondary', 'disabled', 'border'),
+        slot('dark', 'disabled', 'border'),
+        slot('sale', 'disabled', 'border'),
+      ],
+    },
+
     // Primary — approved 2026-10-02.
     {
       figma: 'button/primary/surface',
@@ -75,18 +108,6 @@ const buttonAdapter: FigmaComponentAdapter = {
         slot('primary', 'focus-visible', 'text'),
         slot('primary', 'focus-visible', 'icon'),
       ],
-    },
-    {
-      figma: 'button/primary/surface-disabled',
-      targets: [slot('primary', 'disabled', 'surface')],
-    },
-    {
-      figma: 'button/primary/text-disabled',
-      targets: [slot('primary', 'disabled', 'text'), slot('primary', 'disabled', 'icon', 'value')],
-    },
-    {
-      figma: 'button/primary/border-disabled',
-      targets: [slot('primary', 'disabled', 'border')],
     },
     {
       figma: 'button/primary/surround-surface-active',
@@ -129,11 +150,6 @@ const buttonAdapter: FigmaComponentAdapter = {
       // the disabled text role, so only the text slot is compared here.
       targets: [slot('secondary', 'disabled', 'text')],
     },
-    {
-      figma: 'button/secondary/border-disabled',
-      targets: [slot('secondary', 'disabled', 'border')],
-    },
-
     // Dark — DRAFT in Figma, mapped from the reference specs.
     {
       figma: 'button/dark/surface',
@@ -142,10 +158,6 @@ const buttonAdapter: FigmaComponentAdapter = {
     {
       figma: 'button/dark/surface-hover',
       targets: [slot('dark', 'hover', 'surface'), slot('dark', 'focus-visible', 'surface')],
-    },
-    {
-      figma: 'button/dark/surface-disabled',
-      targets: [slot('dark', 'disabled', 'surface')],
     },
     {
       figma: 'button/dark/text',
@@ -166,10 +178,6 @@ const buttonAdapter: FigmaComponentAdapter = {
       ],
     },
     {
-      figma: 'button/dark/text-disabled',
-      targets: [slot('dark', 'disabled', 'text'), slot('dark', 'disabled', 'icon', 'value')],
-    },
-    {
       figma: 'button/dark/border',
       targets: [
         slot('dark', 'rest', 'border'),
@@ -177,10 +185,6 @@ const buttonAdapter: FigmaComponentAdapter = {
         slot('dark', 'focus-visible', 'border'),
         slot('dark', 'active', 'border'),
       ],
-    },
-    {
-      figma: 'button/dark/border-disabled',
-      targets: [slot('dark', 'disabled', 'border')],
     },
     {
       figma: 'button/dark/border-active-inset',
@@ -195,10 +199,6 @@ const buttonAdapter: FigmaComponentAdapter = {
     {
       figma: 'button/sale/surface-hover',
       targets: [slot('sale', 'hover', 'surface'), slot('sale', 'focus-visible', 'surface')],
-    },
-    {
-      figma: 'button/sale/surface-disabled',
-      targets: [slot('sale', 'disabled', 'surface')],
     },
     {
       figma: 'button/sale/text',
@@ -230,10 +230,6 @@ const buttonAdapter: FigmaComponentAdapter = {
       ],
     },
     {
-      figma: 'button/sale/border-disabled',
-      targets: [slot('sale', 'disabled', 'border')],
-    },
-    {
       figma: 'button/sale/border-active-inset',
       targets: [extra('sale', 'active-inset')],
     },
@@ -241,12 +237,24 @@ const buttonAdapter: FigmaComponentAdapter = {
 
   legacy: [
     {
-      figma: 'button/default/border-disabled',
-      reason: 'legacy default scope is not rendered by CdrButton',
+      figma: 'button/shadow-raised',
+      reason:
+        'Cedar models the raised shadow through the prominence/elevation system, not a button color hook',
     },
     {
-      figma: 'button/default/surface-disabled',
-      reason: 'legacy default scope is not rendered by CdrButton',
+      figma: 'button/disabled/primary/surface-disabled',
+      reason:
+        'retired from button component mappings; preserved in Figma for references outside the button component',
+    },
+    {
+      figma: 'button/disabled/primary/border-disabled',
+      reason:
+        'retired from button component mappings; preserved in Figma for references outside the button component',
+    },
+    {
+      figma: 'button/disabled/secondary/border-disabled',
+      reason:
+        'retired from button component mappings; preserved in Figma for references outside the button component',
     },
     {
       figma: 'button/icon-only/border-active',
