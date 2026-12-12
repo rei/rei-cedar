@@ -170,12 +170,21 @@ const layoutRows = [
 
 const variantOptions = ['primary', 'secondary', 'dark', 'sale', 'link'];
 
+const buttonScopes = [
+  { match: 'secondary', label: 'Secondary' },
+  { match: 'dark', label: 'Dark' },
+  { match: 'sale', label: 'Sale' },
+  { match: 'link', label: 'Link' },
+  { match: 'icon-only', label: 'Icon only' },
+  { match: 'with-background', label: 'With background' },
+];
+
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
     components: { CdrButton, CustomPropertyPlayground },
     setup() {
-      return { layoutRows, variantOptions };
+      return { layoutRows, variantOptions, buttonScopes };
     },
     data() {
       return { variant: 'primary' };
@@ -183,6 +192,7 @@ export const LivePlayground: Story = {
     template: `
       <CustomPropertyPlayground
         component="button"
+        :scopes="buttonScopes"
         :extra-rows="layoutRows"
         description="Pick a variant, then override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Hover, press, or Tab to the preview to see -hover, -active, and -focus overrides — the preview can't render a disabled button, so test -disabled in your app. Overrides for other variants apply when you switch the modifier dropdown."
       >

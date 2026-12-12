@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCaption from './CdrCaption.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -86,64 +87,35 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrCaption },
+    components: { CdrCaption, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [{ match: 'cite', label: 'Cite' }],
         summary:
           'Lorem ipsum dolor sit amet consectetur adipisicing elit. At perferendis reiciendis sapiente delectus commodi eaque sunt aperiam ex aliquam.',
         credit: 'Photo by John Doe',
-        text: '',
-        citeText: '',
-        maxWidth: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.text) style['--cdr-caption-text'] = this.text;
-        if (this.citeText) style['--cdr-caption-cite-text'] = this.citeText;
-        if (this.maxWidth) style['--cdr-caption-max-width'] = this.maxWidth;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-caption-*</code> custom properties on a wrapper
-          element — the same mechanism you'd use in app code to theme a section or a one-off
-          instance. Leave a field blank to fall back to the contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrCaption :summary="summary" :credit="credit" />
-          </div>
-          <div class="playground-controls">
-            <label>
-              Summary
-              <input type="text" v-model="summary" />
-            </label>
-            <label>
-              Credit
-              <input type="text" v-model="credit" />
-            </label>
-            <label>
-              --cdr-caption-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-              <span class="hint">summary color</span>
-            </label>
-            <label>
-              --cdr-caption-cite-text
-              <input type="text" v-model="citeText" placeholder="e.g. #736e65 or revert" />
-              <span class="hint">credit color</span>
-            </label>
-            <label>
-              --cdr-caption-max-width
-              <input type="text" v-model="maxWidth" placeholder="e.g. 320px or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="caption"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app."
+      >
+        <template #controls-before>
+          <label class="cpp__control">
+            <span class="cpp__name">summary</span>
+            <input type="text" v-model="summary" />
+          </label>
+          <label class="cpp__control">
+            <span class="cpp__name">credit</span>
+            <input type="text" v-model="credit" />
+          </label>
+        </template>
+        <template #preview="{ style }">
+          <CdrCaption :summary="summary" :credit="credit" :style="style" />
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

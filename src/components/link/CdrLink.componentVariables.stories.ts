@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrLink from './CdrLink.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -87,67 +88,33 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrLink },
+    components: { CdrLink, CustomPropertyPlayground },
     data() {
       return {
-        modifier: '',
-        text: '',
-        hover: '',
-        focus: '',
-        decoration: '',
+        scopes: [{ match: 'neutral', label: 'Neutral' }],
+        modifier: 'default',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.text) style['--cdr-link-text'] = this.text;
-        if (this.hover) style['--cdr-link-text-hover'] = this.hover;
-        if (this.focus) style['--cdr-link-text-focus'] = this.focus;
-        if (this.decoration) style['--cdr-link-text-decoration'] = this.decoration;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-link-*</code> custom properties on a wrapper element —
-          the same mechanism you'd use in app code to theme a section or a one-off instance.
-          Leave a field blank to fall back to the contract default. Hover or tab to the link to
-          see the state variants.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrLink href="#" :modifier="modifier">Camping equipment</CdrLink>
-          </div>
-          <div class="playground-controls">
-            <label>
-              Modifier
-              <select v-model="modifier">
-                <option value="">default</option>
-                <option value="standalone">standalone</option>
-              </select>
-            </label>
-            <label>
-              --cdr-link-text
-              <input type="text" v-model="text" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">resting text color</span>
-            </label>
-            <label>
-              --cdr-link-text-hover
-              <input type="text" v-model="hover" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-link-text-focus
-              <input type="text" v-model="focus" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-link-text-decoration
-              <input type="text" v-model="decoration" placeholder="e.g. none or underline" />
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="link"
+        :scopes="scopes"
+        description="Pick a modifier, then override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Hover, press, or Tab to the link to see -hover, -active, and -focus overrides."
+      >
+        <template #controls-before>
+          <label class="cpp__control">
+            <span class="cpp__name">modifier</span>
+            <select v-model="modifier">
+              <option value="default">default</option>
+              <option value="standalone">standalone</option>
+            </select>
+            <span class="hint">Sets the link modifier the preview renders with.</span>
+          </label>
+        </template>
+        <template #preview="{ style }">
+          <CdrLink href="#" :modifier="modifier" :style="style">Camping equipment</CdrLink>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

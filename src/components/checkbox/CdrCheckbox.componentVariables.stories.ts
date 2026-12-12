@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCheckbox from './CdrCheckbox.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -89,80 +90,27 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrCheckbox },
+    components: { CdrCheckbox, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [{ match: 'control', label: 'Control figure' }],
         checked: true,
         unchecked: false,
-        surface: '',
-        border: '',
-        checkedSurface: '',
-        checkedBorder: '',
-        checkedIcon: '',
-        figureRadius: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-checkbox-control-surface'] = this.surface;
-        if (this.border) style['--cdr-checkbox-control-border'] = this.border;
-        if (this.checkedSurface)
-          style['--cdr-checkbox-control-surface-checked'] = this.checkedSurface;
-        if (this.checkedBorder) style['--cdr-checkbox-control-border-checked'] = this.checkedBorder;
-        if (this.checkedIcon) style['--cdr-checkbox-control-icon-checked'] = this.checkedIcon;
-        if (this.figureRadius) style['--cdr-checkbox-figure-radius'] = this.figureRadius;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-checkbox-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <div>
-              <CdrCheckbox v-model="checked">Checked example</CdrCheckbox>
-              <CdrCheckbox v-model="unchecked">Unchecked example</CdrCheckbox>
-            </div>
+    template: `
+      <CustomPropertyPlayground
+        component="checkbox"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Toggle the checkboxes to see the -checked overrides; hover, press, or Tab for -hover, -active, and -focus."
+      >
+        <template #preview="{ style }">
+          <div>
+            <CdrCheckbox v-model="checked" :style="style">Checked example</CdrCheckbox>
+            <CdrCheckbox v-model="unchecked" :style="style">Unchecked example</CdrCheckbox>
           </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-checkbox-control-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">unchecked figure background</span>
-            </label>
-            <label>
-              --cdr-checkbox-control-border
-              <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
-              <span class="hint">unchecked outline (box-shadow)</span>
-            </label>
-            <label>
-              --cdr-checkbox-control-surface-checked
-              <input type="text" v-model="checkedSurface" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-checkbox-control-border-checked
-              <input type="text" v-model="checkedBorder" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-checkbox-control-icon-checked
-              <input type="text" v-model="checkedIcon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">the check mark fill</span>
-            </label>
-            <label>
-              --cdr-checkbox-figure-radius
-              <input type="text" v-model="figureRadius" placeholder="e.g. #143528 or revert" />
-              <span class="hint">a base default — try 0 or 50%</span>
-            </label>
-          </div>
-        </div>
-      </div>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

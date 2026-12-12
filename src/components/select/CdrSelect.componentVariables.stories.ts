@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrSelect from './CdrSelect.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -89,77 +90,20 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrSelect },
+    components: { CdrSelect, CustomPropertyPlayground },
     data() {
-      return {
-        selected: '',
-        opts: ['Small', 'Medium', 'Large'],
-        surface: '',
-        text: '',
-        border: '',
-        caretIcon: '',
-        errorSurface: '',
-        radius: '',
-      };
+      return { selected: '', opts: ['Small', 'Medium', 'Large'] };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-select-surface'] = this.surface;
-        if (this.text) style['--cdr-select-text'] = this.text;
-        if (this.border) style['--cdr-select-border'] = this.border;
-        if (this.caretIcon) style['--cdr-select-caret-icon'] = this.caretIcon;
-        if (this.errorSurface) style['--cdr-select-error-surface'] = this.errorSurface;
-        if (this.radius) style['--cdr-select-radius'] = this.radius;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-select-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrSelect v-model="selected" label="Size" prompt="Pick a size" :options="opts" />
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-select-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">field background</span>
-            </label>
-            <label>
-              --cdr-select-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-select-border
-              <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
-              <span class="hint">rendered as the inset box-shadow</span>
-            </label>
-            <label>
-              --cdr-select-caret-icon
-              <input type="text" v-model="caretIcon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">dropdown caret fill</span>
-            </label>
-            <label>
-              --cdr-select-error-surface
-              <input type="text" v-model="errorSurface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">only visible on --error variant</span>
-            </label>
-            <label>
-              --cdr-select-radius
-              <input type="text" v-model="radius" placeholder="e.g. #143528 or revert" />
-              <span class="hint">a base default, not a color hook</span>
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="select"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Focus the field to see -focus overrides; the preview can't render a disabled field, so test -disabled in your app."
+      >
+        <template #preview="{ style }">
+          <CdrSelect v-model="selected" label="Size" prompt="Pick a size" :options="opts" :style="style" />
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

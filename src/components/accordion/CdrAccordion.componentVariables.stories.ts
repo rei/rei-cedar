@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrAccordion from './CdrAccordion.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -89,78 +90,22 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrAccordion },
-    data() {
-      return {
-        headerSurface: '',
-        headerText: '',
-        headerIcon: '',
-        frameBorder: '',
-        contentSurface: '',
-        contentText: '',
-      };
-    },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.headerSurface) style['--cdr-accordion-label-surface'] = this.headerSurface;
-        if (this.headerText) style['--cdr-accordion-label-text'] = this.headerText;
-        if (this.headerIcon) style['--cdr-accordion-label-icon'] = this.headerIcon;
-        if (this.frameBorder) style['--cdr-accordion-border'] = this.frameBorder;
-        if (this.contentSurface) style['--cdr-accordion-content-surface'] = this.contentSurface;
-        if (this.contentText) style['--cdr-accordion-content-text'] = this.contentText;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-accordion-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrAccordion label="Accordion label" :opened="true">
-              <p style="margin: 0;">
-                Accordion panel content inherits the content hooks — override
-                --cdr-accordion-content-* to retint it.
-              </p>
-            </CdrAccordion>
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-accordion-label-surface
-              <input type="text" v-model="headerSurface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">header background (all states)</span>
-            </label>
-            <label>
-              --cdr-accordion-label-text
-              <input type="text" v-model="headerText" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-accordion-label-icon
-              <input type="text" v-model="headerIcon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">chevron fill</span>
-            </label>
-            <label>
-              --cdr-accordion-border
-              <input type="text" v-model="frameBorder" placeholder="e.g. #143528 or revert" />
-              <span class="hint">top/bottom frame rule</span>
-            </label>
-            <label>
-              --cdr-accordion-content-surface
-              <input type="text" v-model="contentSurface" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-accordion-content-text
-              <input type="text" v-model="contentText" placeholder="e.g. #143528 or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
+    components: { CdrAccordion, CustomPropertyPlayground },
+    template: `
+      <CustomPropertyPlayground
+        component="accordion"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Hover, press, or Tab to the header to see -hover, -active, and -focus overrides."
+      >
+        <template #preview="{ style }">
+          <CdrAccordion label="Accordion label" :opened="true" :style="style">
+            <p style="margin: 0;">
+              Panel content inherits the content hooks — override
+              --cdr-accordion-content-* to retint it.
+            </p>
+          </CdrAccordion>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };
