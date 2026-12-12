@@ -7,6 +7,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Accordion`. It documents the
@@ -20,6 +21,7 @@ const meta: Meta<typeof CdrAccordion> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 

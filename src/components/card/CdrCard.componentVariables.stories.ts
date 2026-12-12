@@ -7,6 +7,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 import CdrLink from '../link/CdrLink.vue';
 
 /**
@@ -21,6 +22,7 @@ const meta: Meta<typeof CdrCard> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
