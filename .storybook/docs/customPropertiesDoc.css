@@ -176,3 +176,231 @@
   color: #4b4a48;
   margin: 0 0 12px;
 }
+
+/* Interactive custom-property playground (CustomPropertyPlayground.vue) */
+
+.cpp {
+  max-width: 1180px;
+  font-family: inherit;
+}
+
+.cpp h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.cpp h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #736e65;
+  margin: 20px 0 8px;
+}
+
+.cpp p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b4a48;
+  margin: 0 0 12px;
+  max-width: 900px;
+}
+
+.cpp code {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  background: #f1f0ed;
+  padding: 1px 5px;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+.cpp__layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cpp__layout > * {
+  min-width: 0;
+}
+
+.cpp__preview {
+  flex: 0 0 auto;
+  position: sticky;
+  top: 16px;
+  width: min(100%, 420px);
+}
+
+.cpp__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 24px;
+  border: 1px solid #e5e2dc;
+  border-radius: 8px;
+  background: repeating-conic-gradient(#f1f0ed 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+}
+
+.cpp__snippet {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #1b1a19;
+  color: #f1f0ed;
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cpp__panel {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.cpp__toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+
+.cpp__toolbar input[type='search'] {
+  flex: 1 1 200px;
+  min-width: 180px;
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid #8a857c;
+  border-radius: 4px;
+  font-family: Menlo, Consolas, monospace;
+}
+
+.cpp__toolbar input[type='search']:focus-visible,
+.cpp__reset:focus-visible,
+.cpp__control select:focus-visible,
+.cpp__copy:focus-visible,
+.cpp__chip:focus-visible {
+  outline: 2px solid #1b437e;
+  outline-offset: 1px;
+}
+
+.cpp__reset {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid #8a857c;
+  border-radius: 4px;
+  background: #fff;
+  color: #4b4a48;
+  cursor: pointer;
+}
+
+.cpp__reset:hover {
+  background: #f1f0ed;
+}
+
+.cpp__group {
+  border-top: 1px solid #ece9e3;
+}
+
+.cpp__control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f1ec;
+}
+
+.cpp__control .hint {
+  grid-column: 1 / -1;
+  font-weight: 400;
+  font-size: 11px;
+  color: #736e65;
+}
+
+.cpp__name {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #4b4a48;
+  overflow-wrap: anywhere;
+}
+
+.cpp__control select {
+  font-size: 12px;
+  padding: 5px 6px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #8a857c;
+  border-radius: 4px;
+  font-family: Menlo, Consolas, monospace;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .cpp__control {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cpp__snippet-block {
+  position: relative;
+  margin: 12px 0 0;
+}
+
+.cpp__copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border: 1px solid #8a857c;
+  border-radius: 4px;
+  background: #fff;
+  color: #1b1a19;
+  cursor: pointer;
+}
+
+.cpp__copy:hover {
+  background: #f1f0ed;
+}
+
+.cpp__applied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0 8px;
+}
+
+.cpp__applied-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #736e65;
+}
+
+.cpp__chip {
+  font-family: Menlo, Consolas, monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid #8a857c;
+  border-radius: 999px;
+  background: #f1f0ed;
+  color: #1b1a19;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.cpp__chip:hover {
+  background: #e5e2dc;
+}
