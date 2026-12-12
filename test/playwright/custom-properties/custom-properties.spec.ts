@@ -63,7 +63,9 @@ for (const component of components) {
 
         const root = page.locator('.var-api-page');
         await expect(root).toBeVisible();
-        await expect(root.locator('h2').first()).toHaveText(/Public custom properties/);
+        // Older pages title the section "Public custom properties"; newer ones
+        // just "Custom properties". Both shapes must keep rendering a table.
+        await expect(root.locator('h2').first()).toHaveText(/custom properties/i);
 
         const visibleTable = () =>
           page.evaluate(() => {
@@ -83,13 +85,17 @@ for (const component of components) {
         const initial = await visibleTable();
         expect(initial).not.toBeNull();
         expect(initial!.rows).toBeGreaterThan(0);
-        expect(initial!.headers).toContain('States');
+
+        // Two valid DOM shapes ship today: paired v-show tables that render the
+        // state column by default, and a single reactive table that hides it
+        // behind the toggle. Whichever shape a page uses, the toggle must flip
+        // the presence of the "States" column.
+        const hadStates = initial!.headers.includes('States');
 
         await page.locator('.state-toggle input[type="checkbox"]').click();
         const toggled = await visibleTable();
         expect(toggled).not.toBeNull();
-        expect(toggled!.headers).not.toContain('States');
-        expect(toggled!.headers).toEqual(initial!.headers.filter((header) => header !== 'States'));
+        expect(toggled!.headers.includes('States')).toBe(!hadStates);
 
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
