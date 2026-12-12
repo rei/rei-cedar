@@ -29,7 +29,7 @@
   // Figma v9: quote.text = #4C473E (Primary/text)
   color: var(
     --cdr-quote-content-text-color,
-    var(--cdr-color-text-primary, #4c473e)
+    var(--cdr-text-neutral-prominent, var(--cdr-color-text-primary, #4c473e))
   );
   margin: 0;
 

@@ -1,37 +1,37 @@
 # Block Quote (CdrQuote) — Figma to Cedar mapping (component-verification-013)
 
-- Component: `CdrQuote` (`rei-cedar/src/components/quote/`)
+- Component: `CdrQuote` (`src/components/quote/`)
 - Figma source: `/Users/mhewson/Downloads/web-light.tokens 9.json` (web-light, **v9 beta**, approval pending; values may change)
 - Figma scope: `quote/*` only
-- Cedar sources: `CdrQuote.tokens.ts`, `styles/vars/CdrQuote.vars.scss`, `styles/CdrQuote.module.scss`
-- Value source of truth: **Figma**. Cedar naming/contract may differ; differences are recorded as rulings/notes.
-- Status: mapping draft for sign-off. No final design sign-off recorded.
+- Cedar sources: `styles/vars/CdrQuote.vars.scss`, `styles/CdrQuote.module.scss`
+- Value source of truth: **Figma**. Cedar naming differs; the mappings are explicit below.
+- Status: implementation validated in local Storybook; formal design sign-off and merge remain pending.
 
 ## Token mapping (Figma `quote/*`)
 
-| Figma variable | Figma value (web-light v9) | Figma mapped token (alias) | Cedar semantic token / contract | CSS custom prop (hook) | Cedar mapped token (resolved) | Match (name/value) | Notes / ruling |
-|---|---|---:|---|---|---|---|---|
-| `quote.border` | `#CECAC3` | `Primary/border` | *(none in CdrQuote.tokens.ts; hardcoded fallback in vars)* | `--cdr-quote-pull-container-border-color` | legacy `--cdr-color-border-primary` fallback `#d5cfc3` (intent) / component SCSS fallback `#cec7bc` | name: **different** / value: **MISMATCH (Figma wins)** | Figma alias is Primary/border (#CECAC3). Cedar SCSS fallback is `#cec7bc` (old) and uses legacy `--cdr-color-border-primary`. Applied Figma value to SCSS fallback. Contract has no color token — gap (record). |
-| `quote.text` | `#4C473E` | `Primary/text` | *(none in CdrQuote.tokens.ts; hardcoded fallback in vars)* | `--cdr-quote-content-text-color` | legacy `--cdr-color-text-primary` fallback `#4b4a48` (intent) / component SCSS fallback `#4b4a48` | name: **different** / value: **MISMATCH (Figma wins)** | Figma Primary/text is #4C473E (maps to universal text-neutral-prominent in token system). Cedar uses legacy primary text #4b4a48. Applied Figma value to SCSS fallback. |
-| `quote.attribution.text` | `#746E63` | `Secondary/text` | *(none in CdrQuote.tokens.ts; hardcoded fallback in vars)* | `--cdr-quote-cite-text-color` | legacy `--cdr-color-text-secondary` fallback `#736e65` (intent) / component SCSS fallback `#736e65` | name: **different** / value: **MISMATCH (Figma wins)** | Figma Secondary/text is #746E63 (maps to universal text-neutral). Cedar uses legacy secondary text #736e65. Applied Figma value to SCSS fallback. |
+| Figma variable           | Figma value (web-light v9) | Figma alias      | Cedar semantic token           | Component override                        | Resolved light value | Match                       | Notes                                                                                                                                                                                     |
+| ------------------------ | -------------------------- | ---------------- | ------------------------------ | ----------------------------------------- | -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `quote.border`           | `#CECAC3`                  | `Primary/border` | `--cdr-border-neutral`         | `--cdr-quote-pull-container-border-color` | `#cecac3`            | Value matches; name differs | Pull-quote border. Component override precedes the semantic token, legacy token, and literal fallback.                                                                                    |
+| `quote.text`             | `#4C473E`                  | `Primary/text`   | `--cdr-text-neutral-prominent` | `--cdr-quote-content-text-color`          | `#4c473e`            | Value matches; name differs | Summary text. Component override precedes the semantic token, legacy token, and literal fallback. No additional Figma text variable is needed: `quote.text` already represents this role. |
+| `quote.attribution.text` | `#746E63`                  | `Secondary/text` | `--cdr-text-neutral`           | `--cdr-quote-cite-text-color`             | `#746e63`            | Value matches; name differs | Citation text. Component override precedes the semantic token, legacy token, and literal fallback.                                                                                        |
 
 ## Cedar-only / contract gaps
 
-| Cedar hook / contract item | Figma variable | Notes / ruling |
-|---|---|---|
-| `--cdr-quote-spacing` (prominence-4-x) | *(none)* | Layout spacing; no Figma color/spacing token in export. Keep. |
-| `--cdr-quote-padding` (space-inset-one-x-stretch) | *(none)* | Layout. Keep. |
-| `--cdr-quote-pull-border-width/style` | *(none)* | Layout. Keep. |
-| Color tokens missing from `CdrQuote.tokens.ts` | `quote.border/text/attribution.text` | **Gap:** contract currently only covers prominence/spacing/radius. Color hooks exist only in SCSS vars with legacy fallbacks. Needs follow-up decision: add color variants to contract (preferred for consistency) vs keep SCSS-only hooks. Recorded; not silently normalized. |
+- `CdrQuote.tokens.ts`, generated quote hooks/maps, and a component-variables Storybook page are absent on this branch. They remain acceptance gaps for component-verification-013, not Figma follow-ups.
+- Existing component-scoped CSS overrides remain available through SCSS. This change does not rename them or claim a generated contract exists.
+- Spacing, typography, and pull-border dimensions retain the existing Cedar mixins; this mapping covers the three exported Figma colors only.
 
-## Rulings / decisions (proposed)
+## Rulings / decisions
 
-- **Value source of truth = Figma v9**. Applied the 3 value mismatches by updating SCSS fallback values to Figma v9 hex values.
-- Kept existing custom prop names (`--cdr-quote-*`) and existing legacy CSS var references (`--cdr-color-*`) to avoid breaking consumers; only fallback literals aligned to Figma.
-- **Name normalization not applied:** Figma uses `Primary/border`, `Primary/text`, `Secondary/text` aliases; Cedar uses legacy color vars. Needs design/system decision whether to migrate to universal tokens (`--cdr-text-neutral-prominent`, `--cdr-text-neutral`, border neutral) in a follow-up.
-- **Dark mode:** web-light v9 only — **dark mode not validated**.
+- The component override remains first in every color fallback chain, followed by the corresponding semantic token, legacy token, and Figma literal.
+- Quote body text previously retained v17's `#4b4a48` because the legacy token won over the Figma fallback. The semantic token now takes precedence and resolves to `#4c473e`.
+- Inline quotes (`tag="q"`) use a span summary and inherit surrounding typography, with inline attribution and no block padding. Block and pull quotes retain their existing layout.
+- **Dark mode:** the source export is web-light only; dark mode is not validated.
 
 ## Evidence / gaps
 
-- Pre/post Playwright captures in `docs/figma/captures/quote/`.
-- No disabled/focus states for quote (static content component).
+- Initial pre/post captures: `docs/figma/captures/quote/`. These predate the inline rendering and semantic summary-color fixes and are not evidence of the final state.
+- Regression coverage: `src/components/quote/__tests__/CdrQuote.spec.js` and `test/playwright/quote.spec.ts`.
+- Run the browser suite with `pnpm exec playwright test --config playwright.quote.config.ts` (it starts its own Storybook). Local result: 18/18 passed — inline rendering at 320/375/768/1280/1920px, axe accessibility checks, semantic summary text, and component override precedence across Chromium, Firefox, and WebKit.
+- Static quote content has no disabled, hover, or focus interaction states.
+- Remaining engineering acceptance gaps and formal sign-off belong to the ops story; no additional Figma variable was identified by this comparison.

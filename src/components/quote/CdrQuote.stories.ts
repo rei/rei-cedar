@@ -5,6 +5,15 @@ const meta = {
   title: 'Components/Quote',
   component: CdrQuote,
   tags: ['autodocs'],
+  argTypes: {
+    modifier: {
+      control: {
+        type: 'select',
+        labels: { '': 'Default', pull: 'Pull quote' },
+      },
+      options: ['', 'pull'],
+    },
+  },
   args: {
     tag: 'blockquote',
     modifier: '',

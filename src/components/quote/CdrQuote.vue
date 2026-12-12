@@ -29,12 +29,13 @@ const modifierClass = computed(() => (props.modifier ? `${baseClass}--${props.mo
     :is="tag"
     :class="mapClasses(style, baseClass, modifierClass)"
   >
-    <p
+    <component
+      :is="tag === 'q' ? 'span' : 'p'"
       :class="style[summaryClass]"
       v-if="summary"
     >
       {{ summary }}
-    </p>
+    </component>
     <slot />
     <cite
       v-if="citation"
