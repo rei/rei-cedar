@@ -23,7 +23,7 @@ export const Default: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="email" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="email" class="cdr-docs-demo-input" />
       </CdrLabelStandalone>
     `,
   }),
@@ -42,7 +42,7 @@ export const Required: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="text" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="text" class="cdr-docs-demo-input" />
       </CdrLabelStandalone>
     `,
   }),
@@ -61,7 +61,7 @@ export const Optional: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="tel" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="tel" class="cdr-docs-demo-input" />
       </CdrLabelStandalone>
     `,
   }),
@@ -80,7 +80,7 @@ export const Disabled: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="text" disabled style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #f5f5f5;" />
+        <input :id="args.forId" type="text" disabled class="cdr-docs-demo-input cdr-docs-panel--gray-1" />
       </CdrLabelStandalone>
     `,
   }),
@@ -99,7 +99,7 @@ export const HiddenLabel: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="search" placeholder="Search..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="search" placeholder="Search..." class="cdr-docs-demo-input" />
       </CdrLabelStandalone>
     `,
   }),
@@ -120,7 +120,7 @@ export const WithHelperText: Story = {
         <template #helper>
           Must be 3-20 characters
         </template>
-        <input :id="args.forId" type="text" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="text" class="cdr-docs-demo-input" />
       </CdrLabelStandalone>
     `,
   }),
@@ -138,7 +138,7 @@ export const WithInfoText: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="password" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" />
+        <input :id="args.forId" type="password" class="cdr-docs-demo-input" />
         <template #info>
           At least 8 characters with a mix of letters and numbers
         </template>
@@ -160,9 +160,9 @@ export const WithError: Story = {
     },
     template: `
       <CdrLabelStandalone v-bind="args">
-        <input :id="args.forId" type="email" style="width: 100%; padding: 8px; border: 1px solid #d32f2f; border-radius: 4px;" />
+        <input :id="args.forId" type="email" class="cdr-docs-demo-input--error" />
         <template #error>
-          <span style="color: #d32f2f;">Please enter a valid email address</span>
+          <span class="cdr-docs-error-text">Please enter a valid email address</span>
         </template>
       </CdrLabelStandalone>
     `,

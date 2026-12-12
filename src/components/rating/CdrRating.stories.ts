@@ -81,7 +81,7 @@ export const QuarterStars: Story = {
   render: () => ({
     components: { CdrRating },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="cdr-docs-stack">
         <CdrRating :rating="0.25" count="1" />
         <CdrRating :rating="1.5" count="10" />
         <CdrRating :rating="2.75" count="25" />

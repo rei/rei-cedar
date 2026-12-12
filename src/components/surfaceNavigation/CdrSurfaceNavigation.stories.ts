@@ -18,8 +18,8 @@ export const Default: Story = {
     },
     template: `
       <CdrSurfaceNavigation v-bind="args">
-        <nav style="padding: 16px;">
-          <ul style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;">
+        <nav class="cdr-docs-region">
+          <ul class="cdr-docs-row cdr-docs-row--spaced cdr-docs-list-reset">
             <li><a href="#">Home</a></li>
             <li><a href="#">Products</a></li>
             <li><a href="#">About</a></li>
@@ -42,8 +42,8 @@ export const WithBorder: Story = {
     },
     template: `
       <CdrSurfaceNavigation v-bind="args">
-        <nav style="padding: 16px;">
-          <ul style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;">
+        <nav class="cdr-docs-region">
+          <ul class="cdr-docs-row cdr-docs-row--spaced cdr-docs-list-reset">
             <li><a href="#">Shop</a></li>
             <li><a href="#">Classes</a></li>
             <li><a href="#">Experiences</a></li>
@@ -68,8 +68,8 @@ export const WithShadow: Story = {
     },
     template: `
       <CdrSurfaceNavigation v-bind="args">
-        <nav style="padding: 20px;">
-          <ul style="display: flex; gap: 32px; list-style: none; margin: 0; padding: 0;">
+        <nav class="cdr-docs-region">
+          <ul class="cdr-docs-row cdr-docs-row--spaced cdr-docs-list-reset">
             <li><a href="#">Camping</a></li>
             <li><a href="#">Hiking</a></li>
             <li><a href="#">Climbing</a></li>
@@ -93,7 +93,7 @@ export const AsNav: Story = {
     },
     template: `
       <CdrSurfaceNavigation v-bind="args">
-        <ul style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 16px;">
+        <ul class="cdr-docs-row cdr-docs-row--spaced cdr-docs-list-reset cdr-docs-region">
           <li><a href="#">Main</a></li>
           <li><a href="#">Categories</a></li>
           <li><a href="#">Deals</a></li>

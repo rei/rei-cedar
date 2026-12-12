@@ -9,6 +9,18 @@
 
 // Custom Storybook styles for Cedar component library
 
+// ── Named docs values ────────────────────────────────────────────────────────
+// Values with no token equivalent, named once with their reason.
+$docs-sb-page-max-width: 110rem; // 1100px; Cedar has no container-width token.
+$docs-sb-page-bottom-space: 9.6rem; // Long-page breathing room; beyond the space scale.
+$docs-sb-h1-size: 5.4rem; // Docsite content-styles mirrors; the docsite heading
+$docs-sb-h1-leading: 6rem; // tokens stop at 2.4rem, so these scales are named.
+$docs-sb-h2-size: 4.8rem;
+$docs-sb-h2-leading: 5.2rem;
+$docs-sb-h3-size: 3rem;
+$docs-sb-h3-leading: 4.6rem;
+$docs-sb-code-padding: 0.2rem 0.6rem; // 2px/6px inline-code padding, below the space floor.
+
 .sb-show-main.sb-main-padded {
   padding: $cdr-space-one-x;
 }
@@ -36,27 +48,27 @@
 // Docs page container
 .sbdocs.sbdocs-wrapper {
   background: compat.$cdr-color-background-primary;
-  padding: $cdr-space-two-x $cdr-space-three-x 9.6rem;
+  padding: $cdr-space-two-x $cdr-space-three-x $docs-sb-page-bottom-space;
 }
 
 .sbdocs.sbdocs-content {
-  max-width: 1100px;
+  max-width: $docs-sb-page-max-width;
 }
 
 // Docs headings — match cedar-site-nuxt content-styles.scss
 .sbdocs .sbdocs-h1 {
   font-family: $cdr-font-family-sans;
   font-weight: 500;
-  font-size: 5.4rem;
-  line-height: 6rem;
+  font-size: $docs-sb-h1-size;
+  line-height: $docs-sb-h1-leading;
   color: $cdr-color-text-emphasis;
 }
 
 .sbdocs .sbdocs-h2 {
   font-family: $cdr-font-family-sans;
   font-weight: 500;
-  font-size: 4.8rem;
-  line-height: 5.2rem;
+  font-size: $docs-sb-h2-size;
+  line-height: $docs-sb-h2-leading;
   color: $cdr-color-text-emphasis;
   border-bottom: 1px solid $cdr-color-border-primary;
   padding-bottom: $cdr-space-half-x;
@@ -65,8 +77,8 @@
 .sbdocs .sbdocs-h3 {
   font-family: $cdr-font-family-sans;
   font-weight: 500;
-  font-size: 3rem;
-  line-height: 4.6rem;
+  font-size: $docs-sb-h3-size;
+  line-height: $docs-sb-h3-leading;
   color: $cdr-color-text-secondary;
 }
 
@@ -101,7 +113,7 @@
   background: compat.$cdr-color-background-primary;
   border: 1px solid $cdr-color-border-primary;
   border-radius: $cdr-radius-soft;
-  padding: 2px 6px;
+  padding: $docs-sb-code-padding;
   font-size: 0.9em;
   color: $cdr-color-text-emphasis;
 }
@@ -133,10 +145,6 @@
     overflow-wrap: anywhere;
   }
 
-  td {
-    overflow-wrap: anywhere;
-  }
-
   thead {
     background: compat.$cdr-color-background-primary;
   }
@@ -150,6 +158,7 @@
   }
 
   td {
+    overflow-wrap: anywhere;
     padding: $cdr-space-three-quarter-x $cdr-space-one-x;
     border-bottom: 1px solid $cdr-color-border-primary;
   }

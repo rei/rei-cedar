@@ -100,7 +100,8 @@ const onFrameClick = (event: Event) => {
   &.lifestyle-portrait,
   &.lifestyle-portrait-sm {
     aspect-ratio: 3 / 4;
-    border-radius: 8px;
+    // 8px media corner; between the radius steps and `round`.
+    border-radius: 0.8rem;
     overflow: hidden;
 
     :deep(.base-picture__image) {
@@ -121,20 +122,20 @@ const onFrameClick = (event: Event) => {
   }
 
   &.lifestyle-square {
-    border-radius: 4px;
+    border-radius: $cdr-radius-softer;
 
     .lifestyle-frame__image,
     .base-picture {
       display: block;
       aspect-ratio: 1;
-      border-radius: 4px;
+      border-radius: $cdr-radius-softer;
     }
 
     img {
       width: 100%;
       object-fit: cover;
       aspect-ratio: 1;
-      border-radius: 4px;
+      border-radius: $cdr-radius-softer;
     }
   }
 
@@ -175,7 +176,7 @@ const onFrameClick = (event: Event) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 8px;
+    margin-top: $cdr-space-half-x;
     width: 100%;
 
     &:hover,

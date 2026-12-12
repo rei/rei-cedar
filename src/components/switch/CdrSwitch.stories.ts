@@ -116,7 +116,7 @@ export const FullWidth: Story = {
       return { checked, restArgs };
     },
     template: `
-      <div style="border: 1px dashed #ccc; padding: 16px;">
+      <div class="cdr-docs-region cdr-docs-region--dashed">
         <CdrSwitch v-model="checked" v-bind="restArgs">
           Full width switch
         </CdrSwitch>
@@ -139,7 +139,7 @@ export const MultipleSettings: Story = {
       return { darkMode, notifications, autoSave };
     },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="cdr-docs-stack">
         <CdrSwitch v-model="darkMode">
           Dark mode
         </CdrSwitch>

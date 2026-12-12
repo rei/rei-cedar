@@ -1,3 +1,7 @@
+// Minimal markdown-to-HTML renderer for the release-notes manager panel.
+// Escapes all HTML first, then applies a small fixed tag set; no raw HTML is
+// ever passed through from release-note markdown.
+
 function escapeHtml(raw: string): string {
   return raw
     .replaceAll('&', '&amp;')
@@ -28,6 +32,11 @@ function parseTableRow(line: string): string[] {
     .map((cell) => cell.trim());
 }
 
+/**
+ * Renders the fixed markdown subset used by release notes (headings, lists,
+ * emphasis, links, inline code, tables) to sanitized HTML. All input is
+ * escaped first; no raw HTML passes through.
+ */
 export function markdownToHtml(markdown: string): string {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
   const html: string[] = [];

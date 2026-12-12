@@ -46,7 +46,7 @@
     </cdr-link>
 
     <h3>Standalone + Inherit Color (Combined props)</h3>
-    <div style="color: blue">
+    <div class="cdr-docs-inherit-blue">
       <cdr-link
         modifier="standalone"
         href="#bar"
@@ -67,7 +67,7 @@
     </cdr-link>
 
     <h3>Inherit Color Only (Prop usage)</h3>
-    <div style="color: orange">
+    <div class="cdr-docs-inherit-orange">
       <cdr-link
         href="#bar"
         inherit-color
@@ -118,7 +118,7 @@
     </cdr-list>
 
     <h3>Links, with inherited color</h3>
-    <div style="color: darkgreen; fill: darkgreen">
+    <div class="cdr-docs-inherit-darkgreen">
       <cdr-link
         inherit-color
         href="rei.com"

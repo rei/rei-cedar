@@ -73,7 +73,7 @@
     <hr class="icon-hr" />
     <h4>Container with pink fill color</h4>
     <div class="inherit-container">
-      <cdr-grid style="grid-template-columns: 1fr 1fr">
+      <cdr-grid class="cdr-docs-grid--2">
         <div>
           <span>Icon with inherit-color</span>
           <cdr-icon

@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { storybookViewports as viewports } from '../storybook-viewports';
+
 // Browser guard for the Foundations documentation page and the Storybook
 // navigation IA. The 2026-11-24 content-design assessment settled a
 // component-first nav order (Introduction → Release Notes → Foundations →
@@ -7,13 +9,6 @@ import { test, expect } from '@playwright/test';
 // suite pins the rendered result so the order cannot drift silently.
 //
 // Run with: pnpm exec playwright test --config playwright.foundations.config.ts
-
-const viewports = [
-  { label: '375x812', width: 375, height: 812 },
-  { label: '768x1024', width: 768, height: 1024 },
-  { label: '1280x800', width: 1280, height: 800 },
-  { label: '1920x1080', width: 1920, height: 1080 },
-];
 
 const NAV_ORDER = ['introduction', 'release-notes', 'foundations', 'guides', 'components'];
 

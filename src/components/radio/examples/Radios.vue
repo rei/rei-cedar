@@ -88,8 +88,8 @@
       <cdr-text>Group A Picked: {{ ex1 }}</cdr-text>
     </div>
     <div
-      style="max-width: 200px"
       data-backstop="radio-focus"
+      class="cdr-docs-width-200"
     >
       <fieldset>
         <legend id="legend-b">Group B (limited width)</legend>

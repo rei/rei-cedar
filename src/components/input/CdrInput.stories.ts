@@ -200,7 +200,7 @@ export const InputTypes: Story = {
   render: () => ({
     components: { CdrInput },
     template: `
-      <div class="story-spacing story-spacing--vertical" style="max-width: 400px;">
+      <div class="story-spacing story-spacing--vertical cdr-docs-narrow">
         <CdrInput label="Text" type="text" />
         <CdrInput label="Email" type="email" />
         <CdrInput label="Password" type="password" />
@@ -228,7 +228,7 @@ export const SecondaryBackground: Story = {
       return { args };
     },
     template: `
-      <div style="background: #f7f5f0; padding: 24px; border-radius: 4px;">
+      <div class="cdr-docs-surface">
         <CdrInput v-bind="args" />
       </div>
     `,

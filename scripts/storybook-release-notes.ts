@@ -3,6 +3,10 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { parseFrontMatter, selectReleaseNote } from './release-notes-utils.ts';
 
+// Generates .storybook/generated/release-notes.generated.ts: the compiled
+// release notes the manager addon serves, sourced from releaseNotes/ markdown
+// plus the branch's changed files. Run via `pnpm run storybook:release-notes`.
+
 type ReleaseNoteSelection = {
   fileName: string;
   markdown: string;

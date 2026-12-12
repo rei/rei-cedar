@@ -65,7 +65,7 @@ const MigratingCustomPropertiesView = defineComponent({
               The table maps common legacy overrides to the hook that replaces them. Use the
               Custom properties story for the full list; these are examples, not the complete set.
             </p>
-            <div class="guide-table-scroll" style="overflow-x: auto; max-width: 100%;">
+            <div class="guide-table-scroll cdr-docs-table-scroll">
             <table>
               <thead>
                 <tr>

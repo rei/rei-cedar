@@ -122,7 +122,7 @@ export const LivePlayground: Story = {
         <div class="playground">
           <div class="playground-stage" :style="overrideStyle">
             <CdrAccordion label="Accordion label" :opened="true">
-              <p style="margin: 0;">
+              <p class="cdr-docs-flush">
                 Accordion panel content inherits the content hooks — override
                 --cdr-accordion-content-* to retint it.
               </p>

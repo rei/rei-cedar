@@ -51,7 +51,7 @@ export default {
       <CdrSkeletonBone type="square" />
     </CdrSkeleton>
     <h3>custom</h3>
-    <hr style="margin: 6.4rem 0" />
+    <hr class="cdr-docs-my-four-x" />
     <h2>Loading example</h2>
     <h3>Card example</h3>
     <CdrSkeleton :loaded="onLoad">

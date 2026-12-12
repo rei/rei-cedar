@@ -35,7 +35,7 @@ const placeholderParagraph =
     interfaces. We do this by simplifying common design decisions and providing reusable resources,
     freeing folks to focus on groundbreaking work.
   </Text.CdrBody>
-  <div style="container-type: inline-size; max-width: 50rem">
+  <div class="cdr-docs-cq cdr-docs-width-500">
     <Text.CdrHeadingSans>Meet Cedar</Text.CdrHeadingSans>
     <Text.CdrBody>
       Cedar is REI’s open-source design system for digital products and experiences, based on REI’s

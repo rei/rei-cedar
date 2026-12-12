@@ -125,8 +125,8 @@ export const CheckboxGroup: Story = {
       return { selections };
     },
     template: `
-      <fieldset style="border: none; padding: 0;">
-        <legend style="font-weight: bold; margin-bottom: 8px;">Select your interests:</legend>
+      <fieldset class="cdr-docs-flush">
+        <legend class="cdr-docs-strong cdr-docs-block">Select your interests:</legend>
         <div class="story-spacing story-spacing--vertical">
           <CdrCheckbox v-model="selections" custom-value="hiking">Hiking</CdrCheckbox>
           <CdrCheckbox v-model="selections" custom-value="camping">Camping</CdrCheckbox>
@@ -134,7 +134,7 @@ export const CheckboxGroup: Story = {
           <CdrCheckbox v-model="selections" custom-value="cycling">Cycling</CdrCheckbox>
           <CdrCheckbox v-model="selections" custom-value="paddling">Paddling</CdrCheckbox>
         </div>
-        <p style="margin-top: 16px; color: #666;">Selected: {{ selections.join(', ') || 'None' }}</p>
+        <p class="cdr-docs-note cdr-docs-note--top">Selected: {{ selections.join(', ') || 'None' }}</p>
       </fieldset>
     `,
   }),
@@ -171,7 +171,7 @@ export const SecondaryBackground: Story = {
       return { args, checked };
     },
     template: `
-      <div style="background: #f7f5f0; padding: 24px; border-radius: 4px;">
+      <div class="cdr-docs-surface">
         <CdrCheckbox v-bind="args" v-model="checked">Checkbox on secondary background</CdrCheckbox>
       </div>
     `,

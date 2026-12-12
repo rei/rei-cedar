@@ -99,7 +99,7 @@ export const AllHeadingLevels: Story = {
   render: () => ({
     components: { CdrTitle },
     template: `
-      <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="cdr-docs-stack">
         <CdrTitle tag="h1">Heading Level 1</CdrTitle>
         <CdrTitle tag="h2">Heading Level 2</CdrTitle>
         <CdrTitle tag="h3">Heading Level 3</CdrTitle>
@@ -122,7 +122,7 @@ export const WithContent: Story = {
         <CdrTitle v-bind="args">
           Outdoor Adventure Guide
         </CdrTitle>
-        <p style="margin-top: 16px;">
+        <p class="cdr-docs-section--top">
           This is some body text that follows the title. The CdrTitle component
           provides consistent, fluid heading styles across your application.
         </p>
@@ -140,19 +140,19 @@ export const MultipleHeadings: Story = {
     template: `
       <div>
         <CdrTitle tag="h1">Main Article Title</CdrTitle>
-        <p style="margin: 16px 0;">Introduction paragraph with some context.</p>
+        <p class="cdr-docs-section">Introduction paragraph with some context.</p>
         
         <CdrTitle tag="h2">First Section</CdrTitle>
-        <p style="margin: 16px 0;">Content for the first section.</p>
+        <p class="cdr-docs-section">Content for the first section.</p>
         
         <CdrTitle tag="h3">Subsection A</CdrTitle>
-        <p style="margin: 16px 0;">Detailed content for subsection A.</p>
+        <p class="cdr-docs-section">Detailed content for subsection A.</p>
         
         <CdrTitle tag="h3">Subsection B</CdrTitle>
-        <p style="margin: 16px 0;">Detailed content for subsection B.</p>
+        <p class="cdr-docs-section">Detailed content for subsection B.</p>
         
         <CdrTitle tag="h2">Second Section</CdrTitle>
-        <p style="margin: 16px 0;">Content for the second section.</p>
+        <p class="cdr-docs-section">Content for the second section.</p>
       </div>
     `,
   }),

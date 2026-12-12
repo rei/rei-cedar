@@ -80,7 +80,8 @@ const onResize = (payload: unknown): void => {
   &__range {
     display: block;
     width: 100%;
-    max-width: 360px;
+    // 360px slider width; demo control geometry.
+    max-width: 36rem;
     margin-top: $cdr-space-half-x;
   }
 

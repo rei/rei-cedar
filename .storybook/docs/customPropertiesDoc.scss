@@ -1,0 +1,215 @@
+// Shared chrome for the per-component "Custom properties" Storybook pages.
+// Imported by customPropertiesDoc.ts so Vite injects it into the preview iframe.
+// It lives in a real stylesheet because a <style> element placed inside a Vue
+// template string is stripped by the runtime compiler.
+// Token rule: every scale-eligible value comes from Cedar tokens; the rest are
+// named below with their reason. Nothing here is a bare literal.
+
+@use '@rei/cdr-tokens/dist/docsite/scss/cdr-tokens' as *;
+@use '../_tokens-compat' as compat;
+
+// ── Named values (no token equivalent) ───────────────────────────────────────
+$var-page-max-width: 92rem; // 920px; Cedar has no container-width token.
+$var-body-size: 1.4rem; // 14px, matches the body-300 type step.
+$var-body-leading: 1.6;
+$var-list-indent: 2.2rem; // 22px, mirrors the docsite list rhythm.
+$var-code-size: 1.25rem; // 12.5px, between type steps.
+$var-code-surface: #f1f0ed; // Warm code chip; no docsite background token.
+$var-code-chip-padding: 0.1rem 0.5rem; // 1px/5px, below the space floor.
+$var-block-surface: #1b1a19; // Dark cascade diagram; docsite code.json colors
+$var-block-text: #f1f0ed; // are not compiled to SCSS, mirrored and named.
+$var-block-accent: #9fd4a3; // Step counter accent inside the cascade.
+$var-block-radius: 0.8rem; // 8px, between the radius steps and `round`.
+$var-table-size: 1.3rem; // 13px reference-table density.
+$var-table-head-size: 1.1rem; // 11px uppercase header.
+$var-muted-text: #736e65; // warm-grey-700; deliberately outside the palette.
+$var-hairline-strong: #e5e2dc; // Table header rule.
+$var-hairline: #ece9e3; // Table row rule.
+$var-cell-gap-x: 1rem; // 10px cell gutter; not a space step.
+$var-pill-surface: #ddeafb; // State-pill tint; semantic to this page.
+$var-pill-text: #1b437e;
+$var-input-border: #d7d4ce; // Demo input hairline.
+
+.var-api-page {
+  max-width: $var-page-max-width;
+  font-family: inherit;
+}
+
+.var-api-page h2 {
+  font-size: 2rem; // 20px section heading; between docsite heading tokens.
+  margin: $cdr-space-two-x 0 $cdr-space-three-quarter-x;
+}
+
+.var-api-page h2:first-child {
+  margin-top: 0;
+}
+
+.var-api-page p,
+.var-api-page li {
+  font-size: $var-body-size;
+  line-height: $var-body-leading;
+  color: $cdr-color-text-secondary;
+  margin: 0 0 $cdr-space-three-quarter-x;
+  overflow-wrap: anywhere;
+}
+
+.var-api-page ul {
+  font-size: $var-body-size;
+  line-height: $var-body-leading;
+  color: $cdr-color-text-secondary;
+  margin: 0 0 $cdr-space-three-quarter-x;
+  padding-left: $var-list-indent;
+}
+
+.var-api-page code {
+  font-family: $cdr-font-family-mono-brand-font;
+  font-size: $var-code-size;
+  background: $var-code-surface;
+  padding: $var-code-chip-padding;
+  border-radius: $cdr-radius-soft;
+  overflow-wrap: anywhere;
+}
+
+.cascade-list {
+  font-family: $cdr-font-family-mono-brand-font;
+  font-size: $var-code-size;
+  background: $var-block-surface;
+  color: $var-block-text;
+
+  // 20px snapped to the 16px space step.
+  padding: $cdr-space-one-x;
+  border-radius: $var-block-radius;
+  line-height: 1.9;
+  margin: 0 0 $cdr-space-one-x;
+}
+
+.cascade-list .step-num {
+  color: $var-block-accent;
+  margin-right: $cdr-space-half-x;
+}
+
+.var-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 $cdr-space-one-and-a-half-x;
+  font-size: $var-table-size;
+}
+
+.var-table th {
+  text-align: left;
+  font-size: $var-table-head-size;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $var-muted-text;
+  border-bottom: 2px solid $var-hairline-strong;
+  padding: $cdr-space-three-eighth-x $var-cell-gap-x $cdr-space-half-x 0;
+}
+
+.var-table td {
+  padding: $cdr-space-three-eighth-x $var-cell-gap-x $cdr-space-three-eighth-x 0;
+  border-bottom: 1px solid $var-hairline;
+  vertical-align: top;
+}
+
+.var-table th,
+.var-table td {
+  overflow-wrap: anywhere;
+}
+
+.var-table tr:last-child td {
+  border-bottom: none;
+}
+
+.var-table td.mono,
+.var-table th.mono {
+  font-family: $cdr-font-family-mono-brand-font;
+
+  // 12px, matches the utility-sans-100 type step.
+  font-size: 1.2rem;
+}
+
+.state-pill {
+  display: inline-block;
+
+  // 10px, the smallest utility step territory; kept for pill density.
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: $cdr-space-quarter-x $cdr-space-three-quarter-x;
+  border-radius: $cdr-radius-softer;
+  background: $var-pill-surface;
+  color: $var-pill-text;
+  margin: 0 $cdr-space-quarter-x $cdr-space-quarter-x 0;
+}
+
+.playground {
+  display: flex;
+  gap: $cdr-space-two-x;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: $cdr-space-half-x;
+}
+
+.playground-stage {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26rem; // 260px stage geometry.
+  min-height: 12rem; // 120px stage geometry.
+  padding: $cdr-space-one-and-a-half-x;
+  border-radius: $var-block-radius;
+
+  // Checkerboard so transparent component surfaces are legible; the tile is
+  // 16px demo geometry.
+  background: repeating-conic-gradient($var-code-surface 0% 25%, #fff 0% 50%) 50% / 1.6rem 1.6rem;
+}
+
+.playground-stage > * {
+  flex: 1 1 auto;
+  min-width: 20rem; // 200px stage geometry.
+}
+
+.playground-controls {
+  flex: 1 1 26rem;
+  display: flex;
+  flex-direction: column;
+  gap: $cdr-space-three-quarter-x;
+  min-width: 24rem; // 240px controls geometry.
+}
+
+.playground-controls label {
+  // 12px, matches the utility-sans-100 type step.
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: $cdr-color-text-secondary;
+  display: flex;
+  flex-direction: column;
+  gap: $cdr-space-quarter-x;
+}
+
+.playground-controls input[type='text'],
+.playground-controls select {
+  font-size: $var-table-size;
+  padding: $cdr-space-three-quarter-x $cdr-space-one-x;
+  border: 1px solid $var-input-border;
+  border-radius: $cdr-radius-softer;
+  font-family: $cdr-font-family-mono-brand-font;
+}
+
+.playground-controls .hint {
+  font-weight: 400;
+  font-size: $var-table-head-size;
+  color: $var-muted-text;
+}
+
+.state-toggle {
+  display: flex;
+  align-items: center;
+  gap: $cdr-space-half-x;
+  font-size: $var-table-size;
+  font-weight: 600;
+  color: $cdr-color-text-secondary;
+  margin: 0 0 $cdr-space-three-quarter-x;
+}

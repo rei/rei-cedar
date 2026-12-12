@@ -34,7 +34,7 @@ export const Default: Story = {
     },
     template: `
       <CdrContainer v-bind="args">
-        <div style="width: 100%; border: 2px dashed #999; padding: 24px; text-align: center; background: #f5f5f5;">
+        <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center">
           Container Content
         </div>
       </CdrContainer>
@@ -47,12 +47,12 @@ export const Static: Story = {
     components: { CdrContainer },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           Static container has a maximum width and centers content.
           Resize the viewport to see how it behaves.
         </p>
         <CdrContainer modifier="static">
-          <div style="width: 100%; border: 2px dashed #2c6ecb; padding: 24px; text-align: center; background: #e8f1fc;">
+          <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center cdr-docs-box--tint-blue">
             Static Container
           </div>
         </CdrContainer>
@@ -66,12 +66,12 @@ export const Fluid: Story = {
     components: { CdrContainer },
     template: `
       <div>
-        <p style="margin-bottom: 16px; color: #666;">
+        <p class="cdr-docs-note cdr-docs-note--block">
           Fluid container spans the full width with responsive padding.
           Resize the viewport to see how it behaves.
         </p>
         <CdrContainer modifier="fluid">
-          <div style="width: 100%; border: 2px dashed #0a845f; padding: 24px; text-align: center; background: #e5f5f0;">
+          <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center cdr-docs-box--tint-green">
             Fluid Container
           </div>
         </CdrContainer>
@@ -86,18 +86,18 @@ export const Comparison: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <h3 style="margin-bottom: 12px;">Static Container</h3>
+          <h3 class="cdr-docs-mb-three-quarter-x">Static Container</h3>
           <CdrContainer modifier="static">
-            <div style="width: 100%; border: 2px dashed #2c6ecb; padding: 24px; text-align: center; background: #e8f1fc;">
+            <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center cdr-docs-box--tint-blue">
               Max width, centered
             </div>
           </CdrContainer>
         </div>
         
         <div>
-          <h3 style="margin-bottom: 12px;">Fluid Container</h3>
+          <h3 class="cdr-docs-mb-three-quarter-x">Fluid Container</h3>
           <CdrContainer modifier="fluid">
-            <div style="width: 100%; border: 2px dashed #0a845f; padding: 24px; text-align: center; background: #e5f5f0;">
+            <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--center cdr-docs-box--tint-green">
               Full width, responsive padding
             </div>
           </CdrContainer>
@@ -112,14 +112,14 @@ export const WithRealContent: Story = {
     components: { CdrContainer },
     template: `
       <CdrContainer modifier="static">
-        <article style="padding: 24px 0;">
-          <h1 style="margin-bottom: 16px;">Article Title</h1>
-          <p style="margin-bottom: 12px;">
+        <article class="cdr-docs-section--wide">
+          <h1 class="cdr-docs-block--large">Article Title</h1>
+          <p class="cdr-docs-mb-three-quarter-x">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod 
             tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, 
             quis nostrud exercitation ullamco laboris.
           </p>
-          <p style="margin-bottom: 12px;">
+          <p class="cdr-docs-mb-three-quarter-x">
             Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore 
             eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
             sunt in culpa qui officia deserunt mollit anim id est laborum.
@@ -141,23 +141,23 @@ export const DifferentTags: Story = {
     template: `
       <div class="story-spacing story-spacing--vertical">
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As div (default)</p>
+          <p class="cdr-docs-note">As div (default)</p>
           <CdrContainer tag="div" modifier="static">
-            <div style="border: 1px solid #999; padding: 16px;">Container as div</div>
+            <div class="cdr-docs-box">Container as div</div>
           </CdrContainer>
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As section</p>
+          <p class="cdr-docs-note">As section</p>
           <CdrContainer tag="section" modifier="static">
-            <div style="border: 1px solid #999; padding: 16px;">Container as section</div>
+            <div class="cdr-docs-box">Container as section</div>
           </CdrContainer>
         </div>
         
         <div>
-          <p style="font-size: 12px; color: #666; margin-bottom: 4px;">As main</p>
+          <p class="cdr-docs-note">As main</p>
           <CdrContainer tag="main" modifier="static">
-            <div style="border: 1px solid #999; padding: 16px;">Container as main</div>
+            <div class="cdr-docs-box">Container as main</div>
           </CdrContainer>
         </div>
       </div>
@@ -170,10 +170,10 @@ export const NestedContainers: Story = {
     components: { CdrContainer },
     template: `
       <CdrContainer modifier="fluid">
-        <div style="border: 2px dashed #999; padding: 24px; background: #f9f9f9;">
-          <p style="margin-bottom: 16px;">Outer Fluid Container</p>
+        <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large">
+          <p class="cdr-docs-block--large">Outer Fluid Container</p>
           <CdrContainer modifier="static">
-            <div style="border: 2px dashed #2c6ecb; padding: 24px; background: #fff;">
+            <div class="cdr-docs-box cdr-docs-box--dashed cdr-docs-box--large cdr-docs-box--tint-blue">
               Inner Static Container
             </div>
           </CdrContainer>

@@ -3,8 +3,7 @@
     <cdr-card class="card-example">
       <cdr-link
         href="#bar"
-        class="cdr-card__link"
-        style="padding: 1.6rem"
+        class="cdr-card__link cdr-docs-region"
       >
         A simple card
       </cdr-link>

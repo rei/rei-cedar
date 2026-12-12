@@ -1,5 +1,9 @@
 # Storybook Release Notes Addon
 
+> Surface standards for everything in this directory live in
+> [STANDARDS.md](./STANDARDS.md) — read that before adding styles, stories, or
+> scripts here.
+
 ## Overview
 
 This addon adds a "Release Notes" panel to Storybook that automatically displays release documentation and branch changes.

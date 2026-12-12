@@ -17,9 +17,9 @@ export const Default: Story = {
       return { args };
     },
     template: `
-      <div style="height: 300px; border: 1px solid #ccc;">
-        <CdrSurfaceScroll v-bind="args" style="height: 100%">
-          <div style="padding: 16px;">
+      <div class="cdr-docs-scrollbox cdr-docs-scrollbox--tall">
+        <CdrSurfaceScroll v-bind="args" class="cdr-docs-fill">
+          <div class="cdr-docs-region">
             <h3>Scrollable Content</h3>
             <p v-for="i in 20" :key="i">
               Line {{ i }}: This is some scrollable content that will overflow the container.
@@ -39,10 +39,10 @@ export const HorizontalScroll: Story = {
       return { args };
     },
     template: `
-      <div style="width: 400px; border: 1px solid #ccc;">
+      <div class="cdr-docs-scrollbox cdr-docs-scrollbox--sidebar">
         <CdrSurfaceScroll v-bind="args" :scrollbar-props="{ orientation: 'horizontal' }">
-          <div style="display: flex; gap: 16px; padding: 16px;">
-            <div v-for="i in 10" :key="i" style="min-width: 200px; height: 150px; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+          <div class="cdr-docs-row cdr-docs-row--spaced cdr-docs-region">
+            <div v-for="i in 10" :key="i" class="cdr-docs-media cdr-docs-media--neutral">
               Card {{ i }}
             </div>
           </div>
@@ -60,10 +60,10 @@ export const LongList: Story = {
       return { args };
     },
     template: `
-      <div style="height: 400px; border: 1px solid #ccc;">
-        <CdrSurfaceScroll v-bind="args" style="height: 100%">
-          <ul style="list-style: none; padding: 0; margin: 0;">
-            <li v-for="i in 50" :key="i" style="padding: 12px; border-bottom: 1px solid #eee;">
+      <div class="cdr-docs-scrollbox cdr-docs-scrollbox--taller">
+        <CdrSurfaceScroll v-bind="args" class="cdr-docs-fill">
+          <ul class="cdr-docs-list-reset">
+            <li v-for="i in 50" :key="i" class="cdr-docs-nav-item">
               Item {{ i }}: List item content
             </li>
           </ul>
@@ -81,9 +81,9 @@ export const SmallContainer: Story = {
       return { args };
     },
     template: `
-      <div style="height: 150px; width: 300px; border: 1px solid #ccc;">
-        <CdrSurfaceScroll v-bind="args" style="height: 100%">
-          <div style="padding: 16px;">
+      <div class="cdr-docs-scrollbox cdr-docs-scrollbox--medium">
+        <CdrSurfaceScroll v-bind="args" class="cdr-docs-fill">
+          <div class="cdr-docs-region">
             <h4>Compact Scrollable Area</h4>
             <p v-for="i in 10" :key="i">
               Paragraph {{ i }}: Content in a smaller scrollable container.
