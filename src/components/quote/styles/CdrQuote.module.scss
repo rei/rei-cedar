@@ -16,6 +16,26 @@
     @include vars.cdr-quote-base-content;
   }
 
+  &:where(q) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    line-height: inherit;
+
+    .cdr-quote__summary {
+      display: inline;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    .cdr-quote__citation {
+      display: inline;
+      padding-top: 0;
+      margin-inline-start: 0.5em;
+    }
+  }
+
   &--pull {
     @include vars.cdr-quote-pull-container;
 
