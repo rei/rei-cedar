@@ -11,8 +11,8 @@
 // ============================================================================
 
 $card-defaults: (
-  border-radius: tokens.$cdr-radius-softer,
-  box-shadow: tokens.$cdr-prominence-raised,
+  border-radius:    tokens.$cdr-radius-softer,
+  box-shadow:       tokens.$cdr-prominence-raised,
   box-shadow-hover: tokens.$cdr-prominence-floating,
 );
 
@@ -23,7 +23,7 @@ $card-defaults: (
 $card-colors: (
   base: (
     // ITEM_DOC: Card's background color. Override with --cdr-card-surface.
-    background: var(--cdr-card-surface, var(--cdr-surface-natural)),
+    background: var(--cdr-card-surface, var(--cdr-action-surface-neutral-trace)),
     // ITEM_DOC: Card's text color. Override with --cdr-card-text.
     text: var(--cdr-card-text, var(--cdr-text-neutral-prominent)),
   ),

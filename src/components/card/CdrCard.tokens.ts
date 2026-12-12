@@ -27,7 +27,8 @@ const contract: ComponentTokenContract = {
       identity: 'neutral',
       element: '',
       rest: {
-        surface: { fullPath: 'surface-natural' },
+        // Figma v9: card.surface = #FFFFFF (Primary/surface) -> neutral-trace
+        surface: 'neutral-trace',
         text: { fullPath: 'text-neutral-prominent' },
       },
     },

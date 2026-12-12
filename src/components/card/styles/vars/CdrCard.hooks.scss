@@ -7,7 +7,7 @@
 
 .cdr-card {
   // ITEM_DOC: Card's background color. Override with --cdr-card-surface.
-  --cdr-card-surface: var(--cdr-card-surface, var(--cdr-surface-natural));
+  --cdr-card-surface: var(--cdr-card-surface, var(--cdr-action-surface-neutral-trace));
 
   // ITEM_DOC: Card's text color. Override with --cdr-card-text.
   --cdr-card-text: var(--cdr-card-text, var(--cdr-text-neutral-prominent));
