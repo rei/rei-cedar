@@ -4,10 +4,22 @@
 // The color properties come from the generated hook rows
 // (styles/vars/CdrButton.hooks.scss). The layout/typography rows below are the
 // only hand-authored entries: they are contract defaults, not published hooks.
+//
+// This module is package source, so it cannot import Storybook tooling: a
+// single src -> .storybook import pulls the tooling into the build's TypeScript
+// program, which moves vite-plugin-dts' entryRoot from `src` to the workspace
+// root and silently redirects every emitted declaration to `dist/src/**`.
+// The row type is therefore declared here and consumed structurally by
+// .storybook/docs/customPropertyOptions.ts.
 
-import type { CustomPropertyRow } from '../../../.storybook/docs/customPropertyOptions';
+export interface CdrDesignRow {
+  name: string;
+  defaultValue?: string;
+  note?: string;
+  options?: string[];
+}
 
-export const buttonLayoutRows: CustomPropertyRow[] = [
+export const buttonLayoutRows: CdrDesignRow[] = [
   {
     name: '--cdr-button-radius',
     defaultValue: 'var(--cdr-radius-softer)',
