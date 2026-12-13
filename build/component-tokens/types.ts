@@ -217,7 +217,9 @@ export interface ComponentTokenContract {
   /**
    * The variant whose public hook omits the element segment, e.g. `primary`
    * renders `--cdr-button-surface` while `secondary` renders
-   * `--cdr-button-secondary-surface`.
+   * `--cdr-button-secondary-surface`. Under `rootHooks` every variant renders
+   * the root name, so this only selects the canonical variant whose values
+   * the docgen hook rows document.
    */
   defaultVariant?: string;
 
@@ -235,6 +237,22 @@ export interface ComponentTokenContract {
    * `--cdr-{component}`. Use for historical namespaces, e.g. `--cdr-link`.
    */
   hookPrefix?: string;
+
+  /**
+   * Root-only public hook surface (cutover mode).
+   *
+   * When true, every variant scope passes its value to the root override
+   * hook — `--cdr-button-surface` — instead of a scope-scoped name such as
+   * `--cdr-button-secondary-surface`. The exposed API is then exactly one
+   * name per role per state, read by every variant; the variant's semantic
+   * token is the hook's fallback. Extras and other map props are internal
+   * and get no public hook. Only an explicitly declared `element` (a real
+   * DOM target, e.g. a switch handle) still contributes a name segment.
+   *
+   * Breaking for consumers of the scope-scoped names; adopted per contract,
+   * so each component cuts over with its own release note.
+   */
+  rootHooks?: boolean;
 
   /**
    * Foundation assignments (future architecture).

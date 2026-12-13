@@ -185,13 +185,16 @@ should resolve to (`--cdr-<path>`), without a `color-` segment.
 
 ## filmstrip
 
-| Property                                                                                                                                                                                                                                                                   | File                              | Legacy token                                     | Hex     | Semantic equivalent |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------ | ------- | ------------------- |
-| `--cdr-button-with-background-background-color-disabled`, `--cdr-button-with-background-box-shadow-disabled`                                                                                                                                                               | `styles/CdrFilmstrip.module.scss` | literal                                          | #eeeae2 |                     |
-| `--cdr-button-with-background-background-color`, `--cdr-button-with-background-background-color-active`, `--cdr-button-with-background-background-color-interaction`, `--cdr-button-with-background-box-shadow-active`, `--cdr-color-border-button-secondary-active-inset` | `styles/CdrFilmstrip.module.scss` | literal                                          | #eae0cc |                     |
-| `--cdr-button-with-background-fill-active`, `--cdr-button-with-background-icon-fill`, `--cdr-button-with-background-icon-fill-active`, `--cdr-button-with-background-icon-fill-interaction`                                                                                | `styles/CdrFilmstrip.module.scss` | literal                                          | #454441 |                     |
-| `--cdr-button-with-background-fill-disabled`                                                                                                                                                                                                                               | `styles/CdrFilmstrip.module.scss` | literal                                          | #b2ab9f |                     |
-| `--cdr-color-border-button-secondary-active-inset`                                                                                                                                                                                                                         | `styles/CdrFilmstrip.module.scss` | `cdr-color-border-button-secondary-active-inset` | #f7f5f3 |                     |
+| Property                                                                                                                                        | File                              | Legacy token | Hex     | Semantic equivalent |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------ | ------- | ------------------- |
+| `--cdr-button-surface-disabled`, `--cdr-button-border-disabled`                                                                                 | `styles/CdrFilmstrip.module.scss` | literal      | #eeeae2 |                     |
+| `--cdr-button-surface`, `--cdr-button-surface-active`, `--cdr-button-surface-hover`, `--cdr-button-surface-focus`, `--cdr-button-border-active` | `styles/CdrFilmstrip.module.scss` | literal      | #eae0cc |                     |
+| `--cdr-button-icon`, `--cdr-button-icon-active`, `--cdr-button-icon-hover`, `--cdr-button-icon-focus`                                           | `styles/CdrFilmstrip.module.scss` | literal      | #454441 |                     |
+| `--cdr-button-icon-disabled`                                                                                                                    | `styles/CdrFilmstrip.module.scss` | literal      | #b2ab9f |                     |
+
+The arrow buttons read the root CdrButton names since the `rootHooks` cutover
+(v19); the former variant-scoped overrides and the active-inset literal were
+retired with it.
 
 ## formError
 

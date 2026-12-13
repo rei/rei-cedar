@@ -106,10 +106,11 @@
 
 // ============================================================================
 // COLOR SCOPES
-// Driven by the generated maps. Every entry already carries its public
-// override hook plus the semantic token, for example
-// var(--cdr-button-surface, var(--cdr-action-surface-brand)),
-// so the loops below compile to exactly two var() levels per declaration.
+// Driven by the generated maps. Every entry carries the root override hook
+// plus that variant's semantic token, for example
+// var(--cdr-button-surface, var(--cdr-action-surface-neutral-faint)),
+// so one consumer override applies to every variant and the loops below
+// compile to exactly two var() levels per declaration.
 // ============================================================================
 
 // Emit the surface/text/icon declarations for one generated state suffix.
@@ -228,9 +229,10 @@
     text-decoration: none;
   }
 
-  // ITEM_DOC: Link button's focus outline. Override with --cdr-button-link-outline.
+  // Structural recipe detail, not a public hook: the browser-default focus
+  // ring for engines without :focus-visible support.
   &:focus {
-    outline: var(--cdr-button-link-outline, 0.2rem solid Highlight);
+    outline: 0.2rem solid Highlight;
     outline-color: -webkit-focus-ring-color;
     outline-offset: 0;
   }

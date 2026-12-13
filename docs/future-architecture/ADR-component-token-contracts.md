@@ -264,6 +264,7 @@ const contract: ComponentTokenContract = {
   },
 
   hooks: true,
+  rootHooks: true,
   defaultVariant: 'primary',
 };
 ```
@@ -296,6 +297,46 @@ consumer override and the package semantic token in exactly two `var()` levels.
 `CdrButton.module.scss` does not carry local semantic overrides; the tokens
 package supplies the values, including the corrected light-mode brand. It does
 not repeat the generated matrix.
+
+### Root-only hook surface (cutover mode)
+
+CdrButton cuts its exposed CSS API to root names only. A contract sets
+`rootHooks: true` and the generator then wraps every color entry — in every
+variant — in the **root** hook, with that variant's semantic token as the
+fallback:
+
+```scss
+// CdrButton.maps.scss (excerpt) — secondary scope under rootHooks
+$button-colors: (
+  secondary: (
+    // ITEM_DOC: Secondary button's background color. Override with --cdr-button-surface.
+    background: var(--cdr-button-surface, var(--cdr-action-surface-neutral-faint)),
+  ),
+);
+```
+
+The consequences are the contract for every migrated component:
+
+- **The exposed API is one name per role per state.** CdrButton publishes 20
+  color names (`--cdr-button-{surface|text|border|icon}[-{hover|focus|active|disabled}]`)
+  instead of 116 variant-scoped rows. A consumer overrides a name once and every
+  variant reads it; the Design panel and reference pages enumerate exactly that
+  set, deduplicated to one row per name.
+- **Variant-scoped names stop working.** `--cdr-button-secondary-surface` and
+  friends are retired with no bridge (cutover mode, no `legacy` section). Each
+  component cuts over in its own release with its own release note; Button is
+  first.
+- **Map props are never public.** Extras (`active-inset`, the link's transparent
+  surface) keep their values but lose their hooks, and the internal map keys
+  (background/text/fill) never appear as public names. A retired slot that a
+  consumer still needs is styled through the Cedar semantic foundation instead.
+- **Element segments remain, but only for real DOM targets.** Only an
+  explicitly declared `element` (a switch handle, a select placeholder)
+  contributes a name segment; a variant name never does.
+
+The flat `*.tokens.css` mirrors the same surface: each variant class assigns
+the root hooks (`.cdr-button--secondary { --cdr-button-surface: … }`), and no
+extras are assigned.
 
 ### Module file separation of concerns
 

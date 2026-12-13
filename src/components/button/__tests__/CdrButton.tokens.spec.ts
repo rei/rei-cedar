@@ -54,6 +54,34 @@ describe('CdrButton token contract', () => {
     ]);
   });
 
+  it('cuts the exposed CSS API to root names only', () => {
+    // rootHooks makes every variant pass its value to the root override hook
+    // (--cdr-button-surface), so the public surface is one name per role per
+    // state and variant-scoped names are retired. Extras and map props stay
+    // internal. See the v19 release note for the consumer migration.
+    expect(contract.rootHooks).toBe(true);
+
+    // The public surface is exactly the role × state matrix: 4 roles × the
+    // 5 states the variants collectively style, all under the component root.
+    const roles = ['surface', 'text', 'border', 'icon'];
+    const states = ['', '-hover', '-focus', '-active', '-disabled'];
+    const exposed = new Set(
+      Object.values(contract.variants).flatMap((variant) =>
+        (['rest', 'hover', 'focus-visible', 'active', 'disabled'] as const)
+          .filter((state) => variant[state])
+          .flatMap((state) =>
+            Object.keys(variant[state]!).map(
+              (role) =>
+                `--cdr-button-${role}${state === 'rest' ? '' : `-${state === 'focus-visible' ? 'focus' : state}`}`,
+            ),
+          ),
+      ),
+    );
+    expect([...exposed].sort()).toEqual(
+      roles.flatMap((role) => states.map((state) => `--cdr-button-${role}${state}`)).sort(),
+    );
+  });
+
   it('exposes the active inset as a value-carrying extra on every bordered scope', () => {
     const inset = (variant: string) => contract.variants[variant].extras?.['active-inset'];
 

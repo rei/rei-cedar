@@ -20,11 +20,11 @@
 import type { ComponentTokenContract, ContractValue } from '../types';
 import {
   explicitSlots,
-  hookElement,
   hookProperty,
   hookStateModifier,
   hookVar,
   propKey,
+  scopeElement,
   slotVar,
 } from '../naming';
 
@@ -135,7 +135,7 @@ function variantRules(cls: string, p: string, contract: ComponentTokenContract):
 
   for (const [variantName, variant] of Object.entries(contract.variants)) {
     const lines: string[] = [];
-    const element = hookElement(variantName, variant, contract.defaultVariant);
+    const element = scopeElement(variantName, variant, contract);
     const stateModifier = hookStateModifier(variant);
     lines.push(`${cls}--${variantName} {`);
 
@@ -159,7 +159,9 @@ function variantRules(cls: string, p: string, contract: ComponentTokenContract):
       }
     }
 
-    if (variant.extras) {
+    // Under rootHooks the flat CSS mirrors the public hook surface alone:
+    // extras are map props, never public, so they emit no assignment.
+    if (variant.extras && contract.rootHooks !== true) {
       for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
         const hook = hookVar(
           contract.component,
