@@ -12,6 +12,8 @@ import {
   buttonTagOptions,
   buttonTypeOptions,
 } from '../../types/componentOptions';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { buttonLayoutRows } from './CdrButton.design';
 
 const iconOptions = {
   'x-lg': IconXLg,
@@ -110,6 +112,15 @@ const meta: Meta<typeof CdrButton & { icon: IconControlName; 'icon-left': IconCo
         category: 'Slots',
       },
     },
+  },
+  parameters: {
+    design: designParameters('button', {
+      label: 'CdrButton',
+      // CSS-module classes are hashed (`cdr-button_0-0-0`); match the stable
+      // prefix so the override lands on the component element itself.
+      selector: '[class^="cdr-button_"], [class*=" cdr-button_"]',
+      extraRows: buttonLayoutRows,
+    }),
   },
 };
 
