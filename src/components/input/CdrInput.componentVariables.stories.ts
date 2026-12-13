@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrInput from './CdrInput.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Input`. It documents the
@@ -20,6 +22,7 @@ const meta: Meta<typeof CdrInput> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -87,81 +90,26 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrInput },
+    components: { CdrInput, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [
+          { match: 'secondary', label: 'Secondary' },
+          { match: 'error', label: 'Error' },
+        ],
         model: '',
-        surface: '',
-        text: '',
-        border: '',
-        iconFill: '',
-        errorSurface: '',
-        placeholderText: '',
-        radius: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-input-surface'] = this.surface;
-        if (this.text) style['--cdr-input-text'] = this.text;
-        if (this.border) style['--cdr-input-border'] = this.border;
-        if (this.iconFill) style['--cdr-input-icon'] = this.iconFill;
-        if (this.errorSurface) style['--cdr-input-error-surface'] = this.errorSurface;
-        if (this.placeholderText) style['--cdr-input-placeholder-text'] = this.placeholderText;
-        if (this.radius) style['--cdr-input-radius'] = this.radius;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-input-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrInput v-model="model" label="Trail name" placeholder="e.g. Rattlesnake Ledge" />
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-input-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">field background</span>
-            </label>
-            <label>
-              --cdr-input-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-input-border
-              <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
-              <span class="hint">rendered as the inset box-shadow</span>
-            </label>
-            <label>
-              --cdr-input-icon
-              <input type="text" v-model="iconFill" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-input-error-surface
-              <input type="text" v-model="errorSurface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">only visible on --error variant</span>
-            </label>
-            <label>
-              --cdr-input-placeholder-text
-              <input type="text" v-model="placeholderText" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-input-radius
-              <input type="text" v-model="radius" placeholder="e.g. #143528 or revert" />
-              <span class="hint">a base default, not a color hook — try 0 or 999px</span>
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="input"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Focus the field to see -focus overrides; the preview can't render a disabled field, so test -disabled in your app."
+      >
+        <template #preview="{ style }">
+          <CdrInput v-model="model" label="Trail name" placeholder="e.g. Rattlesnake Ledge" :style="style" />
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

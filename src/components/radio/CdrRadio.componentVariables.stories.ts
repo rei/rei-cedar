@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrRadio from './CdrRadio.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Radio`. It documents the
@@ -20,6 +22,7 @@ const meta: Meta<typeof CdrRadio> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -87,78 +90,26 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrRadio },
+    components: { CdrRadio, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [{ match: 'control', label: 'Control figure' }],
         picked: 'a',
-        surface: '',
-        border: '',
-        checkedSurface: '',
-        checkedBorder: '',
-        checkedIcon: '',
-        innerSize: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-radio-control-surface'] = this.surface;
-        if (this.border) style['--cdr-radio-control-border'] = this.border;
-        if (this.checkedSurface) style['--cdr-radio-control-surface-checked'] = this.checkedSurface;
-        if (this.checkedBorder) style['--cdr-radio-control-border-checked'] = this.checkedBorder;
-        if (this.checkedIcon) style['--cdr-radio-control-icon-checked'] = this.checkedIcon;
-        if (this.innerSize) style['--cdr-radio-inner-circle-size'] = this.innerSize;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-radio-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <div>
-              <CdrRadio v-model="picked" name="var-demo" custom-value="a">Selected option</CdrRadio>
-              <CdrRadio v-model="picked" name="var-demo" custom-value="b">Unselected option</CdrRadio>
-            </div>
+    template: `
+      <CustomPropertyPlayground
+        component="radio"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Toggle the radios to see the -checked overrides; hover, press, or Tab for -hover, -active, and -focus."
+      >
+        <template #preview="{ style }">
+          <div>
+            <CdrRadio v-model="picked" name="var-demo" custom-value="a" :style="style">Selected option</CdrRadio>
+            <CdrRadio v-model="picked" name="var-demo" custom-value="b" :style="style">Unselected option</CdrRadio>
           </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-radio-control-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">unselected figure background</span>
-            </label>
-            <label>
-              --cdr-radio-control-border
-              <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
-              <span class="hint">unselected outline (box-shadow)</span>
-            </label>
-            <label>
-              --cdr-radio-control-surface-checked
-              <input type="text" v-model="checkedSurface" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-radio-control-border-checked
-              <input type="text" v-model="checkedBorder" placeholder="e.g. #143528 or revert" />
-            </label>
-            <label>
-              --cdr-radio-control-icon-checked
-              <input type="text" v-model="checkedIcon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">the inner dot fill</span>
-            </label>
-            <label>
-              --cdr-radio-inner-circle-size
-              <input type="text" v-model="innerSize" placeholder="e.g. #143528 or revert" />
-              <span class="hint">a base default — try 0.8rem</span>
-            </label>
-          </div>
-        </div>
-      </div>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

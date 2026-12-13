@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrSwitch from './CdrSwitch.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Switch`. It documents the
@@ -20,6 +22,7 @@ const meta: Meta<typeof CdrSwitch> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -87,76 +90,23 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrSwitch },
+    components: { CdrSwitch, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [{ match: 'handle', label: 'Handle' }],
         on: true,
-        surface: '',
-        border: '',
-        iconFill: '',
-        checkedSurface: '',
-        handleSurface: '',
-        handleBorder: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-switch-surface'] = this.surface;
-        if (this.border) style['--cdr-switch-border'] = this.border;
-        if (this.iconFill) style['--cdr-switch-icon'] = this.iconFill;
-        if (this.checkedSurface) style['--cdr-switch-surface-checked'] = this.checkedSurface;
-        if (this.handleSurface) style['--cdr-switch-handle-surface'] = this.handleSurface;
-        if (this.handleBorder) style['--cdr-switch-handle-border'] = this.handleBorder;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-switch-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrSwitch v-model="on">Switch label</CdrSwitch>
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-switch-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">track background (unchecked)</span>
-            </label>
-            <label>
-              --cdr-switch-border
-              <input type="text" v-model="border" placeholder="e.g. #143528 or revert" />
-              <span class="hint">track outline</span>
-            </label>
-            <label>
-              --cdr-switch-icon
-              <input type="text" v-model="iconFill" placeholder="e.g. #143528 or revert" />
-              <span class="hint">x icon fill (unchecked)</span>
-            </label>
-            <label>
-              --cdr-switch-surface-checked
-              <input type="text" v-model="checkedSurface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">track when on</span>
-            </label>
-            <label>
-              --cdr-switch-handle-surface
-              <input type="text" v-model="handleSurface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">the sliding thumb</span>
-            </label>
-            <label>
-              --cdr-switch-handle-border
-              <input type="text" v-model="handleBorder" placeholder="e.g. #143528 or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="switch"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Toggle the switch to see the -checked overrides; hover, press, or Tab for -hover, -active, and -focus."
+      >
+        <template #preview="{ style }">
+          <CdrSwitch v-model="on" :style="style">Switch label</CdrSwitch>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

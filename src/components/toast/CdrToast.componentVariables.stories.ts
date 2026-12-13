@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrToast from './CdrToast.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import CdrButton from '../button/CdrButton.vue';
 import {
   docStyles,
@@ -8,6 +9,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Toast`. It documents the
@@ -21,6 +23,7 @@ const meta: Meta<typeof CdrToast> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -88,66 +91,45 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrToast, CdrButton },
+    components: { CdrToast, CdrButton, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [
+          { match: 'info', label: 'Info' },
+          { match: 'success', label: 'Success' },
+          { match: 'warning', label: 'Warning' },
+          { match: 'error', label: 'Error' },
+          { match: 'close-button', label: 'Close button' },
+        ],
         isOpen: false,
-        surface: '',
-        border: '',
-        icon: '',
-        closeIcon: '',
+        type: 'info',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-toast-info-surface'] = this.surface;
-        if (this.border) style['--cdr-toast-info-border'] = this.border;
-        if (this.icon) style['--cdr-toast-info-icon'] = this.icon;
-        if (this.closeIcon) style['--cdr-toast-close-button-icon'] = this.closeIcon;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-toast-info-*</code> custom properties on a wrapper
-          element — the same mechanism you'd use in app code to theme a section or a one-off
-          instance. Leave a field blank to fall back to the contract default. Other types use
-          the same roles with their own prefix (for example <code>--cdr-toast-error-icon</code>).
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrButton @click="isOpen = true">Show toast</CdrButton>
-            <CdrToast type="info" :open="isOpen" @closed="isOpen = false">
-              Free shipping on orders over $50.
-            </CdrToast>
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-toast-info-surface
-              <input type="text" v-model="surface" placeholder="e.g. #eef4ff or revert" />
-              <span class="hint">main background</span>
-            </label>
-            <label>
-              --cdr-toast-info-border
-              <input type="text" v-model="border" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">left rule</span>
-            </label>
-            <label>
-              --cdr-toast-info-icon
-              <input type="text" v-model="icon" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">status icon fill</span>
-            </label>
-            <label>
-              --cdr-toast-close-button-icon
-              <input type="text" v-model="closeIcon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">dismiss control</span>
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="toast"
+        :scopes="scopes"
+        description="Pick a type, show the toast, then override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Overrides for other types apply when you switch the type dropdown."
+      >
+        <template #controls-before>
+          <label class="cpp__control">
+            <span class="cpp__name">type</span>
+            <select v-model="type">
+              <option value="info">info</option>
+              <option value="success">success</option>
+              <option value="warning">warning</option>
+              <option value="error">error</option>
+            </select>
+            <span class="hint">Sets the status type the preview and overrides apply to.</span>
+          </label>
+        </template>
+        <template #preview="{ style }">
+          <CdrButton @click="isOpen = true">Show toast</CdrButton>
+          <CdrToast :type="type" :open="isOpen" :style="style" @closed="isOpen = false">
+            Free shipping on orders over $50.
+          </CdrToast>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

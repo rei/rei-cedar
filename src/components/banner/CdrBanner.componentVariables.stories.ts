@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrBanner from './CdrBanner.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Banner`. It documents the
@@ -20,6 +22,7 @@ const meta: Meta<typeof CdrBanner> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -86,63 +89,43 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrBanner },
+    components: { CdrBanner, CustomPropertyPlayground },
     data() {
       return {
-        surface: '',
-        border: '',
-        icon: '',
-        outline: '',
+        scopes: [
+          { match: 'info', label: 'Info' },
+          { match: 'success', label: 'Success' },
+          { match: 'warning', label: 'Warning' },
+          { match: 'error', label: 'Error' },
+          { match: 'message-body', label: 'Message body' },
+          { match: 'icon-right', label: 'Right icon' },
+        ],
+        type: 'info',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-banner-info-surface'] = this.surface;
-        if (this.border) style['--cdr-banner-info-border'] = this.border;
-        if (this.icon) style['--cdr-banner-info-icon'] = this.icon;
-        if (this.outline) style['--cdr-banner-info-outline'] = this.outline;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-banner-info-*</code> custom properties on a wrapper
-          element — the same mechanism you'd use in app code to theme a section or a one-off
-          instance. Leave a field blank to fall back to the contract default. Other types use
-          the same roles with their own prefix (for example <code>--cdr-banner-success-icon</code>).
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrBanner type="info">
-              Free shipping on orders over $50.
-            </CdrBanner>
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-banner-info-surface
-              <input type="text" v-model="surface" placeholder="e.g. #eef4ff or revert" />
-              <span class="hint">main background</span>
-            </label>
-            <label>
-              --cdr-banner-info-border
-              <input type="text" v-model="border" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">left rule</span>
-            </label>
-            <label>
-              --cdr-banner-info-icon
-              <input type="text" v-model="icon" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">icon fill</span>
-            </label>
-            <label>
-              --cdr-banner-info-outline
-              <input type="text" v-model="outline" placeholder="e.g. #1b437e or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="banner"
+        :scopes="scopes"
+        description="Pick a status type, then override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Overrides for other status types apply when you switch the type dropdown."
+      >
+        <template #controls-before>
+          <label class="cpp__control">
+            <span class="cpp__name">type</span>
+            <select v-model="type">
+              <option value="default">default</option>
+              <option value="info">info</option>
+              <option value="success">success</option>
+              <option value="warning">warning</option>
+              <option value="error">error</option>
+            </select>
+            <span class="hint">Sets the status type the preview and overrides apply to.</span>
+          </label>
+        </template>
+        <template #preview="{ style }">
+          <CdrBanner :type="type" :style="style">Free shipping on orders over $50.</CdrBanner>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

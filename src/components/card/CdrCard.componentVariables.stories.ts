@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCard from './CdrCard.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 import CdrLink from '../link/CdrLink.vue';
 
 /**
@@ -21,6 +23,7 @@ const meta: Meta<typeof CdrCard> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -88,74 +91,27 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrCard, CdrLink },
+    components: { CdrCard, CdrLink, CustomPropertyPlayground },
     data() {
       return {
-        surface: '',
-        text: '',
-        linkText: '',
-        linkHover: '',
-        radius: '',
+        scopes: [{ match: 'link', label: 'Link' }],
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.surface) style['--cdr-card-surface'] = this.surface;
-        if (this.text) style['--cdr-card-text'] = this.text;
-        if (this.linkText) style['--cdr-card-link-text'] = this.linkText;
-        if (this.linkHover) style['--cdr-card-link-text-hover'] = this.linkHover;
-        if (this.radius) style['--cdr-card-border-radius'] = this.radius;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-card-*</code> custom properties
-          on a wrapper element — the same mechanism you'd use in app code
-          to theme a section or a one-off instance. Leave a field blank to fall back to the
-          contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrCard style="max-width: 260px; padding: 16px;">
-              <CdrLink href="#" class="cdr-card__link" modifier="standalone">
-                <h3 style="margin: 0 0 8px 0;">Card link title</h3>
-              </CdrLink>
-              <p style="margin: 0;">Body copy inherits the card text hook.</p>
-            </CdrCard>
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-card-surface
-              <input type="text" v-model="surface" placeholder="e.g. #143528 or revert" />
-              <span class="hint">card background</span>
-            </label>
-            <label>
-              --cdr-card-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-              <span class="hint">body text</span>
-            </label>
-            <label>
-              --cdr-card-link-text
-              <input type="text" v-model="linkText" placeholder="e.g. #143528 or revert" />
-              <span class="hint">the stretched link</span>
-            </label>
-            <label>
-              --cdr-card-link-text-hover
-              <input type="text" v-model="linkHover" placeholder="e.g. #143528 or revert" />
-              <span class="hint">hover the card to see it</span>
-            </label>
-            <label>
-              --cdr-card-border-radius
-              <input type="text" v-model="radius" placeholder="e.g. #143528 or revert" />
-              <span class="hint">a base default — try 0</span>
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="card"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Hover the link to see -hover overrides."
+      >
+        <template #preview="{ style }">
+          <CdrCard :style="[style, { maxWidth: '260px', padding: '16px' }]">
+            <CdrLink href="#" class="cdr-card__link" modifier="standalone">
+              <h3 style="margin: 0 0 8px 0;">Card link title</h3>
+            </CdrLink>
+            <p style="margin: 0;">Body copy inherits the card text hook.</p>
+          </CdrCard>
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };

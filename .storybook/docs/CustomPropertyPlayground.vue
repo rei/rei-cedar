@@ -42,40 +42,29 @@ interface PlaygroundRow {
   options?: string[];
 }
 
+/** One per-component scope segment, e.g. { match: 'info', label: 'Info' }. */
+export interface PlaygroundScope {
+  match: string;
+  label: string;
+}
+
 const props = withDefaults(
   defineProps<{
     component: string;
     /** Hand-authored layout/typography rows (base defaults are not hooks). */
     extraRows?: PlaygroundRow[];
+    /** Per-component scope segments; hooks outside every scope group under Base. */
+    scopes?: PlaygroundScope[];
     title?: string;
     description?: string;
   }>(),
   {
     extraRows: () => [],
+    scopes: () => [],
     title: 'Try overriding custom properties',
     description: '',
   },
 );
-
-const SCOPE_ORDER = [
-  'base',
-  'secondary',
-  'dark',
-  'sale',
-  'link',
-  'icon-only',
-  'with-background',
-] as const;
-
-const SCOPE_LABELS: Record<string, string> = {
-  base: 'Base',
-  secondary: 'Secondary',
-  dark: 'Dark',
-  sale: 'Sale',
-  link: 'Link',
-  'icon-only': 'Icon only',
-  'with-background': 'With background',
-};
 
 const filter = ref('');
 const showStateRows = ref(true);
@@ -86,9 +75,18 @@ const rows = computed<PlaygroundRow[]>(() => [
   ...props.extraRows,
 ]);
 
-const scopePattern = computed(
-  () =>
-    new RegExp(`^--cdr-${props.component}-(secondary|dark|sale|link|icon-only|with-background)-`),
+const scopeOrder = computed<string[]>(() => ['base', ...props.scopes.map((s) => s.match)]);
+
+const scopeLabels = computed<Record<string, string>>(() => {
+  const labels: Record<string, string> = { base: 'Base' };
+  for (const s of props.scopes) labels[s.match] = s.label;
+  return labels;
+});
+
+const scopePattern = computed(() =>
+  props.scopes.length
+    ? new RegExp(`^--cdr-${props.component}-(${props.scopes.map((s) => s.match).join('|')})-`)
+    : /$^/,
 );
 
 function scopeFor(name: string): string {
@@ -147,8 +145,8 @@ const groupedRows = computed<Array<[string, PlaygroundRow[]]>>(() => {
     groups.get(scope)!.push(row);
   }
   return [...groups.entries()].sort(([a], [b]) => {
-    const ai = SCOPE_ORDER.indexOf(a as (typeof SCOPE_ORDER)[number]);
-    const bi = SCOPE_ORDER.indexOf(b as (typeof SCOPE_ORDER)[number]);
+    const ai = scopeOrder.value.indexOf(a);
+    const bi = scopeOrder.value.indexOf(b);
     return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
   });
 });
@@ -289,7 +287,7 @@ function reset(): void {
           :key="scope"
           class="cpp__group"
         >
-          <h3>{{ SCOPE_LABELS[scope] ?? scope }}</h3>
+          <h3>{{ scopeLabels[scope] ?? scope }}</h3>
           <label
             v-for="row in scopeRows"
             :key="row.name"

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrPagination from './CdrPagination.vue';
+import CustomPropertyPlayground from '../../../.storybook/docs/CustomPropertyPlayground.vue';
 import {
   docStyles,
   stateToggle,
@@ -7,6 +8,7 @@ import {
   hookTableRows,
   type VarRow,
 } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
  * This is a documentation-only companion to `Components/Pagination`. It documents the
@@ -20,6 +22,7 @@ const meta: Meta<typeof CdrPagination> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: { page: CustomPropertiesDocsPage },
   },
 };
 
@@ -84,65 +87,27 @@ export const Overview: Story = {
 export const LivePlayground: Story = {
   name: 'Live Playground',
   render: () => ({
-    components: { CdrPagination },
+    components: { CdrPagination, CustomPropertyPlayground },
     data() {
       return {
+        scopes: [{ match: 'current', label: 'Current page' }],
         currentPage: 1,
         pages: Array.from({ length: 10 }, (_, i) => ({
           page: i + 1,
           url: `#page-${i + 1}`,
         })),
-        text: '',
-        icon: '',
-        currentBorder: '',
-        hoverSurface: '',
       };
     },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.text) style['--cdr-pagination-text'] = this.text;
-        if (this.icon) style['--cdr-pagination-icon'] = this.icon;
-        if (this.currentBorder) style['--cdr-pagination-current-border'] = this.currentBorder;
-        if (this.hoverSurface) style['--cdr-pagination-surface-hover'] = this.hoverSurface;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-pagination-*</code> custom properties on a wrapper
-          element — the same mechanism you'd use in app code to theme a section or a one-off
-          instance. Leave a field blank to fall back to the contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrPagination v-model="currentPage" :pages="pages" />
-          </div>
-          <div class="playground-controls">
-            <label>
-              --cdr-pagination-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-              <span class="hint">page link text</span>
-            </label>
-            <label>
-              --cdr-pagination-icon
-              <input type="text" v-model="icon" placeholder="e.g. #143528 or revert" />
-              <span class="hint">previous/next carets</span>
-            </label>
-            <label>
-              --cdr-pagination-current-border
-              <input type="text" v-model="currentBorder" placeholder="e.g. #1b437e or revert" />
-              <span class="hint">current-page rule</span>
-            </label>
-            <label>
-              --cdr-pagination-surface-hover
-              <input type="text" v-model="hoverSurface" placeholder="e.g. #f1f0ed or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
+    template: `
+      <CustomPropertyPlayground
+        component="pagination"
+        :scopes="scopes"
+        description="Override any custom property from the dropdowns. The preview updates live; copy the generated style attribute into your app. Hover, press, or Tab to the pager to see -hover, -active, and -focus overrides."
+      >
+        <template #preview="{ style }">
+          <CdrPagination v-model="currentPage" :pages="pages" :style="style" />
+        </template>
+      </CustomPropertyPlayground>
     `,
   }),
 };
