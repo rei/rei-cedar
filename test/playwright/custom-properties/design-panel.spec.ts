@@ -1,0 +1,71 @@
+import { test, expect, type Page } from '@playwright/test';
+
+// Browser guard for the Design panel (`.storybook/design/DesignPanel.ts`).
+//
+// The panel is the interactive half of the custom-properties surface: the docs
+// page documents the flat CSS API, the panel lets a developer try it against a
+// real story. It renders through the same ArgsTable the Controls tab uses, so
+// asserting on `.docblock-argstable` also proves the two panels stay visually
+// identical.
+//
+// Run with: pnpm exec playwright test --config playwright.custom-properties.config.ts
+
+const PANEL = '#storybook-panel-root';
+
+const openStory = async (page: Page, id: string) => {
+  await page.goto(`/?path=/story/${id}`, { waitUntil: 'load' });
+  // The manager renders the panel only after the story has been prepared.
+  await expect(page.locator(`${PANEL} [role="tab"]`).first()).toBeVisible({
+    timeout: 30_000,
+  });
+};
+
+for (const [story, label] of [
+  ['components-button--primary', 'Primary'],
+  ['components-button--secondary', 'Secondary'],
+  ['components-button--icon-only', 'Icon only'],
+  ['components-accordion--default', 'a story without parameters.design'],
+] as const) {
+  test(`Design tab is present on ${label}`, async ({ page }) => {
+    await openStory(page, story);
+    const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
+    await expect(design).toHaveCount(story.startsWith('components-button') ? 1 : 0);
+  });
+}
+
+test('Button panel lists the flat API and overrides the preview', async ({ page }) => {
+  await openStory(page, 'components-button--primary');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  // The flat list: every public property of the component, rendered by the
+  // Controls table. No variant picker, no grouping. The Controls panel stays
+  // mounted (hidden) beside this one, so scope to the visible table.
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  expect(await table.locator('tbody tr').count()).toBeGreaterThan(100);
+
+  // A color row's select starts on the story's own value.
+  const surfaceRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-button-surface$/ }) });
+  await expect(surfaceRow.locator('select')).toHaveValue('var(--cdr-action-surface-brand)');
+
+  // Choosing a sibling token overrides the property on the preview element.
+  await surfaceRow.locator('select').selectOption('var(--cdr-action-surface-neutral-bold)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-button-surface: var(--cdr-action-surface-neutral-bold)');
+
+  // ArgsTable's own reset button clears the override and restores the default.
+  // The hidden Controls panel has one too, so address the visible one.
+  await page.locator(`${PANEL} button[aria-label="Reset controls"]:visible`).click();
+  await expect(surfaceRow.locator('select')).toHaveValue('var(--cdr-action-surface-brand)');
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .not.toContain('--cdr-button-surface');
+});

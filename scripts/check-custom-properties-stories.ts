@@ -15,6 +15,25 @@ const problems: string[] = [];
 
 const read = (filePath: string): string => fs.readFileSync(filePath, 'utf-8');
 
+// Rendered copy is what consumers read; maintainer comments may still talk about
+// the generated `*.hooks.scss` files. Strip comments before checking terms so a
+// source-path comment does not fail the page.
+const renderedCopy = (source: string): string =>
+  source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+
+// Terms the pages retired: the old pages called these "hooks" and "variables",
+// carried maintainer build instructions, and named a "legacy token" fallback
+// that the cutover contract does not have.
+const retiredTerms: Array<[RegExp, string]> = [
+  [/\bvariable\s+API\b/i, '"variable API"'],
+  [/\bvariables?\b/i, '"variables" (say "custom properties")'],
+  [/\bhooks?\b/i, '"hook" (say "custom property")'],
+  [/\bdo not hand-?edit\b/i, 'a "do not hand-edit" instruction'],
+  [/pnpm\s+build:maps/i, 'a "pnpm build:maps" instruction'],
+  [/source of truth:/i, 'a "Source of truth:" instruction'],
+  [/\blegacy token\b/i, 'a "legacy token" claim'],
+];
+
 const toPascalCase = (name: string): string =>
   name
     .split('-')
@@ -48,13 +67,25 @@ for (const component of hookComponents) {
   }
 
   const page = read(pagePath);
-  const hookTableCall = `hookTableRows('${component}')`;
-  if (!page.includes(hookTableCall)) {
-    problems.push(`${component}: ${relativePage} must render its table with ${hookTableCall}`);
+  // The table must come from the shared reference component, which renders the
+  // generated hook rows for `component`; a page may also call `hookTableRows`
+  // directly if it needs a custom layout.
+  const referenceCall = new RegExp(`<CustomPropertiesReference[\\s\\S]*?component="${component}"`);
+  if (!page.includes(`hookTableRows('${component}')`) && !referenceCall.test(page)) {
+    problems.push(
+      `${component}: ${relativePage} must render its table with <CustomPropertiesReference component="${component}" ...> or hookTableRows('${component}')`,
+    );
   }
 
-  if (/\bvariable\s+API\b/i.test(page)) {
-    problems.push(`${component}: ${relativePage} uses the retired term "variable API"`);
+  if (!page.includes('CustomPropertiesDocsPage')) {
+    problems.push(`${component}: ${relativePage} must render the shared CustomPropertiesDocsPage`);
+  }
+
+  const copy = renderedCopy(page);
+  for (const [pattern, description] of retiredTerms) {
+    if (pattern.test(copy)) {
+      problems.push(`${component}: ${relativePage} uses ${description}`);
+    }
   }
 
   const varsDir = path.join(componentsDir, component, 'styles', 'vars');
