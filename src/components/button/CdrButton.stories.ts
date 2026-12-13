@@ -13,8 +13,7 @@ import {
   buttonTypeOptions,
 } from '../../types/componentOptions';
 import { designParameters } from '../../../.storybook/docs/designParameters';
-import { buttonLayoutRows } from './CdrButton.design';
-
+import { buttonLayoutRows, buttonVariantDefaults } from './CdrButton.design';
 const iconOptions = {
   'x-lg': IconXLg,
   'plus-lg': IconPlusLg,
@@ -28,6 +27,19 @@ type IconName = keyof typeof iconOptions;
 
 const iconControlOptions = ['none', ...Object.keys(iconOptions)] as const;
 type IconControlName = (typeof iconControlOptions)[number];
+
+// Design panel wiring. The meta default is primary-aligned (the generated rows
+// carry the primary fallbacks); variant stories re-declare `design` with their
+// own Cedar fallbacks so each panel starts on the values that story ships.
+const designPanel = (defaults?: Record<string, string>) =>
+  designParameters('button', {
+    label: 'CdrButton',
+    // CSS-module classes are hashed (`cdr-button_0-0-0`); match the stable
+    // prefix so the override lands on the component element itself.
+    selector: '[class^="cdr-button_"], [class*=" cdr-button_"]',
+    extraRows: buttonLayoutRows,
+    defaults,
+  });
 
 const meta: Meta<typeof CdrButton & { icon: IconControlName; 'icon-left': IconControlName }> = {
   title: 'Components/Button',
@@ -114,13 +126,7 @@ const meta: Meta<typeof CdrButton & { icon: IconControlName; 'icon-left': IconCo
     },
   },
   parameters: {
-    design: designParameters('button', {
-      label: 'CdrButton',
-      // CSS-module classes are hashed (`cdr-button_0-0-0`); match the stable
-      // prefix so the override lands on the component element itself.
-      selector: '[class^="cdr-button_"], [class*=" cdr-button_"]',
-      extraRows: buttonLayoutRows,
-    }),
+    design: designPanel(),
   },
 };
 
@@ -169,12 +175,18 @@ export const Secondary: Story = {
   args: {
     modifier: 'secondary',
   },
+  parameters: {
+    design: designPanel(buttonVariantDefaults.secondary),
+  },
   render: renderButton('Save for Later'),
 };
 
 export const Sale: Story = {
   args: {
     modifier: 'sale',
+  },
+  parameters: {
+    design: designPanel(buttonVariantDefaults.sale),
   },
   render: renderButton('Shop Sale'),
 };
@@ -183,12 +195,18 @@ export const Dark: Story = {
   args: {
     modifier: 'dark',
   },
+  parameters: {
+    design: designPanel(buttonVariantDefaults.dark),
+  },
   render: renderButton('Dark Button'),
 };
 
 export const LinkStyle: Story = {
   args: {
     modifier: 'link',
+  },
+  parameters: {
+    design: designPanel(buttonVariantDefaults.link),
   },
   render: renderButton('Link Style Button'),
 };

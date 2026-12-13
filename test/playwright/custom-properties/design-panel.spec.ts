@@ -40,9 +40,11 @@ test('Button panel lists the flat API and overrides the preview', async ({ page 
   // The flat list: every public property of the component, rendered by the
   // Controls table. No variant picker, no grouping. The Controls panel stays
   // mounted (hidden) beside this one, so scope to the visible table.
+  // 29 rows = the 20 published color names (4 roles × 5 states) plus the 9
+  // hand-authored layout rows; the count pins the enumerated API.
   const table = page.locator(`${PANEL} .docblock-argstable:visible`);
   await expect(table).toBeVisible();
-  expect(await table.locator('tbody tr').count()).toBeGreaterThan(100);
+  expect(await table.locator('tbody tr').count()).toBe(29);
 
   // A color row's select starts on the story's own value.
   const surfaceRow = table
@@ -68,4 +70,22 @@ test('Button panel lists the flat API and overrides the preview', async ({ page 
       frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
     )
     .not.toContain('--cdr-button-surface');
+});
+
+test("Variant stories start the panel on that variant's own values", async ({ page }) => {
+  // The public API is one root name per role per state, so a variant story
+  // passes its Cedar fallbacks as the panel defaults; its selects must start
+  // on the values the rendered button actually uses.
+  await openStory(page, 'components-button--secondary');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  const surfaceRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-button-surface$/ }) });
+  await expect(surfaceRow.locator('select')).toHaveValue('var(--cdr-action-surface-neutral-faint)');
+  const textHoverRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-button-text-hover$/ }) });
+  await expect(textHoverRow.locator('select')).toHaveValue('var(--cdr-action-text-neutral-bold)');
 });

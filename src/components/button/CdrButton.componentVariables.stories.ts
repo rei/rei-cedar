@@ -95,22 +95,21 @@ export const HowItWorks: Story = {
           color values, so you can re-theme a button, or build a variant, without forking Cedar.
         </p>
         <p>
-          Primary buttons read the unscoped properties: <code>--cdr-button-&lt;role&gt;</code> for
-          the resting state and <code>--cdr-button-&lt;role&gt;-&lt;state&gt;</code> for
-          <code>hover</code>, <code>focus</code>, <code>active</code>, and <code>disabled</code>
-          — for example, <code>--cdr-button-surface</code> and
-          <code>--cdr-button-surface-hover</code>. Each other variant reads its own set of
-          names: <code>--cdr-button-secondary-*</code>, <code>--cdr-button-dark-*</code>,
-          <code>--cdr-button-sale-*</code>, <code>--cdr-button-link-*</code>,
-          <code>--cdr-button-icon-only-*</code>, and
-          <code>--cdr-button-with-background-*</code>. The reference table above lists every
-          name.
+          Every color variant — primary, secondary, dark, sale, link, icon-only, with-background —
+          reads the same root names: <code>--cdr-button-&lt;role&gt;</code> for the resting state
+          and <code>--cdr-button-&lt;role&gt;-&lt;state&gt;</code> for <code>hover</code>,
+          <code>focus</code>, <code>active</code>, and <code>disabled</code>. That is the whole
+          public API: 20 color names, one per role per state. Set a name once and every variant
+          reads your value; leave it unset and each variant falls back to its own Cedar semantic
+          token (the reference table shows the primary fallbacks, and the Design tab starts each
+          variant's story on that variant's values). Variant-scoped names were retired with this
+          contract.
         </p>
 
         <h4>Resolution order (lowest → highest precedence)</h4>
         <div class="cascade-list">
           <div><span class="step-num">1</span>Component defaults — set once on <code>.cdr-button</code> (layout, typography, transitions)</div>
-          <div><span class="step-num">2</span>Variant class — <code>.cdr-button--primary</code> / <code>--secondary</code> / <code>--dark</code> / <code>--sale</code> set color + elevation per state</div>
+          <div><span class="step-num">2</span>Variant class — <code>.cdr-button--primary</code> / <code>--secondary</code> / <code>--dark</code> / <code>--sale</code> supply each state's semantic-token fallback; every variant reads the same root properties</div>
           <div><span class="step-num">3</span>Size class — <code>.cdr-button--small</code> / <code>--medium</code> / <code>--large</code> (and responsive <code>@xs/@sm/@md/@lg</code> variants) set typography + spacing</div>
           <div><span class="step-num">4</span>State pseudo-class — <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, <code>[disabled]</code> read the <code>-hover</code> / <code>-focus</code> / <code>-active</code> / <code>-disabled</code> suffixed property, which falls back to that state's Cedar semantic token — not the resting value</div>
           <div><span class="step-num">5</span>Your override — the same property set on the component element wins over every value above</div>
@@ -129,8 +128,10 @@ export const HowItWorks: Story = {
         <p>
           Every property's built-in fallback is a Cedar semantic token — for example,
           <code>--cdr-button-surface</code> falls back to
-          <code>--cdr-action-surface-brand</code>. Set the property to override the token;
-          leave it unset to inherit Cedar's default.
+          <code>--cdr-action-surface-brand</code> on a primary button and to
+          <code>--cdr-action-surface-neutral-faint</code> on a secondary one. Set the property to
+          override the token for every variant at once; leave it unset to inherit each variant's
+          Cedar default.
         </p>
       </div>
     `,
