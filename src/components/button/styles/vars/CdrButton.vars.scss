@@ -245,8 +245,10 @@
   border: none;
   border-radius: var(--cdr-button-icon-only-radius);
   box-shadow: none;
-  display: inline-block;
-  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   padding: var(--cdr-button-icon-only-padding);
   fill: map.get($colors, fill);
 

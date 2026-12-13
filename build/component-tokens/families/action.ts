@@ -79,13 +79,16 @@ export function generateActionCSS(contract: ComponentTokenContract, source: stri
 // ── Header ──────────────────────────────────────────────────────────────────
 
 function header(contract: ComponentTokenContract, source: string): string {
+  const line = '='.repeat(72);
   return [
-    `/* ${'='.repeat(72)} */`,
-    `/* GENERATED — ${contract.component} token assignments (action family)`,
-    `/* Recipe: ${contract.recipe ?? 'pressable'}`,
-    `/* Source: ${source}`,
-    `/* Regenerate: npx tsx build/generate-component-maps.ts`,
-    `/* ${'='.repeat(72)} */`,
+    `/* ${line}`,
+    `   GENERATED — ${contract.component} token assignments (action family)`,
+    `   Recipe: ${contract.recipe ?? 'pressable'}`,
+    `   Source: ${source}`,
+    `   Regenerate: npx tsx build/generate-component-maps.ts`,
+    `   ${line} */`,
+    ``,
+    `/* stylelint-disable selector-class-pattern, media-feature-range-notation -- generated modifiers and legacy media queries */`,
   ].join('\n');
 }
 
@@ -117,6 +120,7 @@ function iconRules(cls: string, p: string): string {
     `${cls}${cls}--has-icon-left {`,
     `  padding-left: calc(var(${p}-icon-padding) - var(${p}-icon-gap));`,
     `}`,
+    ``,
     `${cls}${cls}--has-icon-right {`,
     `  padding-right: calc(var(${p}-icon-padding) - var(${p}-icon-gap));`,
     `}`,
@@ -201,6 +205,7 @@ function sizeBlock(
   for (const [key, value] of Object.entries(dims)) {
     lines.push(`  ${p}-${key}: ${cssValue(value)};`);
   }
+  lines.push('');
   lines.push(`  width: auto;`);
   lines.push(`}`);
   return lines.join('\n');
