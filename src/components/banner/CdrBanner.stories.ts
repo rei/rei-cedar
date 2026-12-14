@@ -11,6 +11,22 @@ import IconWarningFill from '../icon/comps/warning-fill.vue';
 import IconCheckFill from '../icon/comps/check-fill.vue';
 import IconErrorFill from '../icon/comps/error-fill.vue';
 import { statusTypeOptions } from '../../types/componentOptions';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { bannerLayoutRows, bannerRowFilter, type BannerStatusType } from './CdrBanner.design';
+
+// Design panel wiring. Color hooks are scoped per status, so each status story
+// lists only the names its banner reads; the default story lists the unscoped
+// names and the all-types story lists every row. The selector targets the root
+// element only: CSS-module classes are hashed (`cdr-banner_0-0-0`) and the
+// BEM children (`cdr-banner__*`) share that prefix.
+const designPanel = (type: BannerStatusType | 'default' | 'all' = 'default') => {
+  const panel = designParameters('banner', {
+    label: 'CdrBanner',
+    selector: '[class*="cdr-banner_"]:not([class*="cdr-banner__"])',
+    extraRows: bannerLayoutRows,
+  });
+  return { ...panel, rows: panel.rows.filter(bannerRowFilter(type)) };
+};
 
 const meta: Meta<typeof CdrBanner> = {
   title: 'Components/Banner',
@@ -18,6 +34,9 @@ const meta: Meta<typeof CdrBanner> = {
   tags: ['autodocs'],
   args: {
     type: 'default',
+  },
+  parameters: {
+    design: designPanel(),
   },
   argTypes: {
     type: {
@@ -60,6 +79,9 @@ export const Info: Story = {
   args: {
     type: 'info',
   },
+  parameters: {
+    design: designPanel('info'),
+  },
   render: (args) => ({
     components: {
       CdrBanner,
@@ -80,6 +102,9 @@ export const Info: Story = {
 export const Warning: Story = {
   args: {
     type: 'warning',
+  },
+  parameters: {
+    design: designPanel('warning'),
   },
   render: (args) => ({
     components: {
@@ -102,6 +127,9 @@ export const Success: Story = {
   args: {
     type: 'success',
   },
+  parameters: {
+    design: designPanel('success'),
+  },
   render: (args) => ({
     components: {
       CdrBanner,
@@ -123,6 +151,9 @@ export const Error: Story = {
   args: {
     type: 'error',
   },
+  parameters: {
+    design: designPanel('error'),
+  },
   render: (args) => ({
     components: {
       CdrBanner,
@@ -141,6 +172,9 @@ export const Error: Story = {
 };
 
 export const AllTypes: Story = {
+  parameters: {
+    design: designPanel('all'),
+  },
   render: () => ({
     components: {
       CdrBanner,
