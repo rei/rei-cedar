@@ -8,7 +8,8 @@ Exit 2 blocks the tool call; exit 0 allows it. Malformed input fails open
 (exit 0) with a warning on stderr, so a broken payload never wedges a session.
 
 Blocks:
-  1. file writes under backlog/archived/ (only scripts/close-candidate.py writes it),
+  1. file writes under backlog/archived/ (only scripts/close-candidate.py and
+     scripts/archive-worklog.py write it),
      whether through a file tool or a shell command (redirect, sed -i, mv, cp, rm,
      tee, git mv, git rm)
   2. file writes to backlog/**/*.md that set gate fields (status: done,
@@ -28,7 +29,8 @@ import subprocess
 import sys
 
 ARCHIVED_REASON = (
-    "archived/ is the system of record; only scripts/close-candidate.py writes it "
+    "archived/ is the system of record; only scripts/close-candidate.py and "
+    "scripts/archive-worklog.py write it "
     "(see AGENTS.md 'Lifecycle & Hard Gates')."
 )
 GATE_REASON = (
@@ -55,7 +57,8 @@ HOOKS_PATH_REASON = (
 FILE_TOOLS = {"edit", "write", "apply_patch", "notebook_edit", "multi_edit", "multiedit"}
 SHELL_TOOLS = {"exec"}
 PROTECTED_BRANCHES = {"main", "master"}
-CLOSE_SCRIPT = "close-candidate.py"
+# Scripts that own archived/ writes (the candidate archive and the worklog archive).
+SANCTIONED_SCRIPTS = ("close-candidate.py", "archive-worklog.py")
 
 # Gate-field patterns, matched per line against the NEW content only.
 _EMPTY_VALUES = {"", '""', "''", "null", "~"}
@@ -432,8 +435,8 @@ def check_command(command, workdir=None, depth=0):
     if "--no-verify" in tokens:
         return NO_VERIFY_REASON
     segments = list(_segments(tokens))
-    # The sanctioned closure path owns archived/ writes (including its own git mv).
-    sanctioned = any(t.endswith(CLOSE_SCRIPT) for t in tokens)
+    # The sanctioned scripts own archived/ writes (including closure's own git mv).
+    sanctioned = any(t.endswith(SANCTIONED_SCRIPTS) for t in tokens)
     if not sanctioned:
         reason = _check_archived_shell_write(tokens, segments)
         if reason:
