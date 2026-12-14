@@ -9,7 +9,7 @@ with `$CEDAR_OPS_ROOT`). Read it before starting story work.
 - Paths in skills and agents such as `AGENTS.md`, `backlog/`, `scripts/*.py`, `docs/INTAKE.md`,
   `audits/` refer to the cedar-ops root, not this repo. Run those scripts from there, for example
   `python3 ../rei-cedar-ops/scripts/validate-backlog.py`.
-- Do not create, track or close work in this repo. `docs/tickets/` is not a work source.
+- Do not create, track or close work in this repo (no `docs/tickets/`).
 - Code changes for a story land here on a feature branch with a GitHub PR. The candidate in
   cedar-ops sets `repo: rei-cedar`, so closure checks the merge commit in this checkout.
 - Declared verification commands run from the cedar-ops root, so they target this repo
