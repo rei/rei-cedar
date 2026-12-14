@@ -302,6 +302,56 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       states: [],
     },
   ],
+  breadcrumb: [
+    {
+      name: '--cdr-breadcrumb-default-text',
+      doc: "Default breadcrumb's text color.",
+      resolvesTo: 'var(--cdr-action-text-neutral-prominent)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-hover',
+      doc: "Default breadcrumb's text color on hover.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-focus',
+      doc: "Default breadcrumb's text color on focus.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-active',
+      doc: "Default breadcrumb's text color when active.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text',
+      doc: "Ellipsis breadcrumb's text color.",
+      resolvesTo: 'var(--cdr-action-text-neutral-prominent)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-hover',
+      doc: "Ellipsis breadcrumb's text color on hover.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-focus',
+      doc: "Ellipsis breadcrumb's text color on focus.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-active',
+      doc: "Ellipsis breadcrumb's text color when active.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+  ],
   button: [
     {
       name: '--cdr-button-surface',
