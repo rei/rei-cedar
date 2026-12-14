@@ -24,12 +24,13 @@ for (const [story, label] of [
   ['components-button--primary', 'Primary'],
   ['components-button--secondary', 'Secondary'],
   ['components-button--icon-only', 'Icon only'],
+  ['components-banner--default', 'Banner'],
   ['components-accordion--default', 'a story without parameters.design'],
 ] as const) {
   test(`Design tab is present on ${label}`, async ({ page }) => {
     await openStory(page, story);
     const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
-    await expect(design).toHaveCount(story.startsWith('components-button') ? 1 : 0);
+    await expect(design).toHaveCount(/^components-(button|banner)/.test(story) ? 1 : 0);
   });
 }
 
@@ -88,4 +89,33 @@ test("Variant stories start the panel on that variant's own values", async ({ pa
     .locator('tbody tr')
     .filter({ has: page.locator('td', { hasText: /^--cdr-button-text-hover$/ }) });
   await expect(textHoverRow.locator('select')).toHaveValue('var(--cdr-action-text-neutral-bold)');
+});
+
+test('Banner status stories list only their own scope and override the root element', async ({
+  page,
+}) => {
+  await openStory(page, 'components-banner--info');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  const names = (await table.locator('tbody tr td:first-child').allTextContents()).map((n) =>
+    n.trim(),
+  );
+  expect(names).toContain('--cdr-banner-info-surface');
+  expect(names).toContain('--cdr-banner-icon-left-size');
+  expect(names).not.toContain('--cdr-banner-surface');
+  expect(names).not.toContain('--cdr-banner-error-surface');
+
+  const row = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-banner-icon-left-size$/ }) });
+  await expect(row.locator('select')).toHaveValue('2rem');
+  await row.locator('select').selectOption('2.4rem');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-banner-icon-left-size: 2.4rem');
 });
