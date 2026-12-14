@@ -34,4 +34,4 @@ Computed rest color in Storybook (`With ellipsis`, 1280px): `oklch(0.54035 0.018
 
 ## Captures
 
-`docs/figma/captures/breadcrumb/post/`: `with-ellipsis`, `two-item` and `custom-properties-reference` at 375x812, 768x1024, 1280x800 and 1920x1080, plus hover and focus at 1280x800. No pre-change set: this PR changes no rendered output.
+`docs/figma/captures/breadcrumb/post/`: `with-ellipsis`, `two-item` and `custom-properties-reference` at 375x812, 768x1024, 1280x800 and 1920x1080, plus hover and focus at 1280x800. `docs/figma/captures/breadcrumb/pre/` (carried over from the superseded draft PR #280, taken on `main` before this change) and the matching `post/` captures of `two-item`, `three-item`, `with-ellipsis` and `longest-breadcrumb` at 1280x800 are byte-identical, so this PR changes no rendered output.
