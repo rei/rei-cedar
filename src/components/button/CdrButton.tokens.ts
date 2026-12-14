@@ -9,14 +9,21 @@ import { literal, token } from '../../../build/component-tokens/types';
  * `icon-only`, and `with-background` scopes cover the structural modifiers the
  * module renders as special cases.
  *
- * Cutover mode: no `legacy` section. The generator wraps every color entry in
- * its public override hook plus the semantic token
- * (`var(--cdr-button-{element}-{property}[-{state}], var(--cdr-action-<role>-<identity>))`)
- * and the styles iterate the generated maps, so hooks stay overridable.
+ * Cutover mode: no `legacy` section. `rootHooks: true` makes the exposed CSS
+ * API root names only — one per role per state (`--cdr-button-surface`,
+ * `--cdr-button-surface-hover`, …). The generator wraps every color entry in
+ * the root override hook plus that variant's semantic token
+ * (`var(--cdr-button-{role}[-{state}], var(--cdr-action-<role>-<identity>))`)
+ * and the styles iterate the generated maps, so a consumer overrides one name
+ * per role per state and every variant reads it. Variant-scoped names
+ * (`--cdr-button-secondary-*` and friends) are retired with this contract.
  *
- * `defaultVariant: 'primary'` omits the scope segment from the primary hooks.
- * `extras` carry values outside the role × state matrix (the active inset
- * ring) under a scope hook as well.
+ * Map props are never public: `extras` (the active inset ring, the link's
+ * transparent surface) carry values but no override hook, and the map keys
+ * (background/text/fill) stay internal vocabulary.
+ *
+ * `defaultVariant: 'primary'` selects the canonical variant whose fallbacks
+ * the docgen hook rows document.
  *
  * Palette gaps: no approved action-icon token exists for the brand and trigger
  * identities, so those icon slots reuse the approved text token via fullPath
@@ -37,6 +44,7 @@ const contract: ComponentTokenContract = {
   interaction: 'action',
   recipe: 'pressable',
   hooks: true,
+  rootHooks: true,
   defaultVariant: 'primary',
 
   // Future architecture for organizing token references by foundation domain.

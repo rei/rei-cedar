@@ -20,11 +20,11 @@
 import type { ComponentTokenContract, ContractValue } from '../types';
 import {
   explicitSlots,
-  hookElement,
   hookProperty,
   hookStateModifier,
   hookVar,
   propKey,
+  scopeElement,
   slotVar,
 } from '../naming';
 
@@ -79,13 +79,16 @@ export function generateActionCSS(contract: ComponentTokenContract, source: stri
 // ── Header ──────────────────────────────────────────────────────────────────
 
 function header(contract: ComponentTokenContract, source: string): string {
+  const line = '='.repeat(72);
   return [
-    `/* ${'='.repeat(72)} */`,
-    `/* GENERATED — ${contract.component} token assignments (action family)`,
-    `/* Recipe: ${contract.recipe ?? 'pressable'}`,
-    `/* Source: ${source}`,
-    `/* Regenerate: npx tsx build/generate-component-maps.ts`,
-    `/* ${'='.repeat(72)} */`,
+    `/* ${line}`,
+    `   GENERATED — ${contract.component} token assignments (action family)`,
+    `   Recipe: ${contract.recipe ?? 'pressable'}`,
+    `   Source: ${source}`,
+    `   Regenerate: npx tsx build/generate-component-maps.ts`,
+    `   ${line} */`,
+    ``,
+    `/* stylelint-disable selector-class-pattern, media-feature-range-notation -- generated modifiers and legacy media queries */`,
   ].join('\n');
 }
 
@@ -117,6 +120,7 @@ function iconRules(cls: string, p: string): string {
     `${cls}${cls}--has-icon-left {`,
     `  padding-left: calc(var(${p}-icon-padding) - var(${p}-icon-gap));`,
     `}`,
+    ``,
     `${cls}${cls}--has-icon-right {`,
     `  padding-right: calc(var(${p}-icon-padding) - var(${p}-icon-gap));`,
     `}`,
@@ -131,7 +135,7 @@ function variantRules(cls: string, p: string, contract: ComponentTokenContract):
 
   for (const [variantName, variant] of Object.entries(contract.variants)) {
     const lines: string[] = [];
-    const element = hookElement(variantName, variant, contract.defaultVariant);
+    const element = scopeElement(variantName, variant, contract);
     const stateModifier = hookStateModifier(variant);
     lines.push(`${cls}--${variantName} {`);
 
@@ -155,7 +159,9 @@ function variantRules(cls: string, p: string, contract: ComponentTokenContract):
       }
     }
 
-    if (variant.extras) {
+    // Under rootHooks the flat CSS mirrors the public hook surface alone:
+    // extras are map props, never public, so they emit no assignment.
+    if (variant.extras && contract.rootHooks !== true) {
       for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
         const hook = hookVar(
           contract.component,
@@ -201,6 +207,7 @@ function sizeBlock(
   for (const [key, value] of Object.entries(dims)) {
     lines.push(`  ${p}-${key}: ${cssValue(value)};`);
   }
+  lines.push('');
   lines.push(`  width: auto;`);
   lines.push(`}`);
   return lines.join('\n');

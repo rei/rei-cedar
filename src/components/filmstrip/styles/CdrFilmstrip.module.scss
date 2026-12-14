@@ -66,19 +66,20 @@ $prominence-03:
   }
 
   &__arrow {
-    --cdr-button-with-background-surface-active: #eae0cc;
-    --cdr-button-with-background-surface-disabled: #eeeae2;
-    --cdr-button-with-background-surface-hover: #eae0cc;
-    --cdr-button-with-background-surface-focus: #eae0cc;
-    --cdr-button-with-background-surface: #eae0cc;
-    --cdr-button-with-background-border-active: #eae0cc;
-    --cdr-button-with-background-border-disabled: #eeeae2;
-    --cdr-button-with-background-icon-active: #454441;
-    --cdr-button-with-background-icon-disabled: #b2ab9f;
-    --cdr-button-with-background-icon-hover: #454441;
-    --cdr-button-with-background-icon-focus: #454441;
-    --cdr-button-with-background-icon: #454441;
-    --cdr-button-with-background-active-inset: #eae0cc;
+    // With-background arrow buttons read the root CdrButton hooks; the
+    // variant-scoped names were retired with the rootHooks cutover.
+    --cdr-button-surface-active: #eae0cc;
+    --cdr-button-surface-disabled: #eeeae2;
+    --cdr-button-surface-hover: #eae0cc;
+    --cdr-button-surface-focus: #eae0cc;
+    --cdr-button-surface: #eae0cc;
+    --cdr-button-border-active: #eae0cc;
+    --cdr-button-border-disabled: #eeeae2;
+    --cdr-button-icon-active: #454441;
+    --cdr-button-icon-disabled: #b2ab9f;
+    --cdr-button-icon-hover: #454441;
+    --cdr-button-icon-focus: #454441;
+    --cdr-button-icon: #454441;
     --button-half: #{tokens.$cdr-space-one-and-a-half-x};
 
     box-shadow: $prominence-02;

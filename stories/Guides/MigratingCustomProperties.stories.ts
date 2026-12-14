@@ -20,17 +20,22 @@ const MigratingCustomPropertiesView = defineComponent({
             <h2>1. Find the hook for the property you are changing</h2>
             <p>
               Open the component's <strong>Custom properties</strong> story and find the row for the
-              property you are styling. Every public hook follows the same shape:
+              property you are styling. A public hook is one name per role per state:
             </p>
-            <pre><code>--cdr-{component}-[{variant}-]{role}[-{state}]
+            <pre><code>--cdr-{component}-[{part}-]{role}[-{state}]
 
 --cdr-button-surface
 --cdr-banner-info-border
 --cdr-button-surface-hover</code></pre>
             <p>
-              The <strong>Resolves to</strong> column shows the semantic token the hook falls back to.
-              Override the hook name, not the semantic token, so your change stays scoped to that
-              component.
+              Components cut over to the root-only contract (CdrButton is first) publish
+              <code>--cdr-{component}-{role}[-{state}]</code> with no variant segment — one
+              override applies to every variant of the component. Components still on the
+              scoped shape (banner, toast) keep a variant segment until their own cutover;
+              a real part segment (a switch handle, a select's hint slot) is permanent.
+              The <strong>Resolves to</strong> column shows the semantic token the hook falls
+              back to. Override the hook name, not the semantic token, so your change stays
+              scoped to that component.
             </p>
 
             <h2>2. Choose the narrowest scope that works</h2>

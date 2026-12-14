@@ -12,6 +12,12 @@
  * - focus-visible maps to public `focus` unless a contract opts into a
  *   different public state name.
  *
+ * Root-hook mode (contract.rootHooks): the exposed API is root names only —
+ * `--cdr-{component}-{property}[-{state}]`. Variant scopes never contribute
+ * their scope name; each variant's semantic token becomes the root hook's
+ * fallback. Only an explicitly declared element (a real DOM target) still
+ * produces an element segment.
+ *
  * Semantic token grammar remains separate:
  *   --cdr-[<interaction>-]<role>-<identity>[-<expression>]
  */
@@ -19,6 +25,7 @@
 import type {
   ColorRole,
   ColorSlotValue,
+  ComponentTokenContract,
   HookStateModifier,
   InteractionState,
   VariantContract,
@@ -121,6 +128,26 @@ export function hookElement(
 
 export function hookStateModifier(variant: VariantContract): HookStateModifier | undefined {
   return variant.stateModifier;
+}
+
+/**
+ * Element segment for a scope's hooks.
+ *
+ * Default mode: the default variant targets the component root; other scopes
+ * fall back to their scope name (the historical variant-scoped hooks).
+ *
+ * Root-hook mode (contract.rootHooks): the exposed API is root names only, so
+ * a scope never contributes its own name — each variant passes its value to
+ * the root hook instead. Only an explicitly declared `element` (a real DOM
+ * target such as a switch handle) still produces a segment.
+ */
+export function scopeElement(
+  scopeName: string,
+  variant: VariantContract,
+  contract: ComponentTokenContract,
+): string | undefined {
+  if (contract.rootHooks) return variant.element || undefined;
+  return hookElement(scopeName, variant, contract.defaultVariant);
 }
 
 export function publicStateName(state: InteractionState): string | undefined {
