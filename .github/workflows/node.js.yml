@@ -22,6 +22,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Check formatting
         run: pnpm run format:check
+      - name: Check .devin is an unmodified cedar-ops sync
+        run: node .devin/scripts/check-sync.mjs
       - run: pnpm run build --if-present
       - name: Check generated icons are committed
         run: git diff --exit-code src/components/icon

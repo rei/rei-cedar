@@ -1,0 +1,14 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "^(edit|write|apply_patch|notebook_edit|exec)$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "f=\"${DEVIN_PROJECT_DIR:-.}/.devin/hooks/guard.py\"; [ -f \"$f\" ] && exec python3 \"$f\" || exit 0",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}
