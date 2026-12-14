@@ -104,7 +104,7 @@ $banner-colors: (
   ),
   error: (
     // ITEM_DOC: Error banner's background color. Override with --cdr-banner-error-surface.
-    background: var(--cdr-banner-error-surface, var(--cdr-feedback-surface-error-trace)),
+    background: var(--cdr-banner-error-surface, var(--cdr-feedback-surface-error-faint)),
     // ITEM_DOC: Error banner's text color. Override with --cdr-banner-error-text.
     text: var(--cdr-banner-error-text, var(--cdr-feedback-text-error)),
     // ITEM_DOC: Error banner's border color. Override with --cdr-banner-error-border.

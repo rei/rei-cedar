@@ -128,7 +128,7 @@ describe('CdrBanner token contract', () => {
     });
 
     expect(error.rest).toEqual({
-      surface: 'error-trace',
+      surface: 'error-faint',
       border: 'error',
       icon: 'error',
       text: 'error', // Figma v9 messaging.error.text

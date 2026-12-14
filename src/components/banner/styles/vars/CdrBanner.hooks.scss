@@ -126,7 +126,7 @@
   // ITEM_DOC: Error banner's background color. Override with --cdr-banner-error-surface.
   --cdr-banner-error-surface: var(
     --cdr-banner-error-surface,
-    var(--cdr-feedback-surface-error-trace)
+    var(--cdr-feedback-surface-error-faint)
   );
 
   // ITEM_DOC: Error banner's text color. Override with --cdr-banner-error-text.

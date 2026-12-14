@@ -132,7 +132,7 @@ const contract: ComponentTokenContract = {
     error: {
       identity: 'error',
       rest: {
-        surface: 'error-trace',
+        surface: 'error-faint',
         border: 'error',
         icon: 'error',
         // Figma v9 messaging.error.text = color/feedback/text/error
