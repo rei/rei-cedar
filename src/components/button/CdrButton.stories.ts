@@ -269,6 +269,24 @@ export const AsAnchor: Story = {
   },
 };
 
+export const AriaDisabledFocusable: Story = {
+  render: () => ({
+    components: { CdrButton },
+    template: `
+      <div class="story-spacing story-spacing--vertical">
+        <p>Focusable but programmatically inert (consumer prevents action). Use for states like "Added to Compare".</p>
+        <div class="story-spacing">
+          <CdrButton modifier="secondary" aria-disabled="true">Added to compare</CdrButton>
+          <CdrButton modifier="primary" aria-disabled="true">Added to compare</CdrButton>
+          <CdrButton modifier="dark" aria-disabled="true">Added to compare</CdrButton>
+          <CdrButton modifier="sale" aria-disabled="true">Added to compare</CdrButton>
+          <CdrButton modifier="link" aria-disabled="true">Added to compare</CdrButton>
+        </div>
+      </div>
+    `,
+  }),
+};
+
 export const Disabled: Story = {
   render: () => ({
     components: { CdrButton },

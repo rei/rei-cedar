@@ -172,7 +172,7 @@
   @include _state-colors($colors, '');
   @include _border-shadow($colors, rest);
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     @include _state-colors($colors, '-hover');
     @include _border-shadow($colors, hover);
   }
@@ -182,7 +182,7 @@
     @include _border-shadow($colors, focus-visible);
   }
 
-  &:active {
+  &:active:not([disabled], [aria-disabled='true']) {
     @include _state-colors($colors, '-active');
     @include _border-shadow($colors, active);
   }
@@ -190,6 +190,19 @@
   &[disabled] {
     @include _state-colors($colors, '-disabled');
     @include _border-shadow($colors, disabled);
+  }
+
+  // aria-disabled keeps disabled visuals but remains focusable for a11y
+  // (e.g. "Added to Compare" must be readable by SR and retain keyboard focus).
+  &[aria-disabled='true'] {
+    @include _state-colors($colors, '-disabled');
+    @include _border-shadow($colors, disabled);
+
+    cursor: not-allowed;
+
+    &:focus-visible {
+      @include _border-shadow($colors, focus-visible);
+    }
   }
 }
 
@@ -210,7 +223,7 @@
   fill: map.get($colors, fill);
   text-decoration: underline;
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     color: map.get($colors, text-hover);
     text-decoration: none;
   }
@@ -219,14 +232,16 @@
     color: map.get($colors, text-focus-visible);
   }
 
-  &:active {
+  &:active:not([disabled], [aria-disabled='true']) {
     color: map.get($colors, text-active);
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     color: map.get($colors, text-disabled);
     fill: map.get($colors, fill-disabled);
     text-decoration: none;
+    cursor: not-allowed;
   }
 
   // Structural recipe detail, not a public hook: the browser-default focus
@@ -254,7 +269,7 @@
   padding: var(--cdr-button-icon-only-padding);
   fill: map.get($colors, fill);
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     background: none;
     border: none;
     box-shadow: none;
@@ -273,7 +288,7 @@
     }
   }
 
-  &:active {
+  &:active:not([disabled], [aria-disabled='true']) {
     background: none;
     outline: none;
     border: none;
@@ -285,11 +300,22 @@
     }
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     background: transparent;
     border: none;
     box-shadow: none;
     fill: map.get($colors, fill-disabled);
+    cursor: not-allowed;
+  }
+
+  // Keep keyboard focus visible for aria-disabled icon-only controls.
+  &[aria-disabled='true']:focus-visible {
+    fill: map.get($colors, fill-focus-visible);
+
+    svg {
+      box-shadow: inset 0 0 0 1px map.get($colors, border-focus-visible);
+    }
   }
 
   > svg {
@@ -307,7 +333,7 @@
   fill: map.get($colors, fill);
   box-shadow: inset 0 0 0 1px map.get($colors, border);
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     background-color: map.get($colors, background-hover);
     fill: map.get($colors, fill-hover);
     box-shadow:
@@ -331,7 +357,7 @@
     }
   }
 
-  &:active {
+  &:active:not([disabled], [aria-disabled='true']) {
     background-color: map.get($colors, background-active);
     color: map.get($colors, text-active);
     fill: map.get($colors, fill-active);
@@ -345,10 +371,18 @@
     }
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     background-color: map.get($colors, background-disabled);
     fill: map.get($colors, fill-disabled);
     box-shadow: inset 0 0 0 1px map.get($colors, border-disabled);
+    cursor: not-allowed;
+  }
+
+  &[aria-disabled='true']:focus-visible {
+    box-shadow:
+      inset 0 0 0 3px map.get($colors, border-focus-visible),
+      var(--cdr-button-elevation-focus-visible);
   }
 }
 
