@@ -29,7 +29,7 @@ $checkbox-defaults: (
 $checkbox-colors: (
   default: (
     // ITEM_DOC: Control checkbox's background color. Override with --cdr-checkbox-control-surface.
-    background: var(--cdr-checkbox-control-surface, var(--cdr-control-surface-neutral-faint)),
+    background: var(--cdr-checkbox-control-surface, var(--cdr-control-surface-natural-faint)),
     // ITEM_DOC: Control checkbox's border color. Override with --cdr-checkbox-control-border.
     border: var(--cdr-checkbox-control-border, var(--cdr-control-border-neutral)),
     // ITEM_DOC: Control checkbox's background color on hover. Override with --cdr-checkbox-control-surface-hover.

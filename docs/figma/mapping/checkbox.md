@@ -11,7 +11,7 @@
 
 | Figma variable | Figma value (web-light v9) | Figma mapped token (alias) | Cedar semantic token / contract | CSS custom prop (hook) | Cedar mapped token (resolved) | Match (name/value) | Notes / ruling |
 |---|---|---:|---|---|---|---|---|
-| `checkbox/control/surface` | `#F4F0E6` | `color/control/surface/natural-faint` | `default.rest.surface = "neutral-faint"` | `--cdr-checkbox-control-surface` | `--cdr-control-surface-neutral-faint` (#FCFCFB) | **MISMATCH (Figma wins)** | Figma alias is natural-faint; but installed token `--cdr-control-surface-natural-faint` resolves to `#f4f0e626` (alpha) not solid `#F4F0E6`. **No code change applied** (semantic token would not match Figma value). Needs token/design ruling. |
+| `checkbox/control/surface` | `#F4F0E6` | `color/control/surface/natural-faint` | `default.rest.surface = "natural-faint"` | `--cdr-checkbox-control-surface` | `--cdr-control-surface-natural-faint` (#f4f0e626) | **name match; value differs (alpha)** | Aligned to the Figma alias (natural-faint). Installed token is `#f4f0e626` (alpha), Figma export is solid `#F4F0E6`; accepted per mhewson 2026-12-14. Export alpha loss to be flagged to design. |
 | `checkbox/control/surface-hover` | `#F7F7F5` | `color/control/surface/neutral-subtle` | `default.hover.surface = "neutral-subtle"` | `--cdr-checkbox-control-surface-hover` | `--cdr-control-surface-neutral-subtle` (#F7F7F5) | **match** | |
 | `checkbox/control/surface-focus` | `#F7F7F5` | `color/control/surface/neutral-subtle` | `default.focus-visible.surface = "neutral-subtle"` | `--cdr-checkbox-control-surface-focus` | `--cdr-control-surface-neutral-subtle` (#F7F7F5) | **match** | |
 | `checkbox/control/surface-active` | `#F7F7F5` | `color/control/surface/neutral-subtle` | `default.active.surface = "neutral-subtle"` | `--cdr-checkbox-control-surface-active` | `--cdr-control-surface-neutral-subtle` (#F7F7F5) | **match** | |
@@ -51,10 +51,10 @@
 
 ## Rulings / decisions (proposed)
 
-- **No code change applied.** Most control tokens match exactly. The one mismatch (`control/surface` rest) is ambiguous: Figma alias name points to `natural-faint` but installed token value is alpha (`#f4f0e626`) while Figma value is solid `#F4F0E6`. Applying semantic name would change rendered value incorrectly.
-- Needs ruling: token value update vs literal vs new semantic slot.
+- `control/surface` rest aligned to Figma alias `natural-faint` (mhewson, 2026-12-14). All other control tokens already matched v9.
+- Open: installed natural-faint is alpha (`#f4f0e626`) vs exported solid `#F4F0E6`; design to confirm intent.
 
 ## Evidence / gaps
 
-- Pre/post captures in `docs/figma/captures/checkbox/` (baseline-identical; no code change).
+- Pre/post captures in `docs/figma/captures/checkbox/` (pre captures predate the rest-surface change; post captures need refresh).
 - Dark mode not validated (web-light only).

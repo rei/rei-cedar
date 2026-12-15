@@ -7,7 +7,7 @@ describe('CdrCheckbox token contract', () => {
 
   it('documents the unchecked rest inherited from CdrLabelWrapper', () => {
     expect(contract.variants.default.rest).toEqual({
-      surface: 'neutral-faint',
+      surface: 'natural-faint',
       border: 'neutral',
     });
   });

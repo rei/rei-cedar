@@ -45,7 +45,7 @@ const contract: ComponentTokenContract = {
     default: {
       identity: 'neutral',
       element: 'control',
-      rest: { surface: 'neutral-faint', border: 'neutral' },
+      rest: { surface: 'natural-faint', border: 'neutral' },
       hover: { surface: 'neutral-subtle', border: 'neutral-intense' },
       'focus-visible': { surface: 'neutral-subtle', border: 'neutral-intense' },
       active: { surface: 'neutral-subtle', border: 'neutral-intense' },
