@@ -149,8 +149,8 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: var(--cdr-checkbox-indeterminate-width);
-    height: var(--cdr-checkbox-indeterminate-height);
+    width: var(--cdr-checkbox-indeterminate-width, calc(var(--cdr-checkbox-row-figure) * 7 / 12));
+    height: var(--cdr-checkbox-indeterminate-height, calc(var(--cdr-checkbox-row-figure) / 12));
     background-color: map.get(maps.$checkbox-colors, checked, fill);
     border-radius: var(--cdr-checkbox-figure-radius);
   }

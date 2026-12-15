@@ -43,14 +43,14 @@ export const checkboxLayoutRows: CdrDesignRow[] = [
   },
   {
     name: '--cdr-checkbox-indeterminate-width',
-    defaultValue: '8px',
-    note: 'Width of the indeterminate mark.',
-    options: ['6px', '8px', '10px', '12px'],
+    defaultValue: '9.333px',
+    note: 'Width of the indeterminate dash. Defaults to 7/12 of the figure size (9.333px at 16px).',
+    options: ['8px', '9.333px', '10px', '12px'],
   },
   {
     name: '--cdr-checkbox-indeterminate-height',
-    defaultValue: '2px',
-    note: 'Height of the indeterminate mark.',
-    options: ['2px', '3px', '4px'],
+    defaultValue: '1.333px',
+    note: 'Height of the indeterminate dash. Defaults to 1/12 of the figure size (1.333px at 16px).',
+    options: ['1px', '1.333px', '2px', '3px'],
   },
 ];

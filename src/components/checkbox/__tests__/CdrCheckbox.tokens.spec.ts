@@ -42,6 +42,6 @@ describe('CdrCheckbox token contract', () => {
       name: 'cdr-radius-softer',
     });
     expect(contract.defaults['svg-top']).toEqual({ kind: 'literal', value: '0rem' });
-    expect(contract.defaults['indeterminate-width']).toEqual({ kind: 'literal', value: '8px' });
+    expect(contract.defaults['indeterminate-width']).toBeUndefined();
   });
 });
