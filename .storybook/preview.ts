@@ -14,6 +14,9 @@ import '../src/styles/cdr-palette.scss';
 import './storybook.scss';
 import './_content.scss';
 
+// Apply Design panel overrides inside the preview iframe
+import './design/designPreview';
+
 const preview: Preview = {
   parameters: {
     controls: {

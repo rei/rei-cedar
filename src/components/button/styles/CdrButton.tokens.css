@@ -1,9 +1,11 @@
-/* ======================================================================== */
-/* GENERATED — cdr-button token assignments (action family)
-/* Recipe: pressable
-/* Source: src/components/button/CdrButton.tokens.ts
-/* Regenerate: npx tsx build/generate-component-maps.ts
-/* ======================================================================== */
+/* ========================================================================
+   GENERATED — cdr-button token assignments (action family)
+   Recipe: pressable
+   Source: src/components/button/CdrButton.tokens.ts
+   Regenerate: npx tsx build/generate-component-maps.ts
+   ======================================================================== */
+
+/* stylelint-disable selector-class-pattern, media-feature-range-notation -- generated modifiers and legacy media queries */
 
 .cdr-button {
   /* defaults */
@@ -37,6 +39,7 @@
 .cdr-button.cdr-button--has-icon-left {
   padding-left: calc(var(--cdr-button-icon-padding) - var(--cdr-button-icon-gap));
 }
+
 .cdr-button.cdr-button--has-icon-right {
   padding-right: calc(var(--cdr-button-icon-padding) - var(--cdr-button-icon-gap));
 }
@@ -62,120 +65,114 @@
   --cdr-button-text-disabled: var(--cdr-action-text-neutral-trace);
   --cdr-button-border-disabled: var(--cdr-action-border-neutral-faint);
   --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-active-inset: var(--cdr-action-surface-brand-faint);
 }
 
 .cdr-button--secondary {
-  --cdr-button-secondary-surface: var(--cdr-action-surface-neutral-faint);
-  --cdr-button-secondary-text: var(--cdr-action-text-neutral-bold);
-  --cdr-button-secondary-border: var(--cdr-action-border-neutral);
-  --cdr-button-secondary-icon: var(--cdr-action-icon-neutral);
-  --cdr-button-secondary-surface-hover: var(--cdr-action-surface-neutral-subtle);
-  --cdr-button-secondary-text-hover: var(--cdr-action-text-neutral-bold);
-  --cdr-button-secondary-border-hover: var(--cdr-action-border-neutral-bold);
-  --cdr-button-secondary-icon-hover: var(--cdr-action-icon-neutral-bold);
-  --cdr-button-secondary-surface-focus: var(--cdr-action-surface-neutral-subtle);
-  --cdr-button-secondary-text-focus: var(--cdr-action-text-neutral-bold);
-  --cdr-button-secondary-border-focus: var(--cdr-action-border-neutral-bold);
-  --cdr-button-secondary-icon-focus: var(--cdr-action-icon-neutral-bold);
-  --cdr-button-secondary-surface-active: var(--cdr-action-icon-neutral);
-  --cdr-button-secondary-text-active: var(--cdr-action-text-neutral-faint);
-  --cdr-button-secondary-border-active: var(--cdr-action-border-neutral);
-  --cdr-button-secondary-icon-active: var(--cdr-action-icon-neutral-faint);
-  --cdr-button-secondary-surface-disabled: var(--cdr-action-surface-neutral-trace);
-  --cdr-button-secondary-text-disabled: var(--cdr-action-text-neutral-subtle);
-  --cdr-button-secondary-border-disabled: var(--cdr-action-border-neutral-faint);
-  --cdr-button-secondary-icon-disabled: var(--cdr-action-icon-neutral-subtle);
-  --cdr-button-secondary-active-inset: var(--cdr-action-surface-neutral-subtle);
+  --cdr-button-surface: var(--cdr-action-surface-neutral-faint);
+  --cdr-button-text: var(--cdr-action-text-neutral-bold);
+  --cdr-button-border: var(--cdr-action-border-neutral);
+  --cdr-button-icon: var(--cdr-action-icon-neutral);
+  --cdr-button-surface-hover: var(--cdr-action-surface-neutral-subtle);
+  --cdr-button-text-hover: var(--cdr-action-text-neutral-bold);
+  --cdr-button-border-hover: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-hover: var(--cdr-action-icon-neutral-bold);
+  --cdr-button-surface-focus: var(--cdr-action-surface-neutral-subtle);
+  --cdr-button-text-focus: var(--cdr-action-text-neutral-bold);
+  --cdr-button-border-focus: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-focus: var(--cdr-action-icon-neutral-bold);
+  --cdr-button-surface-active: var(--cdr-action-icon-neutral);
+  --cdr-button-text-active: var(--cdr-action-text-neutral-faint);
+  --cdr-button-border-active: var(--cdr-action-border-neutral);
+  --cdr-button-icon-active: var(--cdr-action-icon-neutral-faint);
+  --cdr-button-surface-disabled: var(--cdr-action-surface-neutral-trace);
+  --cdr-button-text-disabled: var(--cdr-action-text-neutral-subtle);
+  --cdr-button-border-disabled: var(--cdr-action-border-neutral-faint);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-subtle);
 }
 
 .cdr-button--dark {
-  --cdr-button-dark-surface: var(--cdr-action-surface-neutral-intense);
-  --cdr-button-dark-text: var(--cdr-action-text-neutral-faint);
-  --cdr-button-dark-border: var(--cdr-action-border-neutral-bold);
-  --cdr-button-dark-icon: var(--cdr-action-icon-neutral-faint);
-  --cdr-button-dark-surface-hover: var(--cdr-action-surface-neutral);
-  --cdr-button-dark-text-hover: var(--cdr-action-text-neutral-bold);
-  --cdr-button-dark-border-hover: var(--cdr-action-border-neutral-bold);
-  --cdr-button-dark-icon-hover: var(--cdr-action-icon-neutral-bold);
-  --cdr-button-dark-surface-focus: var(--cdr-action-surface-neutral);
-  --cdr-button-dark-text-focus: var(--cdr-action-text-neutral-bold);
-  --cdr-button-dark-border-focus: var(--cdr-action-border-neutral-bold);
-  --cdr-button-dark-icon-focus: var(--cdr-action-icon-neutral-bold);
-  --cdr-button-dark-surface-active: var(--cdr-action-surface-neutral-intense);
-  --cdr-button-dark-text-active: var(--cdr-action-text-neutral-faint);
-  --cdr-button-dark-border-active: var(--cdr-action-border-neutral-bold);
-  --cdr-button-dark-icon-active: var(--cdr-action-icon-neutral-faint);
-  --cdr-button-dark-surface-disabled: var(--cdr-action-surface-neutral-prominent);
-  --cdr-button-dark-text-disabled: var(--cdr-action-text-neutral-trace);
-  --cdr-button-dark-border-disabled: var(--cdr-action-border-neutral-faint);
-  --cdr-button-dark-icon-disabled: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-dark-active-inset: var(--cdr-action-surface-neutral);
+  --cdr-button-surface: var(--cdr-action-surface-neutral-intense);
+  --cdr-button-text: var(--cdr-action-text-neutral-faint);
+  --cdr-button-border: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon: var(--cdr-action-icon-neutral-faint);
+  --cdr-button-surface-hover: var(--cdr-action-surface-neutral);
+  --cdr-button-text-hover: var(--cdr-action-text-neutral-bold);
+  --cdr-button-border-hover: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-hover: var(--cdr-action-icon-neutral-bold);
+  --cdr-button-surface-focus: var(--cdr-action-surface-neutral);
+  --cdr-button-text-focus: var(--cdr-action-text-neutral-bold);
+  --cdr-button-border-focus: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-focus: var(--cdr-action-icon-neutral-bold);
+  --cdr-button-surface-active: var(--cdr-action-surface-neutral-intense);
+  --cdr-button-text-active: var(--cdr-action-text-neutral-faint);
+  --cdr-button-border-active: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-active: var(--cdr-action-icon-neutral-faint);
+  --cdr-button-surface-disabled: var(--cdr-action-surface-neutral-prominent);
+  --cdr-button-text-disabled: var(--cdr-action-text-neutral-trace);
+  --cdr-button-border-disabled: var(--cdr-action-border-neutral-faint);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-trace);
 }
 
 .cdr-button--sale {
-  --cdr-button-sale-surface: var(--cdr-action-surface-sale);
-  --cdr-button-sale-text: var(--cdr-action-text-neutral-trace);
-  --cdr-button-sale-border: var(--cdr-action-border-sale);
-  --cdr-button-sale-icon: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-sale-surface-hover: var(--cdr-action-surface-sale-faint);
-  --cdr-button-sale-text-hover: var(--cdr-action-text-sale);
-  --cdr-button-sale-border-hover: var(--cdr-action-border-sale);
-  --cdr-button-sale-icon-hover: var(--cdr-action-icon-sale);
-  --cdr-button-sale-surface-focus: var(--cdr-action-surface-sale-faint);
-  --cdr-button-sale-text-focus: var(--cdr-action-text-sale);
-  --cdr-button-sale-border-focus: var(--cdr-action-border-sale);
-  --cdr-button-sale-icon-focus: var(--cdr-action-icon-sale);
-  --cdr-button-sale-surface-active: var(--cdr-action-surface-sale);
-  --cdr-button-sale-text-active: var(--cdr-action-text-neutral-trace);
-  --cdr-button-sale-border-active: var(--cdr-action-border-sale);
-  --cdr-button-sale-icon-active: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-sale-surface-disabled: var(--cdr-action-surface-neutral-prominent);
-  --cdr-button-sale-text-disabled: var(--cdr-action-text-neutral-trace);
-  --cdr-button-sale-border-disabled: var(--cdr-action-border-neutral-faint);
-  --cdr-button-sale-icon-disabled: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-sale-active-inset: var(--cdr-action-surface-neutral-trace);
+  --cdr-button-surface: var(--cdr-action-surface-sale);
+  --cdr-button-text: var(--cdr-action-text-neutral-trace);
+  --cdr-button-border: var(--cdr-action-border-sale);
+  --cdr-button-icon: var(--cdr-action-icon-neutral-trace);
+  --cdr-button-surface-hover: var(--cdr-action-surface-sale-faint);
+  --cdr-button-text-hover: var(--cdr-action-text-sale);
+  --cdr-button-border-hover: var(--cdr-action-border-sale);
+  --cdr-button-icon-hover: var(--cdr-action-icon-sale);
+  --cdr-button-surface-focus: var(--cdr-action-surface-sale-faint);
+  --cdr-button-text-focus: var(--cdr-action-text-sale);
+  --cdr-button-border-focus: var(--cdr-action-border-sale);
+  --cdr-button-icon-focus: var(--cdr-action-icon-sale);
+  --cdr-button-surface-active: var(--cdr-action-surface-sale);
+  --cdr-button-text-active: var(--cdr-action-text-neutral-trace);
+  --cdr-button-border-active: var(--cdr-action-border-sale);
+  --cdr-button-icon-active: var(--cdr-action-icon-neutral-trace);
+  --cdr-button-surface-disabled: var(--cdr-action-surface-neutral-prominent);
+  --cdr-button-text-disabled: var(--cdr-action-text-neutral-trace);
+  --cdr-button-border-disabled: var(--cdr-action-border-neutral-faint);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-trace);
 }
 
 .cdr-button--link {
-  --cdr-button-link-text: var(--cdr-action-text-trigger);
-  --cdr-button-link-icon: var(--cdr-action-text-trigger);
-  --cdr-button-link-text-hover: var(--cdr-action-text-trigger);
-  --cdr-button-link-text-focus: var(--cdr-action-text-trigger-bold);
-  --cdr-button-link-text-active: var(--cdr-action-text-trigger-bold);
-  --cdr-button-link-text-disabled: var(--cdr-action-text-neutral-subtle);
-  --cdr-button-link-icon-disabled: var(--cdr-action-icon-neutral-subtle);
-  --cdr-button-link-surface: transparent;
+  --cdr-button-text: var(--cdr-action-text-trigger);
+  --cdr-button-icon: var(--cdr-action-text-trigger);
+  --cdr-button-text-hover: var(--cdr-action-text-trigger);
+  --cdr-button-text-focus: var(--cdr-action-text-trigger-bold);
+  --cdr-button-text-active: var(--cdr-action-text-trigger-bold);
+  --cdr-button-text-disabled: var(--cdr-action-text-neutral-subtle);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-subtle);
 }
 
 .cdr-button--icon-only {
-  --cdr-button-icon-only-icon: var(--cdr-action-icon-neutral);
-  --cdr-button-icon-only-icon-hover: var(--cdr-action-icon-neutral);
-  --cdr-button-icon-only-border-focus: var(--cdr-action-border-neutral);
-  --cdr-button-icon-only-icon-focus: var(--cdr-action-icon-neutral);
-  --cdr-button-icon-only-border-active: var(--cdr-action-border-neutral);
-  --cdr-button-icon-only-icon-active: var(--cdr-action-icon-neutral);
-  --cdr-button-icon-only-icon-disabled: var(--cdr-action-icon-neutral-subtle);
+  --cdr-button-icon: var(--cdr-action-icon-neutral);
+  --cdr-button-icon-hover: var(--cdr-action-icon-neutral);
+  --cdr-button-border-focus: var(--cdr-action-border-neutral);
+  --cdr-button-icon-focus: var(--cdr-action-icon-neutral);
+  --cdr-button-border-active: var(--cdr-action-border-neutral);
+  --cdr-button-icon-active: var(--cdr-action-icon-neutral);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-subtle);
 }
 
 .cdr-button--with-background {
-  --cdr-button-with-background-surface: var(--cdr-action-surface-neutral-faint);
-  --cdr-button-with-background-border: var(--cdr-action-border-neutral);
-  --cdr-button-with-background-icon: var(--cdr-action-icon-neutral);
-  --cdr-button-with-background-surface-hover: var(--cdr-action-surface-neutral-subtle);
-  --cdr-button-with-background-border-hover: var(--cdr-action-border-neutral-bold);
-  --cdr-button-with-background-icon-hover: var(--cdr-action-icon-neutral);
-  --cdr-button-with-background-surface-focus: var(--cdr-action-surface-neutral-subtle);
-  --cdr-button-with-background-border-focus: var(--cdr-action-border-neutral-bold);
-  --cdr-button-with-background-icon-focus: var(--cdr-action-icon-neutral);
-  --cdr-button-with-background-surface-active: var(--cdr-action-surface-neutral-bold);
-  --cdr-button-with-background-text-active: var(--cdr-action-text-neutral-trace);
-  --cdr-button-with-background-border-active: var(--cdr-action-border-neutral);
-  --cdr-button-with-background-icon-active: var(--cdr-action-icon-neutral-trace);
-  --cdr-button-with-background-surface-disabled: var(--cdr-action-surface-neutral-faint);
-  --cdr-button-with-background-border-disabled: var(--cdr-action-border-neutral-faint);
-  --cdr-button-with-background-icon-disabled: var(--cdr-action-icon-neutral-subtle);
-  --cdr-button-with-background-active-inset: var(--cdr-border-neutral-trace);
+  --cdr-button-surface: var(--cdr-action-surface-neutral-faint);
+  --cdr-button-border: var(--cdr-action-border-neutral);
+  --cdr-button-icon: var(--cdr-action-icon-neutral);
+  --cdr-button-surface-hover: var(--cdr-action-surface-neutral-subtle);
+  --cdr-button-border-hover: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-hover: var(--cdr-action-icon-neutral);
+  --cdr-button-surface-focus: var(--cdr-action-surface-neutral-subtle);
+  --cdr-button-border-focus: var(--cdr-action-border-neutral-bold);
+  --cdr-button-icon-focus: var(--cdr-action-icon-neutral);
+  --cdr-button-surface-active: var(--cdr-action-surface-neutral-bold);
+  --cdr-button-text-active: var(--cdr-action-text-neutral-trace);
+  --cdr-button-border-active: var(--cdr-action-border-neutral);
+  --cdr-button-icon-active: var(--cdr-action-icon-neutral-trace);
+  --cdr-button-surface-disabled: var(--cdr-action-surface-neutral-faint);
+  --cdr-button-border-disabled: var(--cdr-action-border-neutral-faint);
+  --cdr-button-icon-disabled: var(--cdr-action-icon-neutral-subtle);
 }
 
 .cdr-button--small {
@@ -184,6 +181,7 @@
   --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
   --cdr-button-icon-size: 2rem;
+
   width: auto;
 }
 
@@ -193,6 +191,7 @@
   --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-one-x);
   --cdr-button-icon-size: var(--cdr-icon-size);
+
   width: auto;
 }
 
@@ -202,6 +201,7 @@
   --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
   --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
   --cdr-button-icon-size: var(--cdr-icon-size);
+
   width: auto;
 }
 
@@ -212,6 +212,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -221,6 +222,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -230,6 +232,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -246,6 +249,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -255,6 +259,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -264,6 +269,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -280,6 +286,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -289,6 +296,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -298,6 +306,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -314,6 +323,7 @@
     --cdr-button-padding: var(--cdr-space-inset-three-quarter-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-three-quarter-x);
     --cdr-button-icon-size: 2rem;
+
     width: auto;
   }
 
@@ -323,6 +333,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 
@@ -332,6 +343,7 @@
     --cdr-button-padding: var(--cdr-space-inset-one-and-a-half-x-squish);
     --cdr-button-icon-padding: var(--cdr-space-one-and-a-half-x);
     --cdr-button-icon-size: var(--cdr-icon-size);
+
     width: auto;
   }
 

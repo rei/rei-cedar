@@ -14,8 +14,9 @@
 .cdr-button {
   @include vars.cdr-button-base-mixin;
 
-  // Every color scope comes from the generated contract map; each entry already
-  // carries its public override hook within the semantic fallback.
+  // Every color scope comes from the generated contract map; each entry
+  // carries the root public override hook within the semantic fallback, so
+  // one name per role per state drives every variant.
 
   @each $variant, $colors in maps.$button-colors {
     &--#{$variant} {

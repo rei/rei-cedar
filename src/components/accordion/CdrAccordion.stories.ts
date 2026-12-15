@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import CdrAccordion from './CdrAccordion.vue';
 import CdrAccordionGroup from './CdrAccordionGroup.vue';
 import CdrText from '../text/CdrText.vue';
@@ -54,7 +54,10 @@ export const Default: Story = {
       const toggle = () => {
         isOpen.value = !isOpen.value;
       };
-      const { opened, ...restArgs } = args;
+      const restArgs = computed(() => {
+        const { opened, ...rest } = args;
+        return rest;
+      });
       return { restArgs, isOpen, toggle };
     },
     template: `
@@ -89,7 +92,10 @@ export const Compact: Story = {
       const toggle = () => {
         isOpen.value = !isOpen.value;
       };
-      const { opened, ...restArgs } = args;
+      const restArgs = computed(() => {
+        const { opened, ...rest } = args;
+        return rest;
+      });
       return { restArgs, isOpen, toggle };
     },
     template: `
@@ -123,7 +129,10 @@ export const BorderAligned: Story = {
       const toggle = () => {
         isOpen.value = !isOpen.value;
       };
-      const { opened, ...restArgs } = args;
+      const restArgs = computed(() => {
+        const { opened, ...rest } = args;
+        return rest;
+      });
       return { restArgs, isOpen, toggle };
     },
     template: `
@@ -208,7 +217,10 @@ export const Opened: Story = {
       const toggle = () => {
         isOpen.value = !isOpen.value;
       };
-      const { opened, ...restArgs } = args;
+      const restArgs = computed(() => {
+        const { opened, ...rest } = args;
+        return rest;
+      });
       return { restArgs, isOpen, toggle };
     },
     template: `
@@ -238,7 +250,10 @@ export const NoContentSpacing: Story = {
       const toggle = () => {
         isOpen.value = !isOpen.value;
       };
-      const { opened, ...restArgs } = args;
+      const restArgs = computed(() => {
+        const { opened, ...rest } = args;
+        return rest;
+      });
       return { restArgs, isOpen, toggle };
     },
     template: `
