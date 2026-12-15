@@ -3,6 +3,7 @@ import CdrCheckbox from './CdrCheckbox.vue';
 import CustomPropertiesReference from '../../../.storybook/docs/CustomPropertiesReference.vue';
 import type { VarRow } from '../../../.storybook/docs/customPropertiesDoc';
 import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
+import { checkboxLayoutRows } from './CdrCheckbox.design';
 
 /**
  * Documentation-only companion to `Components/Checkbox`. It documents the
@@ -36,13 +37,9 @@ type Story = StoryObj<typeof CdrCheckbox>;
 // hand-authored values on this page.
 
 const baseDefaults: VarRow[] = [
-  { name: '--cdr-checkbox-figure-radius', defaultValue: 'cdr-radius-soft' },
+  ...checkboxLayoutRows,
   { name: '--cdr-checkbox-svg-box-right', defaultValue: '2.8rem' },
   { name: '--cdr-checkbox-svg-box-top', defaultValue: '2rem' },
-  { name: '--cdr-checkbox-svg-width', defaultValue: '1.6rem' },
-  { name: '--cdr-checkbox-svg-height', defaultValue: '1.6rem' },
-  { name: '--cdr-checkbox-indeterminate-width', defaultValue: '8px' },
-  { name: '--cdr-checkbox-indeterminate-height', defaultValue: '2px' },
 ];
 
 export const Reference: Story = {

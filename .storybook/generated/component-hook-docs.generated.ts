@@ -468,7 +468,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-checkbox-control-surface',
       doc: "Control checkbox's background color.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
       states: ['checked', 'hover', 'focus', 'active', 'disabled'],
     },
     {

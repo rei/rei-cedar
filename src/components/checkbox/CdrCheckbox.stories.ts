@@ -2,6 +2,21 @@ import type { Meta, StoryObj } from '@storybook/vue3';
 import { ref } from 'vue';
 import CdrCheckbox from './CdrCheckbox.vue';
 import { checkboxModifierOptions, primarySecondaryOptions } from '../../types/componentOptions';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { checkboxLayoutRows } from './CdrCheckbox.design';
+
+// Design panel wiring. The generated hook rows carry the unchecked and checked
+// fallbacks; the layout rows are the hand-authored contract defaults.
+const designPanel = () =>
+  designParameters('checkbox', {
+    label: 'CdrCheckbox',
+    // CSS-module classes are hashed (`cdr-checkbox_0-0-0`); match the stable
+    // prefix so the override lands on the component element itself.
+    selector: '[class^="cdr-checkbox_"], [class*=" cdr-checkbox_"]',
+    extraRows: checkboxLayoutRows,
+  });
+
+const checkboxSizeOptions = ['small', 'medium', 'large'] as const;
 
 const meta: Meta<typeof CdrCheckbox> = {
   title: 'Components/Checkbox',
@@ -15,6 +30,23 @@ const meta: Meta<typeof CdrCheckbox> = {
     modifier: '',
   },
   argTypes: {
+    size: {
+      control: 'select',
+      options: checkboxSizeOptions,
+      description: 'Sets the checkbox size',
+      table: {
+        type: { summary: checkboxSizeOptions.join(' | ') },
+        defaultValue: { summary: 'medium' },
+      },
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Disables the checkbox',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
     background: {
       control: 'select',
       options: primarySecondaryOptions,
@@ -41,6 +73,9 @@ const meta: Meta<typeof CdrCheckbox> = {
         defaultValue: { summary: 'false' },
       },
     },
+  },
+  parameters: {
+    design: designPanel(),
   },
 };
 

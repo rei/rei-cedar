@@ -89,3 +89,24 @@ test("Variant stories start the panel on that variant's own values", async ({ pa
     .filter({ has: page.locator('td', { hasText: /^--cdr-button-text-hover$/ }) });
   await expect(textHoverRow.locator('select')).toHaveValue('var(--cdr-action-text-neutral-bold)');
 });
+
+test('Checkbox panel lists the flat API and starts on the v9 rest surface', async ({ page }) => {
+  await openStory(page, 'components-checkbox--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+
+  const surfaceRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-checkbox-control-surface$/ }) });
+  await expect(surfaceRow.locator('select')).toHaveValue('var(--cdr-control-surface-natural-faint)');
+
+  await surfaceRow.locator('select').selectOption('var(--cdr-control-surface-neutral-subtle)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-checkbox-control-surface: var(--cdr-control-surface-neutral-subtle)');
+});
