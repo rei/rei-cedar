@@ -30,6 +30,7 @@
 
   .cdr-label-wrapper__figure {
     @include vars.cdr-form-figure-checkbox-base-mixin;
+    border-radius: var(--cdr-checkbox-figure-radius);
   }
 
   /* Checked

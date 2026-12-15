@@ -19,8 +19,8 @@ export interface CdrDesignRow {
 export const checkboxLayoutRows: CdrDesignRow[] = [
   {
     name: '--cdr-checkbox-figure-radius',
-    defaultValue: 'var(--cdr-radius-soft)',
-    note: 'Border radius of the checkbox figure.',
+    defaultValue: 'var(--cdr-radius-softer)',
+    note: 'Border radius of the checkbox figure and its indeterminate mark.',
     options: [
       'var(--cdr-radius-sharp)',
       'var(--cdr-radius-softest)',

@@ -37,7 +37,7 @@ describe('CdrCheckbox token contract', () => {
   });
 
   it('captures the checkbox-owned figure and icon layout values', () => {
-    expect(contract.defaults['figure-radius']).toEqual({ kind: 'token', name: 'cdr-radius-soft' });
+    expect(contract.defaults['figure-radius']).toEqual({ kind: 'token', name: 'cdr-radius-softer' });
     expect(contract.defaults['svg-width']).toEqual({ kind: 'literal', value: '1.6rem' });
     expect(contract.defaults['indeterminate-width']).toEqual({ kind: 'literal', value: '8px' });
   });

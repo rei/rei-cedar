@@ -30,7 +30,7 @@ const contract: ComponentTokenContract = {
   defaultVariant: 'default',
 
   defaults: {
-    'figure-radius': token('cdr-radius-soft'),
+    'figure-radius': token('cdr-radius-softer'),
     'svg-box-right': literal('2.8rem'),
     'svg-box-top': literal('2rem'),
     'svg-top': literal('-1.7rem'),
