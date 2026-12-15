@@ -77,6 +77,20 @@ const contract: ComponentTokenContract = {
         icon: 'neutral',
       },
     },
+    label: {
+      identity: 'neutral',
+      element: 'label',
+      rest: { text: 'neutral-prominent' },
+      disabled: { text: 'neutral-subtle' },
+    },
+    container: {
+      identity: 'neutral',
+      element: 'container',
+      rest: { surface: 'natural-faint' },
+      hover: { surface: 'neutral-subtle' },
+      'focus-visible': { surface: 'neutral-subtle', border: 'neutral-intense' },
+      active: { surface: 'neutral' },
+    },
   },
 };
 

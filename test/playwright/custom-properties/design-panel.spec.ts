@@ -109,4 +109,16 @@ test('Checkbox panel lists the flat API and starts on the v9 rest surface', asyn
       frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
     )
     .toContain('--cdr-checkbox-control-surface: var(--cdr-control-surface-neutral-subtle)');
+
+  // The label and container hooks are part of the same flat API.
+  for (const name of [
+    '--cdr-checkbox-label-text',
+    '--cdr-checkbox-container-surface-hover',
+    '--cdr-checkbox-container-border-focus',
+    '--cdr-checkbox-figure-radius',
+  ]) {
+    await expect(
+      table.locator('tbody tr td', { hasText: new RegExp(`^${name}$`) }),
+    ).toHaveCount(1);
+  }
 });

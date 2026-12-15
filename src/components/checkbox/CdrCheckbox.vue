@@ -73,7 +73,7 @@ const props = defineProps({
   modifier: {
     type: String,
     default: '',
-    validator: (value: string) => propValidator(value, ['', 'hide-figure']),
+    validator: (value: string) => propValidator(value, ['', 'compact', 'hide-figure']),
   },
   /** @ignore */
   modelValue: {

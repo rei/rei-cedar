@@ -4,15 +4,79 @@
 @use './vars/CdrCheckbox.vars' as vars;
 @use '../../labelWrapper/styles/CdrLabelWrapper.module';
 
+@mixin row-metrics($breakpoint: '') {
+  .cdr-label-wrapper {
+    &--small#{$breakpoint} {
+      --cdr-checkbox-row-line: 1.8rem;
+      --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-small};
+      --cdr-checkbox-row-svg-adjust-y: -0.2rem;
+      --cdr-checkbox-row-svg-adjust-x: 0rem;
+    }
+
+    &--medium#{$breakpoint} {
+      --cdr-checkbox-row-line: 2.2rem;
+      --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-medium};
+      --cdr-checkbox-row-svg-adjust-y: 0rem;
+      --cdr-checkbox-row-svg-adjust-x: 0rem;
+    }
+
+    &--large#{$breakpoint} {
+      --cdr-checkbox-row-line: 2.2rem;
+      --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-large};
+      --cdr-checkbox-row-svg-adjust-y: -0.2rem;
+      --cdr-checkbox-row-svg-adjust-x: 0rem;
+    }
+
+    &--compact.cdr-label-wrapper--small#{$breakpoint},
+    &--compact.cdr-label-wrapper--medium#{$breakpoint},
+    &--compact.cdr-label-wrapper--large#{$breakpoint} {
+      --cdr-checkbox-row-padding: #{tokens.$cdr-space-quarter-x};
+    }
+  }
+}
+
 .cdr-checkbox {
   @each $key, $value in maps.$checkbox-defaults {
     --cdr-checkbox-#{$key}: #{$value};
   }
 
+  .cdr-label-wrapper {
+    --cdr-checkbox-row-padding: #{tokens.$cdr-space-half-x};
+
+    padding-top: var(--cdr-checkbox-row-padding);
+    padding-right: #{tokens.$cdr-space-half-x};
+    padding-bottom: var(--cdr-checkbox-row-padding);
+  }
+
+  .cdr-label-wrapper > .cdr-label-wrapper__figure {
+    top: calc(
+      var(--cdr-checkbox-row-padding) + (var(--cdr-checkbox-row-line) - var(--cdr-checkbox-row-figure)) /
+        2
+    );
+  }
+
+  @include row-metrics;
+
+  @include tokens.cdr-xs-mq-only {
+    @include row-metrics(\@xs);
+  }
+
+  @include tokens.cdr-sm-mq-only {
+    @include row-metrics(\@sm);
+  }
+
+  @include tokens.cdr-md-mq-only {
+    @include row-metrics(\@md);
+  }
+
+  @include tokens.cdr-lg-mq-only {
+    @include row-metrics(\@lg);
+  }
+
   &__svg-box {
     position: relative;
-    right: var(--cdr-checkbox-svg-box-right);
-    top: var(--cdr-checkbox-svg-box-top);
+    right: calc(var(--cdr-checkbox-svg-box-right) - var(--cdr-checkbox-row-svg-adjust-x, 0rem));
+    top: calc(var(--cdr-checkbox-svg-box-top) + var(--cdr-checkbox-row-svg-adjust-y, 0rem));
 
     svg {
       fill: transparent;
@@ -33,35 +97,29 @@
     border-radius: var(--cdr-checkbox-figure-radius);
   }
 
-  /* Checked
+  /* Checked + Indeterminate
   ========== */
-  &__input:checked {
+  &__input:checked,
+  &__input[indeterminate] {
     ~ .cdr-label-wrapper__figure {
       @include vars.cdr-form-figure-checkbox-checked-mixin;
     }
-
-    ~ .cdr-checkbox__svg-box {
-      svg {
-        fill: map.get(maps.$checkbox-colors, checked, fill);
-      }
-    }
   }
 
-  // cdr-checkbox__svg-box
-  &__input[indeterminate] ~ .cdr-label-wrapper__figure {
-    box-shadow: inset 0 0 0 1px map.get(maps.$checkbox-colors, checked, border);
+  &__input:checked ~ .cdr-checkbox__svg-box svg {
+    fill: map.get(maps.$checkbox-colors, checked, fill);
+  }
 
-    &::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: var(--cdr-checkbox-indeterminate-width);
-      height: var(--cdr-checkbox-indeterminate-height);
-      background-color: map.get(maps.$checkbox-colors, checked, background);
-      border-radius: var(--cdr-checkbox-figure-radius);
-    }
+  &__input[indeterminate] ~ .cdr-label-wrapper__figure::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--cdr-checkbox-indeterminate-width);
+    height: var(--cdr-checkbox-indeterminate-height);
+    background-color: map.get(maps.$checkbox-colors, checked, fill);
+    border-radius: var(--cdr-checkbox-figure-radius);
   }
 
   &:hover {
@@ -70,9 +128,10 @@
     }
 
     .cdr-checkbox__input {
-      /* Hover + Checked
+      /* Hover + Checked / Indeterminate
       ========== */
-      &:checked ~ .cdr-label-wrapper__figure {
+      &:checked ~ .cdr-label-wrapper__figure,
+      &[indeterminate] ~ .cdr-label-wrapper__figure {
         @include vars.cdr-form-figure-checkbox-checked-hover-mixin;
       }
 
@@ -80,14 +139,8 @@
         fill: map.get(maps.$checkbox-colors, checked, fill-hover);
       }
 
-      /* Hover + Indeterminate
-      ========== */
-      &[indeterminate] ~ .cdr-label-wrapper__figure {
-        box-shadow: inset 0 0 0 2px map.get(maps.$checkbox-colors, checked, border-hover);
-
-        &::after {
-          background-color: map.get(maps.$checkbox-colors, checked, fill-hover);
-        }
+      &[indeterminate] ~ .cdr-label-wrapper__figure::after {
+        background-color: map.get(maps.$checkbox-colors, checked, fill-hover);
       }
     }
   }
@@ -105,12 +158,21 @@
       }
     }
 
-    /* Disabled + Checked
+    /* Disabled + Checked / Indeterminate
     ========== */
-    &:checked {
+    &:checked,
+    &[indeterminate] {
       ~ .cdr-label-wrapper__figure {
         @include vars.cdr-form-figure-checkbox-checked-disabled-mixin;
       }
+    }
+
+    &:checked ~ .cdr-checkbox__svg-box svg {
+      fill: map.get(maps.$checkbox-colors, checked, fill-disabled) !important;
+    }
+
+    &[indeterminate] ~ .cdr-label-wrapper__figure::after {
+      background-color: map.get(maps.$checkbox-colors, checked, fill-disabled) !important;
     }
 
     /* Disabled + Active
@@ -122,25 +184,14 @@
         }
       }
     }
-
-    /* Disabled + Indeterminate
-    ========== */
-    &[indeterminate] {
-      ~ .cdr-label-wrapper__figure {
-        box-shadow: inset 0 0 0 1px map.get(maps.$checkbox-colors, default, border-disabled) !important;
-
-        &::after {
-          background-color: map.get(maps.$checkbox-colors, default, background-disabled) !important;
-        }
-      }
-    }
   }
 
   /* Active
   ========== */
   &:active {
     .cdr-label-wrapper__figure,
-    .cdr-checkbox__input:checked ~ .cdr-label-wrapper__figure {
+    .cdr-checkbox__input:checked ~ .cdr-label-wrapper__figure,
+    .cdr-checkbox__input[indeterminate] ~ .cdr-label-wrapper__figure {
       @include vars.cdr-form-figure-checkbox-active-mixin;
     }
 
@@ -151,7 +202,11 @@
     }
 
     .cdr-checkbox__input[indeterminate] ~ .cdr-label-wrapper__figure::after {
-      content: none;
+      background-color: map.get(maps.$checkbox-colors, checked, fill-active);
+    }
+
+    .cdr-checkbox__input[indeterminate] ~ .cdr-checkbox__svg-box svg {
+      fill: transparent;
     }
   }
 
@@ -161,7 +216,62 @@
     @include vars.cdr-form-figure-checkbox-focus-mixin;
   }
 
-  &__input:focus:checked ~ .cdr-label-wrapper__figure {
+  &__input:focus:checked ~ .cdr-label-wrapper__figure,
+  &__input:focus[indeterminate] ~ .cdr-label-wrapper__figure {
     @include vars.cdr-form-figure-checkbox-checked-focus-mixin;
+  }
+
+  /* Active (keyboard)
+  ========== */
+  &__input:not(:disabled):active {
+    ~ .cdr-label-wrapper__figure {
+      @include vars.cdr-form-figure-checkbox-active-mixin;
+    }
+
+    ~ .cdr-checkbox__svg-box svg {
+      fill: map.get(maps.$checkbox-colors, checked, fill-active);
+    }
+  }
+
+  &__input[indeterminate]:not(:disabled):active {
+    ~ .cdr-label-wrapper__figure::after {
+      background-color: map.get(maps.$checkbox-colors, checked, fill-active);
+    }
+
+    ~ .cdr-checkbox__svg-box svg {
+      fill: transparent;
+    }
+  }
+
+  /* Label + Container
+  ========== */
+  .cdr-label-wrapper {
+    color: map.get(maps.$checkbox-colors, label, text);
+    background-color: map.get(maps.$checkbox-colors, container, background);
+
+    &:hover {
+      background-color: map.get(maps.$checkbox-colors, container, background-hover);
+    }
+
+    &:focus-within {
+      background-color: map.get(maps.$checkbox-colors, container, background-focus-visible);
+      box-shadow: inset 0 0 0 2px map.get(maps.$checkbox-colors, container, border-focus-visible);
+    }
+
+    &:active,
+    &:has(.cdr-checkbox__input:active) {
+      background-color: map.get(maps.$checkbox-colors, container, background-active);
+    }
+
+    &--disabled {
+      color: map.get(maps.$checkbox-colors, label, text-disabled) !important;
+
+      &:hover,
+      &:focus-within,
+      &:active {
+        background-color: map.get(maps.$checkbox-colors, container, background) !important;
+        box-shadow: none;
+      }
+    }
   }
 }

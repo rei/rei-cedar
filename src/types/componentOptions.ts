@@ -137,7 +137,7 @@ export const surfacePaletteOptions = [
   'membership-vibrant',
 ] as const;
 export const primarySecondaryOptions = ['primary', 'secondary'] as const;
-export const checkboxModifierOptions = ['', 'hide-figure'] as const;
+export const checkboxModifierOptions = ['', 'compact', 'hide-figure'] as const;
 export const errorStateOptions = [false, true, 'error message'] as const;
 export const headingLevelOptions = [1, 2, 3, 4, 5, 6] as const;
 export const imageFitOptions = ['contain', 'cover', 'fill', 'none', 'scale-down'] as const;

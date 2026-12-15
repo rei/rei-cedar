@@ -21,6 +21,10 @@
     z-index: -1;
   }
 
+  &--compact {
+    --cdr-label-wrapper-compact: true;
+  }
+
   &--primary {
     @include vars.cdr-label-wrapper-primary-mixin;
   }

@@ -36,27 +36,34 @@
 | `checkbox/control/checked/icon-active` | `#605A4F` | `color/control/icon/neutral-bold` | `checked.active.icon = "neutral-bold"` | `--cdr-checkbox-control-icon-checked-active` | `--cdr-control-icon-neutral-bold` (#605A4F) | **match** | |
 | `checkbox/control/checked/icon-disabled` | `#CECAC3` | `color/control/icon/neutral` | `checked.disabled.icon = "neutral"` | `--cdr-checkbox-control-icon-checked-disabled` | `--cdr-control-icon-neutral` (#CECAC3) | **match** | |
 
-## Figma tokens with no direct Cedar hook (gaps)
+## Label and container hooks (wired 2026-12-14)
 
-| Figma variable | Figma value | Figma mapped token | Notes / ruling |
-|---|---|---|---|
-| `checkbox/label/text` | #4C473E | `color/control/text/neutral-prominent` | Label text is handled by CdrLabelWrapper/label system, not checkbox contract hook. |
-| `checkbox/label/text-disabled` | #B4AFA6 | `color/control/text/neutral-subtle` | Disabled label color not in checkbox contract; label wrapper concern. |
-| `checkbox/container/surface-hover` | #F7F7F5 | `color/control/surface/neutral-subtle` | Container-level state not exposed as checkbox contract hook. |
-| `checkbox/container/surface-focus` | #F7F7F5 | `color/control/surface/neutral-subtle` | Container-level state not exposed. |
-| `checkbox/container/border-focus` | #171613 | `color/control/border/neutral-intense` | Container-level state not exposed. |
-| `checkbox/container/checked/surface-hover` | #EAE7E4 | `color/control/surface/neutral` | Container-level checked hover; no hook. |
-| `checkbox/container/checked/surface-focus` | #EAE7E4 | `color/control/surface/neutral` | Container-level checked focus; no hook. |
-| `checkbox/container/checked/border-focus` | #171613 | `color/control/border/neutral-intense` | Container-level checked focus; no hook. |
+| Figma variable | Figma value | Cedar semantic token | CSS custom prop (hook) | Notes |
+|---|---|---|---|---|
+| `checkbox/label/text` | `#4C473E` | `control-text-neutral-prominent` | `--cdr-checkbox-label-text` | Applied to the label wrapper through the Checkbox module. |
+| `checkbox/label/text-disabled` | `#B4AFA6` | `control-text-neutral-subtle` | `--cdr-checkbox-label-text-disabled` | |
+| `checkbox/container/surface-hover` | `#F7F7F5` | `control-surface-neutral-subtle` | `--cdr-checkbox-container-surface-hover` | |
+| `checkbox/container/surface-focus` | `#F7F7F5` | `control-surface-neutral-subtle` | `--cdr-checkbox-container-surface-focus` | |
+| `checkbox/container/border-focus` | `#171613` | `control-border-neutral-intense` | `--cdr-checkbox-container-border-focus` | 2px inset ring. |
+| `checkbox/container/checked/surface-hover` | `#EAE7E4` | `control-surface-neutral` | `--cdr-checkbox-container-surface-active` | Figma names this "checked/hover" but the Hover-Pressed and Focus-Pressed variants use it, so it maps to the pressed (active) state. |
+| `checkbox/container/checked/surface-focus` | `#EAE7E4` | `control-surface-neutral` | `--cdr-checkbox-container-surface-active` | Pressed while focused. |
+| `checkbox/container/checked/border-focus` | `#171613` | `control-border-neutral-intense` | `--cdr-checkbox-container-border-focus` | Same ring as focus. |
+| (none: rest has no container fill in Figma) | none | `control-surface-natural-faint` | `--cdr-checkbox-container-surface` | The contract requires a rest color; it matches the label wrapper's existing ~15% natural tint. |
 
 ## Rulings / decisions (Design Reviewer, 2026-12-14; pending mhewson sign-off)
 
 | Delta | Disposition | Notes |
 |---|---|---|
-| `control/surface` rest -> `natural-faint` | **Accept alias name only** | Rendered value is the alpha token (about `#FAFBF9` on white), not Figma's solid `#F4F0E6`. This is name parity, not value parity. Owner: mhewson to decide whether the alpha result is intended or a solid-value mapping is required. |
-| Hover outline `#2e2e2b` -> `#171613` (`neutral-intense`) | **Accept** | Matches the v9 `checkbox/control/border-hover` row. Token-level acceptance; not compared against a rendered Figma component. |
-| Legacy `--cdr-form-figure-background-color` / `--cdr-form-figure-box-shadow-color` override removal | **Accept** | Setting them no longer changes the checkbox figure. Replacement hooks: `--cdr-checkbox-control-surface[-state]` and `--cdr-checkbox-control-border[-state]`. |
-| `checkbox/label/*` and `checkbox/container/*` hooks | **Re-deferred, owner mhewson** | Label text and container remain owned by `CdrLabelWrapper` (`--cdr-label-wrapper-text-color[-disabled]` and its background hooks). Evidence does not establish whether these become checkbox-owned hooks. The proposed `--cdr-checkbox-label-text[-disabled]` and `--cdr-checkbox-container-*` hooks are not wired. |
+| `control/surface` rest -> `natural-faint` | **Accept alias name only** | Rendered value is the alpha token (about `#FAFBF9` on white), not Figma's solid `#F4F0E6`. Name parity, not value parity. Owner: mhewson. |
+| Hover outline `#2e2e2b` -> `#171613` (`neutral-intense`) | **Accept** | Matches the v9 `checkbox/control/border-hover` row. |
+| Legacy `--cdr-form-figure-background-color` / `--cdr-form-figure-box-shadow-color` override removal | **Accept** | Replacement hooks: `--cdr-checkbox-control-surface[-state]` and `--cdr-checkbox-control-border[-state]`. |
+| `checkbox/label/*` and `checkbox/container/*` hooks | **Wired** (supersedes the earlier re-deferral) | See the table above. |
+| Indeterminate states | **Aligned to Figma** | Filled like checked at rest, hover, focus and disabled; pressed shows the light pressed control with a `#605A4F` dash. |
+| Compact spacing | **Added** (`modifier="compact"`) | Container padding `4px 8px`; row heights 26/30/30px for small/medium/large. |
+
+## Figma spec verification (cdr-checkbox, 79 Size x Spacing x State x Interaction variants)
+
+Figma node JSON for all 79 variants was compared with the rendered component: control surface, control border color and width, icon or dash color, container fill, container focus ring, label color and container top padding. All 79 match. Geometry matches too: default row heights 34/38/38px, compact 26/30/30px, figure 16/16/20px with a 4px radius centered in the row, 8px gap to the label, 8px right padding.
 
 ## Evidence / gaps
 

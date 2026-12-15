@@ -152,6 +152,25 @@ export const Sizes: Story = {
   }),
 };
 
+export const Compact: Story = {
+  render: () => ({
+    components: { CdrCheckbox },
+    setup() {
+      const small = ref(true);
+      const medium = ref(true);
+      const large = ref(true);
+      return { small, medium, large };
+    },
+    template: `
+      <div class="story-spacing story-spacing--vertical">
+        <CdrCheckbox size="small" modifier="compact" v-model="small">Small compact checkbox</CdrCheckbox>
+        <CdrCheckbox size="medium" modifier="compact" v-model="medium">Medium compact checkbox</CdrCheckbox>
+        <CdrCheckbox size="large" modifier="compact" v-model="large">Large compact checkbox</CdrCheckbox>
+      </div>
+    `,
+  }),
+};
+
 export const CheckboxGroup: Story = {
   render: () => ({
     components: { CdrCheckbox },
