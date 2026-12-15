@@ -383,8 +383,9 @@
   }
 
   &[aria-disabled='true']:focus-visible {
+    // Neutral/secondary-style focus ring (not brand primary) per design.
     box-shadow:
-      inset 0 0 0 3px map.get($colors, border-focus-visible),
+      inset 0 0 0 3px var(--cdr-button-border-focus, var(--cdr-action-border-neutral-bold)),
       var(--cdr-button-elevation-focus-visible);
   }
 }
