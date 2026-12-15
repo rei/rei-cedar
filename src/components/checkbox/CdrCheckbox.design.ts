@@ -32,13 +32,13 @@ export const checkboxLayoutRows: CdrDesignRow[] = [
   {
     name: '--cdr-checkbox-svg-width',
     defaultValue: '1.6rem',
-    note: 'Width of the check mark.',
+    note: 'Width of the check mark. Defaults to the figure size (1.6rem small and medium, 2rem large); the mark stays centered.',
     options: ['1.2rem', '1.4rem', '1.6rem', '1.8rem'],
   },
   {
     name: '--cdr-checkbox-svg-height',
     defaultValue: '1.6rem',
-    note: 'Height of the check mark.',
+    note: 'Height of the check mark. Defaults to the figure size (1.6rem small and medium, 2rem large); the mark stays centered.',
     options: ['1.2rem', '1.4rem', '1.6rem', '1.8rem'],
   },
   {

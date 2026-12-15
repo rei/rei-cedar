@@ -38,8 +38,16 @@ type Story = StoryObj<typeof CdrCheckbox>;
 
 const baseDefaults: VarRow[] = [
   ...checkboxLayoutRows,
-  { name: '--cdr-checkbox-svg-box-right', defaultValue: '2.8rem' },
-  { name: '--cdr-checkbox-svg-box-top', defaultValue: '2rem' },
+  {
+    name: '--cdr-checkbox-svg-top',
+    defaultValue: '0rem',
+    note: 'Vertical offset from the centered check mark.',
+  },
+  {
+    name: '--cdr-checkbox-svg-left',
+    defaultValue: '0rem',
+    note: 'Horizontal offset from the centered check mark.',
+  },
 ];
 
 export const Reference: Story = {

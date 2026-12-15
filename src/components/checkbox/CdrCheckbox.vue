@@ -73,8 +73,10 @@ const props = defineProps({
   modifier: {
     type: String,
     default: '',
-    validator: (value: string) => propValidator(value, ['', 'compact', 'hide-figure']),
+    validator: (value: string) => propValidator(value, ['', 'hide-figure']),
   },
+  /** Reduces the vertical padding of the row. Can be combined with any modifier. */
+  compact: Boolean,
   /** @ignore */
   modelValue: {
     type: [String, Number, Boolean, Object, Array, Symbol, Function],
@@ -128,6 +130,7 @@ const checkboxModel = computed({
     :class="style[baseClass]"
     :size="size"
     :modifier="modifier"
+    :compact="compact"
     :label-class="labelClass"
     :content-class="contentClass"
     :background="background"

@@ -31,12 +31,8 @@ const contract: ComponentTokenContract = {
 
   defaults: {
     'figure-radius': token('cdr-radius-softer'),
-    'svg-box-right': literal('2.8rem'),
-    'svg-box-top': literal('2rem'),
-    'svg-top': literal('-1.7rem'),
-    'svg-left': literal('0.35rem'),
-    'svg-width': literal('1.6rem'),
-    'svg-height': literal('1.6rem'),
+    'svg-top': literal('0rem'),
+    'svg-left': literal('0rem'),
     'indeterminate-width': literal('8px'),
     'indeterminate-height': literal('2px'),
   },

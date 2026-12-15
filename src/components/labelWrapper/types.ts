@@ -12,6 +12,8 @@ export type CdrLabelWrapperProps = {
   background?: PrimarySecondary;
   /** Sets the disabled state */
   disabled?: boolean;
+  /** Reduces the vertical padding of the row */
+  compact?: boolean;
   /** Sets a modifier class */
   modifier?: string;
   /** Sets the size, supports responsive values */

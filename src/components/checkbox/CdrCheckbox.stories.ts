@@ -27,6 +27,7 @@ const meta: Meta<typeof CdrCheckbox> = {
     background: 'primary',
     disabled: false,
     indeterminate: false,
+    compact: false,
     modifier: '',
   },
   argTypes: {
@@ -63,6 +64,14 @@ const meta: Meta<typeof CdrCheckbox> = {
       table: {
         type: { summary: checkboxModifierOptions.map((option) => option || '""').join(' | ') },
         defaultValue: { summary: '' },
+      },
+    },
+    compact: {
+      control: 'boolean',
+      description: 'Reduces the vertical padding of the row',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
       },
     },
     indeterminate: {
@@ -163,9 +172,9 @@ export const Compact: Story = {
     },
     template: `
       <div class="story-spacing story-spacing--vertical">
-        <CdrCheckbox size="small" modifier="compact" v-model="small">Small compact checkbox</CdrCheckbox>
-        <CdrCheckbox size="medium" modifier="compact" v-model="medium">Medium compact checkbox</CdrCheckbox>
-        <CdrCheckbox size="large" modifier="compact" v-model="large">Large compact checkbox</CdrCheckbox>
+        <CdrCheckbox size="small" compact v-model="small">Small compact checkbox</CdrCheckbox>
+        <CdrCheckbox size="medium" compact v-model="medium">Medium compact checkbox</CdrCheckbox>
+        <CdrCheckbox size="large" compact v-model="large">Large compact checkbox</CdrCheckbox>
       </div>
     `,
   }),

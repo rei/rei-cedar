@@ -12,12 +12,8 @@
 
 $checkbox-defaults: (
   figure-radius: tokens.$cdr-radius-softer,
-  svg-box-right: 2.8rem,
-  svg-box-top: 2rem,
-  svg-top: -1.7rem,
-  svg-left: 0.35rem,
-  svg-width: 1.6rem,
-  svg-height: 1.6rem,
+  svg-top: 0rem,
+  svg-left: 0rem,
   indeterminate-width: 8px,
   indeterminate-height: 2px,
 );

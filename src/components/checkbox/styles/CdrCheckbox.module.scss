@@ -9,22 +9,16 @@
     &--small#{$breakpoint} {
       --cdr-checkbox-row-line: 1.8rem;
       --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-small};
-      --cdr-checkbox-row-svg-adjust-y: -0.2rem;
-      --cdr-checkbox-row-svg-adjust-x: 0rem;
     }
 
     &--medium#{$breakpoint} {
       --cdr-checkbox-row-line: 2.2rem;
       --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-medium};
-      --cdr-checkbox-row-svg-adjust-y: 0rem;
-      --cdr-checkbox-row-svg-adjust-x: 0rem;
     }
 
     &--large#{$breakpoint} {
       --cdr-checkbox-row-line: 2.2rem;
       --cdr-checkbox-row-figure: #{tokens.$cdr-form-figure-size-large};
-      --cdr-checkbox-row-svg-adjust-y: -0.2rem;
-      --cdr-checkbox-row-svg-adjust-x: 0rem;
     }
 
     &--compact.cdr-label-wrapper--small#{$breakpoint},
@@ -46,13 +40,41 @@
     padding-top: var(--cdr-checkbox-row-padding);
     padding-right: #{tokens.$cdr-space-half-x};
     padding-bottom: var(--cdr-checkbox-row-padding);
+    color: map.get(maps.$checkbox-colors, label, text);
+    background-color: map.get(maps.$checkbox-colors, container, background);
+
+    &:hover {
+      background-color: map.get(maps.$checkbox-colors, container, background-hover);
+    }
+
+    &:focus-within {
+      background-color: map.get(maps.$checkbox-colors, container, background-focus-visible);
+      box-shadow: inset 0 0 0 2px map.get(maps.$checkbox-colors, container, border-focus-visible);
+    }
+
+    &:active,
+    &:has(.cdr-checkbox__input:active) {
+      background-color: map.get(maps.$checkbox-colors, container, background-active);
+    }
+
+    &--disabled {
+      color: map.get(maps.$checkbox-colors, label, text-disabled) !important;
+
+      &:hover,
+      &:focus-within,
+      &:active {
+        background-color: map.get(maps.$checkbox-colors, container, background) !important;
+        box-shadow: none;
+      }
+    }
   }
 
   .cdr-label-wrapper > .cdr-label-wrapper__figure {
-    top: calc(
-      var(--cdr-checkbox-row-padding) + (var(--cdr-checkbox-row-line) - var(--cdr-checkbox-row-figure)) /
-        2
+    --cdr-checkbox-row-figure-gap: calc(
+      (var(--cdr-checkbox-row-line) - var(--cdr-checkbox-row-figure)) / 2
     );
+
+    top: calc(var(--cdr-checkbox-row-padding) + var(--cdr-checkbox-row-figure-gap));
   }
 
   @include row-metrics;
@@ -74,17 +96,27 @@
   }
 
   &__svg-box {
+    --cdr-checkbox-row-svg-width: var(--cdr-checkbox-svg-width, var(--cdr-checkbox-row-figure));
+    --cdr-checkbox-row-svg-height: var(--cdr-checkbox-svg-height, var(--cdr-checkbox-row-figure));
+    --cdr-checkbox-row-svg-gap: calc(
+      (var(--cdr-checkbox-row-line) - var(--cdr-checkbox-row-svg-height)) / 2
+    );
+    --cdr-checkbox-row-svg-span: calc(
+      (var(--cdr-checkbox-row-figure) + var(--cdr-checkbox-row-svg-width)) / 2
+    );
+
     position: relative;
-    right: calc(var(--cdr-checkbox-svg-box-right) - var(--cdr-checkbox-row-svg-adjust-x, 0rem));
-    top: calc(var(--cdr-checkbox-svg-box-top) + var(--cdr-checkbox-row-svg-adjust-y, 0rem));
 
     svg {
       fill: transparent;
       position: absolute;
-      top: var(--cdr-checkbox-svg-top);
-      left: var(--cdr-checkbox-svg-left);
-      width: var(--cdr-checkbox-svg-width);
-      height: var(--cdr-checkbox-svg-height);
+      top: calc(var(--cdr-checkbox-row-svg-gap) + var(--cdr-checkbox-svg-top));
+      left: calc(
+        var(--cdr-checkbox-svg-left) -
+          #{tokens.$cdr-space-half-x} - var(--cdr-checkbox-row-svg-span)
+      );
+      width: var(--cdr-checkbox-row-svg-width);
+      height: var(--cdr-checkbox-row-svg-height);
       z-index: 1;
     }
   }
@@ -94,6 +126,7 @@
 
   .cdr-label-wrapper__figure {
     @include vars.cdr-form-figure-checkbox-base-mixin;
+
     border-radius: var(--cdr-checkbox-figure-radius);
   }
 
@@ -240,38 +273,6 @@
 
     ~ .cdr-checkbox__svg-box svg {
       fill: transparent;
-    }
-  }
-
-  /* Label + Container
-  ========== */
-  .cdr-label-wrapper {
-    color: map.get(maps.$checkbox-colors, label, text);
-    background-color: map.get(maps.$checkbox-colors, container, background);
-
-    &:hover {
-      background-color: map.get(maps.$checkbox-colors, container, background-hover);
-    }
-
-    &:focus-within {
-      background-color: map.get(maps.$checkbox-colors, container, background-focus-visible);
-      box-shadow: inset 0 0 0 2px map.get(maps.$checkbox-colors, container, border-focus-visible);
-    }
-
-    &:active,
-    &:has(.cdr-checkbox__input:active) {
-      background-color: map.get(maps.$checkbox-colors, container, background-active);
-    }
-
-    &--disabled {
-      color: map.get(maps.$checkbox-colors, label, text-disabled) !important;
-
-      &:hover,
-      &:focus-within,
-      &:active {
-        background-color: map.get(maps.$checkbox-colors, container, background) !important;
-        box-shadow: none;
-      }
     }
   }
 }
