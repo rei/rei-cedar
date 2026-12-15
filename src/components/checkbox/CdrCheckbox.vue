@@ -95,21 +95,18 @@ const emits = defineEmits({
 /**
  * Custom directive to manage indeterminate state on checkbox input
  */
+const syncIndeterminate = (el: HTMLElement, value: unknown) => {
+  (el as HTMLInputElement).indeterminate = !!value;
+  if (value) {
+    el.setAttribute('indeterminate', String(value));
+    return;
+  }
+  el.removeAttribute('indeterminate');
+};
+
 const vIndeterminate: Directive<HTMLElement> = {
-  mounted(el, binding) {
-    if (binding.value) {
-      el.setAttribute('indeterminate', binding.value);
-      return;
-    }
-    el.removeAttribute('indeterminate');
-  },
-  updated(el, binding) {
-    if (binding.value) {
-      el.setAttribute('indeterminate', binding.value);
-      return;
-    }
-    el.removeAttribute('indeterminate');
-  },
+  mounted: (el, binding) => syncIndeterminate(el, binding.value),
+  updated: (el, binding) => syncIndeterminate(el, binding.value),
 };
 
 const style: Record<string, string> = useCssModule();

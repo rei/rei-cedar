@@ -71,14 +71,14 @@ This section lists Figma variable paths that need to change, be added, or be def
 
 ### Checkbox
 
-The new Figma export already uses the element names `control`, `label`, and `container`. The `control` tokens match the Cedar contract; the `label` and `container` tokens still need to be wired into the Cedar checkbox contract.
+The new Figma export already uses the element names `control`, `label`, and `container`. The `control` tokens match the Cedar contract. Label and container ownership is re-deferred to mhewson; the proposed checkbox-specific hooks are not wired (see `docs/figma/mapping/checkbox.md`).
 
 | Current Figma path                                                                                   | Proposed Figma path                                           | Cedar custom property target                                                                                     | Status                           |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `checkbox/control/{surface,border,icon}/{unchecked-rest, active, checked-rest, checked-active, ...}` | `checkbox.control.{surface,border,icon}[-checked][-state]`    | `--cdr-checkbox-control-{property}[-checked][-state]`                                                            | Migrated                         |
-| `checkbox/container/{surface,border}/{hover, focus, hover-pressed, focus-pressed}`                   | `checkbox.container.{surface,border}[-checked]-{hover,focus}` | `--cdr-checkbox-container-{property}[-checked][-state]` (proposed; currently `CdrLabelWrapper` background hooks) | Figma: Migrated / Cedar: Pending |
-| `checkbox.label.text`                                                                                | `checkbox.label.text`                                         | `--cdr-checkbox-label-text` (proposed; currently `--cdr-label-wrapper-text-color`)                               | Figma: Migrated / Cedar: Pending |
-| `checkbox.label.text-disabled`                                                                       | `checkbox.label.text-disabled`                                | `--cdr-checkbox-label-text-disabled` (proposed; currently `--cdr-label-wrapper-text-color-disabled`)             | Figma: Migrated / Cedar: Pending |
+| `checkbox/control/{surface,border,icon}/{unchecked-rest, active, checked-rest, checked-active, ...}` | `checkbox.control.{surface,border,icon}[-checked][-state]`    | `--cdr-checkbox-control-{property}[-checked][-state]`                                                            | Migrated (rest surface aligned to natural-faint; alpha vs Figma solid, see docs/figma/mapping/checkbox.md) |
+| `checkbox/container/{surface,border}/{hover, focus, hover-pressed, focus-pressed}`                   | `checkbox.container.{surface,border}[-checked]-{hover,focus}` | `--cdr-checkbox-container-{property}[-checked][-state]` (proposed; currently `CdrLabelWrapper` background hooks) | Figma: Migrated / Cedar: Re-deferred (owner mhewson, 2026-12-14; see docs/figma/mapping/checkbox.md) |
+| `checkbox.label.text`                                                                                | `checkbox.label.text`                                         | `--cdr-checkbox-label-text` (proposed; currently `--cdr-label-wrapper-text-color`)                               | Figma: Migrated / Cedar: Re-deferred (owner mhewson, 2026-12-14; see docs/figma/mapping/checkbox.md) |
+| `checkbox.label.text-disabled`                                                                       | `checkbox.label.text-disabled`                                | `--cdr-checkbox-label-text-disabled` (proposed; currently `--cdr-label-wrapper-text-color-disabled`)             | Figma: Migrated / Cedar: Re-deferred (owner mhewson, 2026-12-14; see docs/figma/mapping/checkbox.md) |
 
 > In the rendered component, `control` is the visible checkbox figure (`cdr-label-wrapper__figure`), `label` is the label text/content, and `container` is the outer `cdr-label-wrapper__container`.
 
@@ -168,15 +168,15 @@ All `switch.*` renames are now migrated. `surface` lives at the component root (
 
 ## Cedar updates needed
 
-These are the Cedar contract/style changes required to match the now-correct Figma names.
+These are the Cedar contract/style changes identified to match the now-correct Figma names, with their current status. Checkbox label/container hook ownership is re-deferred to mhewson and no Checkbox change is queued.
 
 ### Checkbox
 
 | Current Cedar hook / contract                                                            | Proposed Cedar hook / contract                                                                                                                               | Files to update                                                                                                                                                                | Status  |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| `CdrCheckbox.tokens.ts` emits only `control` hooks                                       | Add `label` and `container` element variants; emit `--cdr-checkbox-label-text`, `--cdr-checkbox-label-text-disabled`, and `--cdr-checkbox-container-*` hooks | `src/components/checkbox/CdrCheckbox.tokens.ts`, `src/components/checkbox/styles/CdrCheckbox.module.scss`, `src/components/checkbox/CdrCheckbox.vue`, generated maps/hooks     | Pending |
-| Label text color currently owned by `CdrLabelWrapper` (`--cdr-label-wrapper-text-color`) | Proxy label text through `--cdr-checkbox-label-text` / `--cdr-checkbox-label-text-disabled` so the public hook name does not leak `label-wrapper`            | `src/components/labelWrapper/styles/vars/CdrLabelWrapper.vars.scss` or `src/components/checkbox/styles/CdrCheckbox.module.scss`                                                | Pending |
-| Container (outer `cdr-label-wrapper__container`) surfaces/borders not exposed            | Add `--cdr-checkbox-container-*` hooks and apply to the outer container; can proxy existing `CdrLabelWrapper` background hooks during migration              | `src/components/checkbox/CdrCheckbox.tokens.ts`, `src/components/checkbox/styles/CdrCheckbox.module.scss`, `src/components/labelWrapper/styles/vars/CdrLabelWrapper.vars.scss` | Pending |
+| `CdrCheckbox.tokens.ts` emits only `control` hooks                                       | Add `label` and `container` element variants; emit `--cdr-checkbox-label-text`, `--cdr-checkbox-label-text-disabled`, and `--cdr-checkbox-container-*` hooks | `src/components/checkbox/CdrCheckbox.tokens.ts`, `src/components/checkbox/styles/CdrCheckbox.module.scss`, `src/components/checkbox/CdrCheckbox.vue`, generated maps/hooks     | Re-deferred to mhewson (2026-12-14); no change queued, see `docs/figma/mapping/checkbox.md` |
+| Label text color currently owned by `CdrLabelWrapper` (`--cdr-label-wrapper-text-color`) | Proxy label text through `--cdr-checkbox-label-text` / `--cdr-checkbox-label-text-disabled` so the public hook name does not leak `label-wrapper`            | `src/components/labelWrapper/styles/vars/CdrLabelWrapper.vars.scss` or `src/components/checkbox/styles/CdrCheckbox.module.scss`                                                | Re-deferred to mhewson (2026-12-14); no change queued, see `docs/figma/mapping/checkbox.md` |
+| Container (outer `cdr-label-wrapper__container`) surfaces/borders not exposed            | Add `--cdr-checkbox-container-*` hooks and apply to the outer container; can proxy existing `CdrLabelWrapper` background hooks during migration              | `src/components/checkbox/CdrCheckbox.tokens.ts`, `src/components/checkbox/styles/CdrCheckbox.module.scss`, `src/components/labelWrapper/styles/vars/CdrLabelWrapper.vars.scss` | Re-deferred to mhewson (2026-12-14); no change queued, see `docs/figma/mapping/checkbox.md` |
 
 ### Radio
 
@@ -225,7 +225,7 @@ These are the Cedar contract/style changes required to match the now-correct Fig
 
 When implementing the rename in code, update the full chain:
 
-1. `src/components/*/Cdr*.tokens.ts` contract scope/variant naming where needed (internal contract can stay organized, but emitted hook names must follow public rules). Extend the `CdrCheckbox` contract to emit `label` and `container` hooks matching the new Figma element names; those hooks can proxy to `CdrLabelWrapper` text/background hooks until label-wrapper is migrated.
+1. `src/components/*/Cdr*.tokens.ts` contract scope/variant naming where needed (internal contract can stay organized, but emitted hook names must follow public rules). Checkbox label/container hook ownership is re-deferred to mhewson; no checkbox contract or generated-hook change is queued (see `docs/figma/mapping/checkbox.md`).
 2. `build/component-tokens/naming.ts` `hookVar()`/`hookScope()` to emit `--cdr-{component}-{element}-{property}[-{state}]` (no `color` infix, no default-scope leakage, checked-before-interaction ordering as decided).
 3. `build/generate-component-maps.ts` and generated outputs: hooks SCSS, maps, CSS, docs.
 4. Component SCSS/TS consuming old hook names.
@@ -236,8 +236,8 @@ When implementing the rename in code, update the full chain:
 
 - Confirm Figma `select` component export; `surface-selection` is not select.
 - Confirm whether any missing Figma focus/active states need distinct values or should inherit hover/default in CSS.
-- Resolve label/container naming: remove `label-wrapper` from public checkbox/radio hook names (`--cdr-checkbox-label-*`, `--cdr-radio-label-*`) and expose `checkbox.container` hooks (`--cdr-checkbox-container-*`). Input label/validation/trigger/icon-action tokens remain deferred (`input.helper-text` is now aligned).
-- Apply checkbox `control`/`label`/`container` naming to the Cedar token contract and generated hooks.
+- Resolve label/container naming for radio (`--cdr-radio-label-*`). Checkbox label/container hook ownership is re-deferred to mhewson; no checkbox contract or generated-hook change is queued (see `docs/figma/mapping/checkbox.md`). Input label/validation/trigger/icon-action tokens remain deferred (`input.helper-text` is now aligned).
+- Apply checkbox `control` naming to the Cedar token contract and generated hooks (done).
 - Remove `input.border-selected` from component variables (it currently duplicates `input.border-active`, #4C473E).
 - `input.helper-text` Figma rename is done; verify no remaining `input.help-text` references.
 - Confirm whether `error` / `feedback` variants should be flattened to root or remain a distinct scoped variant.

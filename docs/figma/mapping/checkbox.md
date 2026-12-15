@@ -49,10 +49,14 @@
 | `checkbox/container/checked/surface-focus` | #EAE7E4 | `color/control/surface/neutral` | Container-level checked focus; no hook. |
 | `checkbox/container/checked/border-focus` | #171613 | `color/control/border/neutral-intense` | Container-level checked focus; no hook. |
 
-## Rulings / decisions (proposed)
+## Rulings / decisions (Design Reviewer, 2026-12-14; pending mhewson sign-off)
 
-- `control/surface` rest aligned to Figma alias `natural-faint` (mhewson, 2026-12-14). All other control tokens already matched v9.
-- Open: installed natural-faint is alpha (`#f4f0e626`) vs exported solid `#F4F0E6`; design to confirm intent.
+| Delta | Disposition | Notes |
+|---|---|---|
+| `control/surface` rest -> `natural-faint` | **Accept alias name only** | Rendered value is the alpha token (about `#FAFBF9` on white), not Figma's solid `#F4F0E6`. This is name parity, not value parity. Owner: mhewson to decide whether the alpha result is intended or a solid-value mapping is required. |
+| Hover outline `#2e2e2b` -> `#171613` (`neutral-intense`) | **Accept** | Matches the v9 `checkbox/control/border-hover` row. Token-level acceptance; not compared against a rendered Figma component. |
+| Legacy `--cdr-form-figure-background-color` / `--cdr-form-figure-box-shadow-color` override removal | **Accept** | Setting them no longer changes the checkbox figure. Replacement hooks: `--cdr-checkbox-control-surface[-state]` and `--cdr-checkbox-control-border[-state]`. |
+| `checkbox/label/*` and `checkbox/container/*` hooks | **Re-deferred, owner mhewson** | Label text and container remain owned by `CdrLabelWrapper` (`--cdr-label-wrapper-text-color[-disabled]` and its background hooks). Evidence does not establish whether these become checkbox-owned hooks. The proposed `--cdr-checkbox-label-text[-disabled]` and `--cdr-checkbox-container-*` hooks are not wired. |
 
 ## Evidence / gaps
 
