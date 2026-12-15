@@ -56,5 +56,5 @@
 
 ## Evidence / gaps
 
-- Pre/post captures in `docs/figma/captures/checkbox/` (pre captures predate the rest-surface change; post captures need refresh).
+- Pre/post captures in `docs/figma/captures/checkbox/` (pre = v9 baseline at 1280x800; post = rest-surface change at 375/768/1280/1920, incl. Custom properties Reference page).
 - Dark mode not validated (web-light only).
