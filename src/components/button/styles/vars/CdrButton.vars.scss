@@ -48,7 +48,8 @@
     text-decoration: none;
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     cursor: not-allowed;
   }
 }
@@ -87,8 +88,8 @@
     var(--cdr-color-text-button-primary, #{tokens.$cdr-color-text-button-primary})
   );
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled], [aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Primary button's text color when hovered or focused
     color: var(
       --cdr-button-primary-text-color-interaction,
@@ -123,7 +124,7 @@
       tokens.$cdr-prominence-raised;
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     //ITEM_DOC: Primary button's text color when active
     color: var(
       --cdr-button-primary-text-color-active,
@@ -165,7 +166,8 @@
         );
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     //ITEM_DOC: Primary button's background color when disabled
     background-color: var(
       --cdr-button-primary-background-color-disabled,
@@ -203,6 +205,19 @@
       )
     );
   }
+
+  &[aria-disabled='true']:focus-visible {
+    box-shadow:
+      inset 0 0 0 3px
+        var(
+          --cdr-button-secondary-box-shadow-color-interaction,
+          var(
+            --cdr-color-border-button-secondary-hover,
+            #{tokens.$cdr-color-border-button-secondary-hover}
+          )
+        ),
+      #{tokens.$cdr-prominence-raised};
+  }
 }
 
 @mixin cdr-button-secondary-mixin() {
@@ -237,8 +252,8 @@
     var(--cdr-color-icon-default, #{tokens.$cdr-color-icon-default})
   );
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled], [aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Secondary button's text color when hovered or focused
     color: var(
       --cdr-button-secondary-text-color-interaction,
@@ -273,7 +288,7 @@
       tokens.$cdr-prominence-raised;
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     //ITEM_DOC: Secondary button's text color when active
     color: var(
       --cdr-button-secondary-text-color-active,
@@ -321,7 +336,8 @@
         );
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     //ITEM_DOC: Secondary button's background color when disabled
     background-color: var(
       --cdr-button-secondary-background-color-disabled,
@@ -359,6 +375,19 @@
       )
     );
   }
+
+  &[aria-disabled='true']:focus-visible {
+    box-shadow:
+      inset 0 0 0 3px
+        var(
+          --cdr-button-secondary-box-shadow-color-interaction,
+          var(
+            --cdr-color-border-button-secondary-hover,
+            #{tokens.$cdr-color-border-button-secondary-hover}
+          )
+        ),
+      #{tokens.$cdr-prominence-raised};
+  }
 }
 
 @mixin cdr-button-dark-mixin() {
@@ -387,8 +416,8 @@
     var(--cdr-color-text-button-dark, #{tokens.$cdr-color-text-button-dark})
   );
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled], [aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Dark button's text color when hovered or focused
     color: var(
       --cdr-button-dark-text-color-interaction,
@@ -420,7 +449,7 @@
       tokens.$cdr-prominence-raised;
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     //ITEM_DOC: Dark button's text color when active
     color: var(
       --cdr-button-dark-text-color-active,
@@ -459,7 +488,8 @@
         );
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     //ITEM_DOC: Dark button's background color when disabled
     background-color: var(
       --cdr-button-dark-background-color-disabled,
@@ -491,6 +521,19 @@
       var(--cdr-color-text-button-dark-disabled, #{tokens.$cdr-color-text-button-dark-disabled})
     );
   }
+
+  &[aria-disabled='true']:focus-visible {
+    box-shadow:
+      inset 0 0 0 3px
+        var(
+          --cdr-button-secondary-box-shadow-color-interaction,
+          var(
+            --cdr-color-border-button-secondary-hover,
+            #{tokens.$cdr-color-border-button-secondary-hover}
+          )
+        ),
+      #{tokens.$cdr-prominence-raised};
+  }
 }
 
 @mixin cdr-button-sale-mixin() {
@@ -519,8 +562,8 @@
     var(--cdr-color-text-button-sale, #{tokens.$cdr-color-text-button-sale})
   );
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled], [aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Sale button's text color when hovered or focused
     color: var(
       --cdr-button-sale-text-color-interaction,
@@ -552,7 +595,7 @@
       tokens.$cdr-prominence-raised;
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     //ITEM_DOC: Sale button's text color when active
     color: var(
       --cdr-button-sale-text-color-active,
@@ -591,7 +634,8 @@
         );
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     //ITEM_DOC: Sale button's background color when disabled
     background-color: var(
       --cdr-button-sale-background-color-disabled,
@@ -623,6 +667,19 @@
       var(--cdr-color-text-button-sale-disabled, #{tokens.$cdr-color-text-button-sale-disabled})
     );
   }
+
+  &[aria-disabled='true']:focus-visible {
+    box-shadow:
+      inset 0 0 0 3px
+        var(
+          --cdr-button-secondary-box-shadow-color-interaction,
+          var(
+            --cdr-color-border-button-secondary-hover,
+            #{tokens.$cdr-color-border-button-secondary-hover}
+          )
+        ),
+      #{tokens.$cdr-prominence-raised};
+  }
 }
 
 @mixin cdr-button-link-mixin() {
@@ -640,8 +697,8 @@
   background-color: transparent;
   text-decoration: underline;
 
-  &:active,
-  &:focus {
+  &:active:not([aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Link variant of cdr-button's text color when active or focused
     color: var(
       --cdr-button-link-text-color-active,
@@ -649,7 +706,7 @@
     );
   }
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Link variant of cdr-button's text color when hovered
     color: var(
       --cdr-button-link-text-color-hover,
@@ -871,7 +928,7 @@
     var(--cdr-color-icon-default, #{tokens.$cdr-color-icon-default})
   );
 
-  &:hover {
+  &:hover:not([disabled], [aria-disabled='true']) {
     background: none;
     box-shadow: none;
     border: none;
@@ -883,21 +940,20 @@
     );
   }
 
-  &:active,
-  &:focus {
+  &:focus:not([disabled], [aria-disabled='true']) {
     background: none;
     outline: none;
     border: none;
     box-shadow: none;
 
-    //ITEM_DOC: Fill color of an icon-only cdr-button when active or focused
+    //ITEM_DOC: Fill color of an icon-only cdr-button when focused
     fill: var(
       --cdr-button-icon-only-icon-fill-active,
       var(--cdr-color-icon-default, #{tokens.$cdr-color-icon-default})
     );
 
     svg {
-      //ITEM_DOC: Box shadow of the svg in an icon-only cdr-button when active or focused
+      //ITEM_DOC: Box shadow of the svg in an icon-only cdr-button when focused
       box-shadow: inset 0 0 0 1px
         var(
           --cdr-button-icon-only-icon-svg-box-shadow,
@@ -909,7 +965,33 @@
     }
   }
 
-  &[disabled] {
+  &:active:not([aria-disabled='true']) {
+    background: none;
+    outline: none;
+    border: none;
+    box-shadow: none;
+
+    //ITEM_DOC: Fill color of an icon-only cdr-button when active
+    fill: var(
+      --cdr-button-icon-only-icon-fill-active,
+      var(--cdr-color-icon-default, #{tokens.$cdr-color-icon-default})
+    );
+
+    svg {
+      //ITEM_DOC: Box shadow of the svg in an icon-only cdr-button when active
+      box-shadow: inset 0 0 0 1px
+        var(
+          --cdr-button-icon-only-icon-svg-box-shadow,
+          var(
+            --cdr-color-border-button-secondary-active,
+            #{tokens.$cdr-color-border-button-secondary-active}
+          )
+        );
+    }
+  }
+
+  &[disabled],
+  &[aria-disabled='true'] {
     background: transparent;
     box-shadow: none;
     border: none;
@@ -950,8 +1032,8 @@
       )
     );
 
-  &:hover,
-  &:focus {
+  &:hover:not([disabled], [aria-disabled='true']),
+  &:focus:not([disabled], [aria-disabled='true']) {
     //ITEM_DOC: Fill color of a cdr-button with background during interaction
     fill: var(
       --cdr-button-with-background-icon-fill-interaction,
@@ -984,7 +1066,7 @@
     }
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     //ITEM_DOC: Text color of an active cdr-button with background
     color: var(
       --cdr-button-with-background-color-active,
@@ -1036,7 +1118,8 @@
     }
   }
 
-  &[disabled] {
+  &[disabled],
+  &[aria-disabled='true'] {
     //ITEM_DOC: Background color of a disabled cdr-button with background
     background-color: var(
       --cdr-button-with-background-background-color-disabled,
