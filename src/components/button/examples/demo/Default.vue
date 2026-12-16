@@ -17,6 +17,7 @@
         :full-width="button.fullWidth"
         :type="button.type"
         :disabled="button.disabled"
+        :aria-disabled="button.ariaDisabled ? 'true' : undefined"
         @click="clickCount++"
       >
         {{ button.label }}
@@ -106,6 +107,19 @@ export default {
               label: 'Small',
               disabled: true,
               size: 'small',
+              fullWidth: false,
+            },
+          ],
+        },
+        {
+          title: 'Aria-disabled (focusable, programmatically inert)',
+          backstop: 'cdr-button--aria-disabled',
+          buttons: [
+            {
+              label: 'Added to compare',
+              disabled: false,
+              ariaDisabled: true,
+              size: 'medium',
               fullWidth: false,
             },
           ],
