@@ -53,6 +53,20 @@
   }
 }
 
+@mixin cdr-button-forced-colors-mixin() {
+  @media (forced-colors: active) {
+    &[aria-disabled='true'] {
+      color: graytext;
+      fill: graytext;
+    }
+
+    &[aria-disabled='true']:focus-visible {
+      outline: 2px solid canvastext;
+      outline-offset: 2px;
+    }
+  }
+}
+
 @mixin cdr-button-base-icon-mixin() {
   align-self: center;
   fill: inherit;

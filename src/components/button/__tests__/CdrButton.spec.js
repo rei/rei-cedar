@@ -19,6 +19,15 @@ describe('CdrButton', () => {
       wrapper = shallowMount(CdrButton);
     });
 
+    it('supports aria-disabled as a focusable disabled state', async () => {
+      wrapper = mount(CdrButton, {
+        attrs: { 'aria-disabled': 'true' },
+        slots: { default: 'Added to compare' },
+      });
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+    });
+
     describe('default component with no configuration', () => {
       it('renders correctly', () => {
         expect(wrapper.element).toMatchSnapshot();
