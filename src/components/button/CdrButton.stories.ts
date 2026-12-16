@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import CdrButton from './CdrButton.vue';
 import IconXLg from '../icon/comps/x-lg.vue';
 import IconPlusLg from '../icon/comps/plus-lg.vue';
@@ -127,6 +127,12 @@ const meta: Meta<typeof CdrButton & { icon: IconControlName; 'icon-left': IconCo
   },
   parameters: {
     design: designPanel(),
+    docs: {
+      description: {
+        component:
+          'Use the native `disabled` attribute when a button should leave the tab order. When a disabled-looking button must stay focusable, for example so a screen reader user can find it and hear why it is unavailable, set `aria-disabled="true"` instead. CdrButton then shows the disabled colors, suppresses hover and active styles, and keeps a neutral focus ring. `aria-disabled` does not block clicks, so your click handler must ignore them. See the Aria disabled focusable story.',
+      },
+    },
   },
 };
 
@@ -270,18 +276,40 @@ export const AsAnchor: Story = {
 };
 
 export const AriaDisabledFocusable: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Focusable buttons that look and read as disabled. Tab to one to see the focus ring; hover and press it to confirm it stays inert. Because `aria-disabled` does not stop the click event, the handler checks the attribute and ignores the click.',
+      },
+    },
+  },
   render: () => ({
     components: { CdrButton },
+    setup() {
+      const handled = ref(0);
+      const ignored = ref(0);
+      const onClick = (event: Event) => {
+        if ((event.currentTarget as HTMLElement).getAttribute('aria-disabled') === 'true') {
+          ignored.value += 1;
+          return;
+        }
+        handled.value += 1;
+      };
+      return { handled, ignored, onClick };
+    },
     template: `
       <div class="story-spacing story-spacing--vertical">
         <p>Focusable but programmatically inert (consumer prevents action). Use for states like "Added to Compare".</p>
         <div class="story-spacing">
-          <CdrButton modifier="secondary" aria-disabled="true">Added to compare</CdrButton>
-          <CdrButton modifier="primary" aria-disabled="true">Added to compare</CdrButton>
-          <CdrButton modifier="dark" aria-disabled="true">Added to compare</CdrButton>
-          <CdrButton modifier="sale" aria-disabled="true">Added to compare</CdrButton>
-          <CdrButton modifier="link" aria-disabled="true">Added to compare</CdrButton>
+          <CdrButton modifier="secondary" aria-disabled="true" @click="onClick">Added to compare</CdrButton>
+          <CdrButton modifier="primary" aria-disabled="true" @click="onClick">Added to compare</CdrButton>
+          <CdrButton modifier="dark" aria-disabled="true" @click="onClick">Added to compare</CdrButton>
+          <CdrButton modifier="sale" aria-disabled="true" @click="onClick">Added to compare</CdrButton>
+          <CdrButton modifier="link" aria-disabled="true" @click="onClick">Added to compare</CdrButton>
+          <CdrButton modifier="primary" @click="onClick">Enabled</CdrButton>
         </div>
+        <p>Clicks handled: {{ handled }}. Clicks ignored: {{ ignored }}.</p>
       </div>
     `,
   }),
