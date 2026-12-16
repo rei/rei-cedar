@@ -48,7 +48,8 @@ $prominence-03:
     }
 
     &::after {
-      background-color: #e8e0ce;
+      // Figma v9: controls/scroll/surface = #EEE7D8 (color/control/surface/natural)
+      background-color: #eee7d8;
     }
 
     &[data-orientation='horizontal'] {
@@ -139,7 +140,8 @@ $prominence-03:
 
     &::after {
       content: '';
-      background: #454441;
+      // Figma v9: controls/scroll/icon = #605A4F (color/control/icon/neutral-bold)
+      background: #605a4f;
       border-radius: $cdr-radius-round;
     }
   }
