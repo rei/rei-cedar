@@ -1,6 +1,8 @@
 export type FrontMatter = {
   default?: boolean;
   status?: string;
+  version?: string;
+  date?: string;
 };
 
 export type ParsedMarkdown = {
@@ -64,6 +66,16 @@ export function parseFrontMatter(markdownSource: string): ParsedMarkdown {
 
     if (key === 'status' && typeof value === 'string') {
       frontMatter.status = value;
+      continue;
+    }
+
+    if (key === 'version' && typeof value === 'string') {
+      frontMatter.version = value;
+      continue;
+    }
+
+    if (key === 'date' && typeof value === 'string') {
+      frontMatter.date = value;
     }
   }
 
