@@ -86,6 +86,8 @@
     @include vars.cdr-button-full-width-mixin;
   }
 
+  @include vars.cdr-button-forced-colors-mixin;
+
   /* Breakpoint variants
 
   /* @xs
