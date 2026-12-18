@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/vue3';
+import type { ArgTypes, Meta, StoryObj } from '@storybook/vue3';
 import { nextTick, ref } from 'vue';
 import CdrChip from './CdrChip.vue';
 import CdrChipGroup from './CdrChipGroup.vue';
@@ -44,6 +44,52 @@ const WHEN = {
 };
 
 const describe = (story: string) => ({ docs: { description: { story } } });
+
+// ─── Playground: Controls ───────────────────────────────────────────────────
+
+type PlaygroundArgs = {
+  label: string;
+  disabled: boolean;
+  selected: boolean;
+  icon: 'none' | 'left' | 'right';
+};
+
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { label: 'Chip label', disabled: false, selected: false, icon: 'none' },
+  argTypes: {
+    label: { control: 'text', description: 'Default slot content.' },
+    disabled: { control: 'boolean', description: 'Native `disabled` attribute on the button.' },
+    selected: {
+      control: 'boolean',
+      description:
+        'Not a prop: the parent sets `aria-pressed="true"` (or `aria-checked="true"` with a role) to show a chip as selected. CdrChip holds no selection state.',
+    },
+    icon: {
+      control: 'inline-radio',
+      options: ['none', 'left', 'right'],
+      description:
+        'Not a prop: the `icon-left` or `icon-right` slot. Use one icon per chip: left only for toggle chips, right (X) only for filter chips. CdrChip does not validate this, so the control offers one at a time.',
+    },
+  },
+  render: (args) => ({
+    components: { CdrChip, IconHeartStroke, IconXLg },
+    setup: () => ({ args }),
+    template: `
+      <CdrChip :disabled="args.disabled" :aria-pressed="args.selected ? 'true' : 'false'">
+        <template v-if="args.icon === 'left'" #icon-left>
+          <IconHeartStroke inherit-color size="small" />
+        </template>
+        {{ args.label }}
+        <template v-if="args.icon === 'right'" #icon-right>
+          <IconXLg inherit-color size="small" />
+        </template>
+      </CdrChip>
+    `,
+  }),
+  parameters: describe(
+    'Use Controls to try label, disabled, selected and icon. These map to the button attribute, `aria-pressed` and the icon slots, not to component props (CdrChip has none). The other stories show each real pattern.',
+  ),
+};
 
 // ─── Default chips: no icons, perform an action ─────────────────────────────
 
@@ -276,10 +322,23 @@ export const DisabledFilterChip: Story = {
   ),
 };
 
+type GroupArgs = { label: string; hideLabel: boolean };
+
+const groupArgTypes: Partial<ArgTypes<GroupArgs>> = {
+  label: { control: 'text', description: 'CdrChipGroup `label` prop: describes the group.' },
+  hideLabel: {
+    control: 'boolean',
+    description:
+      'CdrChipGroup `hideLabel` prop: hides the label visually but keeps it for screen readers. The choice type is not a prop: it comes from `role="radio"` or `role="checkbox"` and `aria-checked` on each chip.',
+  },
+};
+
 // ─── Single choice (radio) ──────────────────────────────────────────────────
 
-export const ChipGroupRadio: Story = {
-  render: () => ({
+export const ChipGroupRadio: StoryObj<GroupArgs> = {
+  args: { label: 'Pick one month', hideLabel: true },
+  argTypes: groupArgTypes,
+  render: (args) => ({
     components: { CdrChipGroup, CdrChip },
     setup() {
       const months = ['January', 'February', 'March', 'April', 'May', 'June'];
@@ -287,11 +346,11 @@ export const ChipGroupRadio: Story = {
       const selectMonth = (month: string) => {
         selectedMonth.value = month;
       };
-      return { months, selectedMonth, selectMonth };
+      return { args, months, selectedMonth, selectMonth };
     },
     template: `
       <div>
-        <CdrChipGroup label="Pick one month">
+        <CdrChipGroup :label="args.label" :hide-label="args.hideLabel">
           <CdrChip
             v-for="(month, i) in months"
             :key="month"
@@ -313,8 +372,10 @@ export const ChipGroupRadio: Story = {
 
 // ─── Multiple choice (checkbox) ─────────────────────────────────────────────
 
-export const ChipGroupCheckbox: Story = {
-  render: () => ({
+export const ChipGroupCheckbox: StoryObj<GroupArgs> = {
+  args: { label: 'Pick as many months as you like', hideLabel: true },
+  argTypes: groupArgTypes,
+  render: (args) => ({
     components: { CdrChipGroup, CdrChip },
     setup() {
       const months = ['January', 'February', 'March', 'April', 'May', 'June'];
@@ -327,11 +388,11 @@ export const ChipGroupCheckbox: Story = {
           selectedMonths.value.push(month);
         }
       };
-      return { months, selectedMonths, selectMonths };
+      return { args, months, selectedMonths, selectMonths };
     },
     template: `
       <div>
-        <CdrChipGroup label="Pick as many months as you like">
+        <CdrChipGroup :label="args.label" :hide-label="args.hideLabel">
           <CdrChip
             v-for="(month, i) in months"
             :key="month"
