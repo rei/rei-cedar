@@ -108,13 +108,12 @@
     position: relative;
 
     svg {
+      $svg-offset: calc(#{tokens.$cdr-space-half-x} + var(--cdr-checkbox-row-svg-span));
+
       fill: transparent;
       position: absolute;
       top: calc(var(--cdr-checkbox-row-svg-gap) + var(--cdr-checkbox-svg-top));
-      left: calc(
-        var(--cdr-checkbox-svg-left) -
-          #{tokens.$cdr-space-half-x} - var(--cdr-checkbox-row-svg-span)
-      );
+      left: calc(var(--cdr-checkbox-svg-left) - #{$svg-offset});
       width: var(--cdr-checkbox-row-svg-width);
       height: var(--cdr-checkbox-row-svg-height);
       z-index: 1;
