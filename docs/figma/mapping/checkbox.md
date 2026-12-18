@@ -59,11 +59,11 @@
 | Legacy `--cdr-form-figure-background-color` / `--cdr-form-figure-box-shadow-color` override removal | **Accept**                                     | Replacement hooks: `--cdr-checkbox-control-surface[-state]` and `--cdr-checkbox-control-border[-state]`.                                  |
 | `checkbox/label/*` and `checkbox/container/*` hooks                                                 | **Wired** (supersedes the earlier re-deferral) | See the table above.                                                                                                                      |
 | Indeterminate states                                                                                | **Aligned to Figma**                           | Filled like checked at rest, hover, focus and disabled; pressed shows the light pressed control with a `#605A4F` dash.                    |
-| Compact spacing                                                                                     | **Added** (`modifier="compact"`)               | Container padding `4px 8px`; row heights 26/30/30px for small/medium/large.                                                               |
+| Compact spacing                                                                                     | **Added** (`compact` boolean prop)             | Container padding `4px 8px`; row heights 26/30/30px for small/medium/large.                                                               |
 
 ## Figma spec verification (cdr-checkbox, 79 Size x Spacing x State x Interaction variants)
 
-Figma node JSON for all 79 variants was compared with the rendered component: control surface, control border color and width, icon or dash color, container fill, container focus ring, label color and container top padding. All 79 match. Geometry matches too: default row heights 34/38/38px, compact 26/30/30px, figure 16/16/20px with a 4px radius centered in the row, 8px gap to the label, 8px right padding.
+Figma node JSON for all 79 variants was compared with the rendered component: control surface, control border color and width, icon or dash color, container fill, container focus ring, label color and container top padding. All 79 match. Geometry matches too: default row heights 34/38/38px, compact 26/30/30px, figure 16/16/20px with a 4px radius centered in the row, 8px gap to the label, 8px right padding. The indeterminate dash matches Figma's `minus-lg` vector: 9.333x1.333px in the 16px figure and 11.667x1.667px in the 20px figure (7/12 x 1/12 of the figure), centered.
 
 ## Evidence / gaps
 

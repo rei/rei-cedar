@@ -57,6 +57,47 @@ for (const [size, compact, rowHeight, figure] of cases) {
   });
 }
 
+// Figma draws the indeterminate mark with the minus-lg icon: a 9.333x1.333px dash
+// in the 16px figure and 11.667x1.667px in the 20px figure (7/12 x 1/12 of the figure).
+for (const [size, width, height] of [
+  ['small', 9.333, 1.333],
+  ['medium', 9.333, 1.333],
+  ['large', 11.667, 1.667],
+] as const) {
+  test(`Checkbox ${size} indeterminate dash matches the Figma minus-lg geometry`, async ({
+    page,
+  }) => {
+    const story = 'components-checkbox--indeterminate';
+    await page.goto(`/iframe.html?id=${story}&viewMode=story`, { waitUntil: 'load' });
+    await page.locator('label').first().waitFor();
+    await page.evaluate(
+      ({ id, args }) =>
+        (window as any).__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+          storyId: id,
+          updatedArgs: args,
+        }),
+      { id: story, args: { size } },
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.querySelector('[class*="cdr-label-wrapper__figure"]')!.getBoundingClientRect()
+              .width,
+        ),
+      )
+      .toBe(size === 'large' ? 20 : 16);
+    const dash = await page.evaluate(() => {
+      const figure = document.querySelector('[class*="cdr-label-wrapper__figure"]')!;
+      const after = getComputedStyle(figure, '::after');
+      return { width: parseFloat(after.width), height: parseFloat(after.height) };
+    });
+    // Chromium snaps layout to 1/64px, so allow 0.05px.
+    expect(dash.width).toBeCloseTo(width, 1);
+    expect(dash.height).toBeCloseTo(height, 1);
+  });
+}
+
 for (const size of ['small', 'medium', 'large'] as const) {
   test(`Checkbox ${size} check mark stays centered when its size is overridden`, async ({
     page,
