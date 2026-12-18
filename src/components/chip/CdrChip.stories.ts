@@ -327,6 +327,38 @@ export const ChipGroupCheckbox: Story = {
   }),
 };
 
+export const Selected: Story = {
+  render: () => ({
+    components: { CdrChip, IconHeartFill },
+    template: `
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <CdrChip aria-pressed="true">Selected</CdrChip>
+        <CdrChip aria-pressed="true">
+          <template #icon-left>
+            <IconHeartFill inherit-color size="small" />
+          </template>
+          Selected with icon
+        </CdrChip>
+        <CdrChip aria-pressed="true">
+          <template #icon-right>
+            <IconXLg inherit-color size="small" />
+          </template>
+          Selected with icon
+        </CdrChip>
+        <CdrChip aria-pressed="true">Very Long Selected Chip Text Content</CdrChip>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A chip is selected when it carries aria-pressed="true" (or aria-checked="true"). Hover, focus with the keyboard, and press these chips to check each selected state against Figma.',
+      },
+    },
+  },
+};
+
 export const DisabledChip: Story = {
   render: () => ({
     components: { CdrChip },
@@ -355,7 +387,7 @@ export const MultipleChips: Story = {
     template: `
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <CdrChip>Hiking</CdrChip>
-        <CdrChip>Camping</CdrChip>
+        <CdrChip aria-pressed="true">Camping</CdrChip>
         <CdrChip>Backpacking</CdrChip>
         <CdrChip>Climbing</CdrChip>
         <CdrChip>
@@ -375,10 +407,10 @@ export const MultipleChipsLongText: Story = {
     template: `
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <CdrChip>Extended Hiking Activity</CdrChip>
-        <CdrChip>Camping Experience Weekend</CdrChip>
+        <CdrChip aria-pressed="true">Camping Experience Weekend</CdrChip>
         <CdrChip>Backpacking Adventure Trip</CdrChip>
         <CdrChip>Rock Climbing Course</CdrChip>
-        <CdrChip>
+        <CdrChip aria-pressed="true">
           <template #icon-left>
             <IconHeartStroke inherit-color size="small" />
           </template>

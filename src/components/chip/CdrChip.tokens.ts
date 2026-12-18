@@ -50,9 +50,9 @@ const contract: ComponentTokenContract = {
         icon: 'neutral-intense',
         border: { fullPath: 'border-neutral-prominent' },
       },
-      hover: { surface: 'neutral-subtle', border: 'neutral' },
+      hover: { surface: 'neutral-subtle', border: { fullPath: 'border-neutral-prominent' } },
       'focus-visible': { surface: { fullPath: 'surface-neutral-trace' }, border: 'neutral-bold' },
-      active: { surface: 'neutral', border: 'neutral-bold' },
+      active: { surface: 'neutral', border: { fullPath: 'border-neutral-prominent' } },
       disabled: {
         surface: { fullPath: 'surface-neutral-trace' },
         border: { fullPath: 'border-neutral' },
@@ -61,9 +61,9 @@ const contract: ComponentTokenContract = {
     },
     selected: {
       identity: 'neutral',
-      rest: { surface: 'natural-bold', border: 'neutral-bold' },
+      rest: { surface: 'neutral', border: 'neutral-bold' },
       hover: { surface: 'neutral', border: { fullPath: 'action-border-neutral-prominent' } },
-      'focus-visible': { surface: 'natural-bold', border: 'neutral-bold' },
+      'focus-visible': { surface: 'neutral', border: 'neutral-bold' },
       active: { surface: 'neutral', border: 'neutral-bold' },
     },
   },

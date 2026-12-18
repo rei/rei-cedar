@@ -650,7 +650,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-chip-border-hover',
       doc: "Chip's border color on hover.",
-      resolvesTo: 'var(--cdr-control-border-neutral)',
+      resolvesTo: 'var(--cdr-border-neutral-prominent)',
       states: [],
     },
     {
@@ -674,7 +674,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-chip-border-active',
       doc: "Chip's border color when active.",
-      resolvesTo: 'var(--cdr-control-border-neutral-bold)',
+      resolvesTo: 'var(--cdr-border-neutral-prominent)',
       states: [],
     },
     {
@@ -698,7 +698,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-chip-selected-surface',
       doc: "Selected chip's background color.",
-      resolvesTo: 'var(--cdr-control-surface-natural-bold)',
+      resolvesTo: 'var(--cdr-control-surface-neutral)',
       states: ['hover', 'focus', 'active'],
     },
     {
@@ -722,7 +722,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-chip-selected-surface-focus',
       doc: "Selected chip's background color on focus.",
-      resolvesTo: 'var(--cdr-control-surface-natural-bold)',
+      resolvesTo: 'var(--cdr-control-surface-neutral)',
       states: [],
     },
     {

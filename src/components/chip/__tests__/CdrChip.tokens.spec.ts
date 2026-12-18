@@ -26,7 +26,7 @@ describe('CdrChip token contract', () => {
 
   it('maps selected states for the aria-pressed variant', () => {
     expect(contract.variants.selected.rest).toEqual({
-      surface: 'natural-bold',
+      surface: 'neutral',
       border: 'neutral-bold',
     });
   });

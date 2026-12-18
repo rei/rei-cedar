@@ -37,7 +37,7 @@ $chip-colors: (
     // ITEM_DOC: Chip's background color on hover. Override with --cdr-chip-surface-hover.
     background-hover: var(--cdr-chip-surface-hover, var(--cdr-control-surface-neutral-subtle)),
     // ITEM_DOC: Chip's border color on hover. Override with --cdr-chip-border-hover.
-    border-hover: var(--cdr-chip-border-hover, var(--cdr-control-border-neutral)),
+    border-hover: var(--cdr-chip-border-hover, var(--cdr-border-neutral-prominent)),
     // ITEM_DOC: Chip's background color on focus. Override with --cdr-chip-surface-focus.
     background-focus-visible: var(--cdr-chip-surface-focus, var(--cdr-surface-neutral-trace)),
     // ITEM_DOC: Chip's border color on focus. Override with --cdr-chip-border-focus.
@@ -45,7 +45,7 @@ $chip-colors: (
     // ITEM_DOC: Chip's background color when active. Override with --cdr-chip-surface-active.
     background-active: var(--cdr-chip-surface-active, var(--cdr-control-surface-neutral)),
     // ITEM_DOC: Chip's border color when active. Override with --cdr-chip-border-active.
-    border-active: var(--cdr-chip-border-active, var(--cdr-control-border-neutral-bold)),
+    border-active: var(--cdr-chip-border-active, var(--cdr-border-neutral-prominent)),
     // ITEM_DOC: Chip's background color when disabled. Override with --cdr-chip-surface-disabled.
     background-disabled: var(--cdr-chip-surface-disabled, var(--cdr-surface-neutral-trace)),
     // ITEM_DOC: Chip's text color when disabled. Override with --cdr-chip-text-disabled.
@@ -55,7 +55,7 @@ $chip-colors: (
   ),
   selected: (
     // ITEM_DOC: Selected chip's background color. Override with --cdr-chip-selected-surface.
-    background: var(--cdr-chip-selected-surface, var(--cdr-control-surface-natural-bold)),
+    background: var(--cdr-chip-selected-surface, var(--cdr-control-surface-neutral)),
     // ITEM_DOC: Selected chip's border color. Override with --cdr-chip-selected-border.
     border: var(--cdr-chip-selected-border, var(--cdr-control-border-neutral-bold)),
     // ITEM_DOC: Selected chip's background color on hover. Override with --cdr-chip-selected-surface-hover.
@@ -65,7 +65,7 @@ $chip-colors: (
     // ITEM_DOC: Selected chip's background color on focus. Override with --cdr-chip-selected-surface-focus.
     background-focus-visible: var(
         --cdr-chip-selected-surface-focus,
-        var(--cdr-control-surface-natural-bold)
+        var(--cdr-control-surface-neutral)
       ),
     // ITEM_DOC: Selected chip's border color on focus. Override with --cdr-chip-selected-border-focus.
     border-focus-visible: var(

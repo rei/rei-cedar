@@ -25,7 +25,7 @@
   );
 
   // ITEM_DOC: Chip's border color on hover. Override with --cdr-chip-border-hover.
-  --cdr-chip-border-hover: var(--cdr-chip-border-hover, var(--cdr-control-border-neutral));
+  --cdr-chip-border-hover: var(--cdr-chip-border-hover, var(--cdr-border-neutral-prominent));
 
   // ITEM_DOC: Chip's background color on focus. Override with --cdr-chip-surface-focus.
   --cdr-chip-surface-focus: var(--cdr-chip-surface-focus, var(--cdr-surface-neutral-trace));
@@ -37,7 +37,7 @@
   --cdr-chip-surface-active: var(--cdr-chip-surface-active, var(--cdr-control-surface-neutral));
 
   // ITEM_DOC: Chip's border color when active. Override with --cdr-chip-border-active.
-  --cdr-chip-border-active: var(--cdr-chip-border-active, var(--cdr-control-border-neutral-bold));
+  --cdr-chip-border-active: var(--cdr-chip-border-active, var(--cdr-border-neutral-prominent));
 
   // ITEM_DOC: Chip's background color when disabled. Override with --cdr-chip-surface-disabled.
   --cdr-chip-surface-disabled: var(--cdr-chip-surface-disabled, var(--cdr-surface-neutral-trace));
@@ -49,10 +49,7 @@
   --cdr-chip-border-disabled: var(--cdr-chip-border-disabled, var(--cdr-border-neutral));
 
   // ITEM_DOC: Selected chip's background color. Override with --cdr-chip-selected-surface.
-  --cdr-chip-selected-surface: var(
-    --cdr-chip-selected-surface,
-    var(--cdr-control-surface-natural-bold)
-  );
+  --cdr-chip-selected-surface: var(--cdr-chip-selected-surface, var(--cdr-control-surface-neutral));
 
   // ITEM_DOC: Selected chip's border color. Override with --cdr-chip-selected-border.
   --cdr-chip-selected-border: var(
@@ -75,7 +72,7 @@
   // ITEM_DOC: Selected chip's background color on focus. Override with --cdr-chip-selected-surface-focus.
   --cdr-chip-selected-surface-focus: var(
     --cdr-chip-selected-surface-focus,
-    var(--cdr-control-surface-natural-bold)
+    var(--cdr-control-surface-neutral)
   );
 
   // ITEM_DOC: Selected chip's border color on focus. Override with --cdr-chip-selected-border-focus.

@@ -37,11 +37,29 @@
 
 - **Hooks published.** `CdrChip.tokens.ts` sets `hooks: true`; `CdrChip.hooks.scss` is generated and the stylesheet reads the generated flat names (`--cdr-chip-surface`, `-text`, `-border`, `-icon`, each with `-hover/-focus/-active/-disabled`, plus `--cdr-chip-selected-*`). The retired names (`--cdr-chip-background-color-*`, `--cdr-chip-box-shadow-color-*`, `--cdr-chip-text-color*`, `--cdr-chip-fill-color`) no longer apply; this is a breaking rename for consumers of those overrides and needs a release note.
 - **Naming (name differs, value matches).** Figma names chip tokens in the Selection namespace; Cedar's contract resolves them through Control (and Universal for white surface/outlines). Values are identical, so the namespace difference is kept deliberately. No silent normalization.
-- **Selected surface (value mismatch) — UNRESOLVED, design decision.** Figma `chip/surface-selected` is #EAE7E4; Cedar renders `--cdr-control-surface-natural-bold` (#DDD4BC). The value is deliberately left unchanged in this story (no visual change); the designer rules on it in the follow-up design-review story. Consumers can already reach the Figma value through `--cdr-chip-selected-surface`.
+- **Selected surface aligned to Figma.** `selected.*.surface` changed from `natural-bold` (#DDD4BC) to control `neutral` (#EAE7E4) for rest, hover, focus and active. This is a visible change for consumers (called out in the PR and design-review story).
+- **State behavior aligned to Figma** (measured in Storybook): unselected hover is a 1px border with an elevated shadow (was 2px); unselected pressed is the neutral surface with a 1px border and raised shadow (was 3px); selected rest is a 1px border (was 2px); selected hover is a 2px #746E63 border with an elevated shadow and no longer identical to rest. Focus rings now use `:focus-visible`, so a mouse click no longer leaves a selected chip with a 3px ring that hid the rest and hover states.
 - **Icon gaps.** Figma defines `icon-action-disabled`, `icon-selection` and `icon-selection-disabled`; Cedar's contract has one icon role, so no extra hooks were added (the icon inherits text color via `fill`). Recorded as gaps for design to confirm.
+
+## Figma gaps (for a Figma bug)
+
+- No **Selected + Disabled** variant (Unselected has Disabled; Selected has Rest, Hover, Focus, Pressed only).
+- No **Default / action chip** pattern. Cedar documents four chip types (Default, Stateful, Filter, Selection; `cedar-site-nuxt/content/components/chip/1.purpose.md`), and Default "performs a discrete action", but every Figma variant is Status=Unselected or Selected, and Unselected + Pressed uses the selected surface. Figma does not say how a chip that never stays selected presses.
+- Icon-only color tokens (`icon-action-disabled`, `icon-selection*`) have no Cedar hook (see above).
+
+## v17.1.0 comparison (measured in Storybook, selected chip)
+
+| State            | v17.1.0 (shipped)               | This branch                    | Figma                          |
+| ---------------- | ------------------------------- | ------------------------------ | ------------------------------ |
+| Selected rest    | #D5CFC3, 2px inset              | #EAE7E4, 1px #4C473E           | #EAE7E4, 1px #4C473E           |
+| Selected hover   | #EDEAE3, 2px #736E65, no shadow | #EAE7E4, 2px #746E63, elevated | #EAE7E4, 2px #746E63, elevated |
+| Selected pressed | #EDEAE3, 3px, raised            | #EAE7E4, 3px                   | #EAE7E4, 3px                   |
+| Unselected hover | 2px border                      | 1px border, elevated           | 1px border, elevated           |
+
+v17.1.0 predates the semantic colors, so its values are different hexes; its behavior (no ring left after a click) is what this branch restores. No `v17.0.1` tag or npm version exists.
 
 ## Evidence / gaps
 
-- Pre/post captures in `docs/figma/captures/chip/` are byte-identical (hooks are a pure rename; default values unchanged).
+- Pre/post captures in `docs/figma/captures/chip/`: post re-captured after the state alignment; `selected--1280x800.png` added.
 - Design tab: `CdrChip.design.ts` + `parameters.design` on the Chip stories; `design-panel.spec.ts` pins 26 rows (21 color hooks + 5 shape/typography).
 - Dark mode not validated (web-light only export).
