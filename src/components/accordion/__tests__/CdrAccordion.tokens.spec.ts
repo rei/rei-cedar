@@ -22,15 +22,22 @@ describe('CdrAccordion token contract', () => {
     expect(contract.variants.content.rest).toEqual({ text: 'neutral-prominent' });
   });
 
-  it('declares the same effective header colors for hover, focus-visible, and active', () => {
+  it('keeps label and content rest surfaces transparent so border-aligned widths never show', () => {
+    const transparent = { kind: 'literal', value: 'transparent' };
+    expect(contract.variants.header.extras?.surface).toEqual(transparent);
+    expect(contract.variants.content.extras?.surface).toEqual(transparent);
+  });
+
+  it('declares Figma-aligned header state colors (hover/focus/active use surface-active per design)', () => {
     const header = contract.variants.header;
-    expect(header.hover).toEqual({
-      surface: 'neutral-faint',
+    const activeSurface = {
+      surface: 'neutral-subtle', // Figma v9: accordion.label.surface-hover (renamed surface-active) = neutral-subtle
       text: 'neutral-prominent',
       icon: 'neutral-prominent',
-    });
-    expect(header['focus-visible']).toEqual(header.hover);
-    expect(header.active).toEqual(header.hover);
+    };
+    expect(header.hover).toEqual(activeSurface);
+    expect(header['focus-visible']).toEqual(activeSurface);
+    expect(header.active).toEqual(activeSurface);
     expect(header.disabled).toBeUndefined();
   });
 });

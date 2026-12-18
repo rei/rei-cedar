@@ -22,12 +22,12 @@ import type {
 } from './component-tokens/types';
 import {
   explicitSlots,
-  hookElement,
   hookProperty,
   hookStateModifier,
   hookVar,
   mapSlug,
   propKey,
+  scopeElement,
   slotVar,
 } from './component-tokens/naming';
 import { generateActionCSS } from './component-tokens/families/action';
@@ -177,7 +177,7 @@ function generateColorVariant(
   legacy: Record<string, string>,
 ): string {
   const lines: string[] = [];
-  const element = hookElement(variantName, variant, contract.defaultVariant);
+  const element = scopeElement(variantName, variant, contract);
   const stateModifier = hookStateModifier(variant);
   const useHooks = contract.hooks === true;
 
@@ -212,18 +212,22 @@ function generateColorVariant(
   }
 
   if (variant.extras) {
+    // Map props are never public under rootHooks: extras keep their values
+    // but lose their override hooks.
+    const hookExtras = useHooks && contract.rootHooks !== true;
+
     for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
-      const hook = hookVar(
-        contract.component,
-        element,
-        extraKey,
-        'rest',
-        contract.hookPrefix,
-        stateModifier,
-      );
       const legacyToken = legacy[`${variantName}/${extraKey}`];
 
-      if (extraValue && typeof extraValue === 'object' && useHooks) {
+      if (extraValue && typeof extraValue === 'object' && hookExtras) {
+        const hook = hookVar(
+          contract.component,
+          element,
+          extraKey,
+          'rest',
+          contract.hookPrefix,
+          stateModifier,
+        );
         const description = EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ');
         lines.push(docComment(variantName, contract.component, description, hook, element));
         lines.push(`    ${extraKey}: var(${hook}, ${colorValue(extraValue)}),`);
@@ -269,44 +273,81 @@ function generateHooksDoc(contract: ComponentTokenContract, sourcePath: string):
     lines.push(`  ${hook}: var(${hook}, ${semantic});`);
   };
 
-  for (const [variantName, variant] of Object.entries(contract.variants)) {
-    const element = hookElement(variantName, variant, contract.defaultVariant);
-    const stateModifier = hookStateModifier(variant);
+  if (contract.rootHooks) {
+    // Root-only surface: one row per root hook name. The exposed API is one
+    // name per role per state, so variant scopes that share a hook collapse
+    // into a single row; the default variant's entry documents the fallback.
+    // Extras are map props and never public — they emit no rows.
+    const variantOrder = [
+      ...(contract.defaultVariant ? [contract.defaultVariant] : []),
+      ...Object.keys(contract.variants).filter((name) => name !== contract.defaultVariant),
+    ];
+    const seen = new Set<string>();
 
-    for (const { state, role, value } of explicitSlots(variant)) {
-      const key = propKey(role, state);
-      if (legacy[`${variantName}/${key}`]) continue; // legacy bridge has no hook
-      const hook = hookVar(
-        contract.component,
-        element,
-        hookProperty(role),
-        state,
-        contract.hookPrefix,
-        stateModifier,
-      );
-      const semanticProp = slotVar(contract.interaction, role, value);
-      const modifierLabel =
-        stateModifier && !(element === undefined && variantName === stateModifier)
-          ? `${stateModifier} `
-          : '';
-      const description = `${docPrefix(variantName, contract.component, element)}${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
-      pushEntry(hook, `var(${semanticProp})`, description);
-    }
+    for (const variantName of variantOrder) {
+      const variant = contract.variants[variantName];
+      if (!variant) continue;
+      const element = scopeElement(variantName, variant, contract);
+      const stateModifier = hookStateModifier(variant);
 
-    if (variant.extras) {
-      for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
-        if (!extraValue || typeof extraValue !== 'object') continue;
-        if (legacy[`${variantName}/${extraKey}`]) continue;
+      for (const { state, role, value } of explicitSlots(variant)) {
         const hook = hookVar(
           contract.component,
           element,
-          extraKey,
-          'rest',
+          hookProperty(role),
+          state,
           contract.hookPrefix,
           stateModifier,
         );
-        const description = `${docPrefix(variantName, contract.component, element)}${EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ')}`;
-        pushEntry(hook, colorValue(extraValue), description);
+        if (seen.has(hook)) continue;
+        seen.add(hook);
+
+        const semanticProp = slotVar(contract.interaction, role, value);
+        const modifierLabel = stateModifier ? `${stateModifier} ` : '';
+        const description = `${docPrefix('default', contract.component, element)}${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
+        pushEntry(hook, `var(${semanticProp})`, description);
+      }
+    }
+  } else {
+    for (const [variantName, variant] of Object.entries(contract.variants)) {
+      const element = scopeElement(variantName, variant, contract);
+      const stateModifier = hookStateModifier(variant);
+
+      for (const { state, role, value } of explicitSlots(variant)) {
+        const key = propKey(role, state);
+        if (legacy[`${variantName}/${key}`]) continue; // legacy bridge has no hook
+        const hook = hookVar(
+          contract.component,
+          element,
+          hookProperty(role),
+          state,
+          contract.hookPrefix,
+          stateModifier,
+        );
+        const semanticProp = slotVar(contract.interaction, role, value);
+        const modifierLabel =
+          stateModifier && !(element === undefined && variantName === stateModifier)
+            ? `${stateModifier} `
+            : '';
+        const description = `${docPrefix(variantName, contract.component, element)}${modifierLabel}${PUBLIC_PROP_LABEL[role] ?? role} color${STATE_LABEL[state] ?? ''}`;
+        pushEntry(hook, `var(${semanticProp})`, description);
+      }
+
+      if (variant.extras) {
+        for (const [extraKey, extraValue] of Object.entries(variant.extras)) {
+          if (!extraValue || typeof extraValue !== 'object') continue;
+          if (legacy[`${variantName}/${extraKey}`]) continue;
+          const hook = hookVar(
+            contract.component,
+            element,
+            extraKey,
+            'rest',
+            contract.hookPrefix,
+            stateModifier,
+          );
+          const description = `${docPrefix(variantName, contract.component, element)}${EXTRA_LABEL[extraKey] ?? extraKey.replace(/-/g, ' ')}`;
+          pushEntry(hook, colorValue(extraValue), description);
+        }
       }
     }
   }

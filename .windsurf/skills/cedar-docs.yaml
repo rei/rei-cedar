@@ -6,7 +6,7 @@ description: >
   against the last stable tag, and produces a human-reviewed draft, a
   machine-readable JSON artifact, and a design-facing change summary.
 version: 1.0.0
-entrypoint: scripts/agent/cedar-docs-skill.mjs
+entrypoint: scripts/mcp/cedar-docs-skill.mjs
 configPath: scripts/agent-config/release-notes.schema.json
 tools:
   - getBaseline

@@ -182,12 +182,17 @@ Create `src/components/<folder>/Cdr<Name>.tokens.ts` from the existing styles:
 5. Omit the contract's `legacy` fallback map for this two-level cutover. Keep
    old names and values in the Gate 0 table; a legacy fallback nested under the
    component override would add a third `var()` level.
-6. When the stylesheet will iterate the generated maps, set `hooks: true` and
-   `defaultVariant` (the variant whose hooks omit the scope segment). Move any
-   colors that live outside the role × state matrix — an inner ring, a
-   transparent link background — into value-carrying `extras`; the generator
-   gives each entry a scope hook plus the declared fallback and writes the
-   docgen-only `Cdr<Name>.hooks.scss` partial. Coverage note: every scope that
+6. When the stylesheet will iterate the generated maps, set `hooks: true`,
+   `rootHooks: true`, and `defaultVariant` (the canonical variant whose
+   fallbacks the docgen rows document). `rootHooks: true` publishes one root
+   name per role per state — `var(--cdr-<component>-<role>[-<state>], …)` —
+   read by every variant, and retires scope-scoped names; the change is
+   breaking and needs its own cutover release note (CdrButton's v19 note is
+   the reference). Move any colors that live outside the role × state matrix
+   — an inner ring, a transparent link background — into value-carrying
+   `extras`; under rootHooks they are internal map props and get no public
+   hook. The generator writes the docgen-only `Cdr<Name>.hooks.scss` partial
+   with one deduplicated row per root name. Coverage note: every scope that
    renders an interactive state (`hover`, `focus-visible`, `active`,
    `disabled`) must declare that state explicitly — including variants such as
    link-style text.
@@ -225,12 +230,15 @@ background-color: var(--cdr-color-example-header-surface, var(--cdr-example-head
 ```
 
 The compiled form is
-`var(--cdr-color-<component>[-<variant>]-<role>[-<state>], var(--cdr-<semantic>))`.
-The component-scoped override is first; the semantic token (or, for an
-unchanged literal, the captured component default) is second. Do not define the
-override custom property inside the component. For a default/single variant
-omit `<variant>`; for non-rest values append `-hover`, `-focus-visible`,
-`-active`, or `-disabled`.
+`var(--cdr-color-<component>[-<variant>]-<role>[-<state>], var(--cdr-<semantic>))`
+for contracts still on scope-scoped hooks, and
+`var(--cdr-<component>-<role>[-<state>], var(--cdr-<semantic>))` under
+`rootHooks: true` — one root name per role per state, with each variant's
+semantic token as the fallback. The component-scoped override is first; the
+semantic token (or, for an unchanged literal, the captured component default)
+is second. Do not define the override custom property inside the component.
+For a default/single variant omit `<variant>`; for non-rest values append
+`-hover`, `-focus-visible`, `-active`, or `-disabled` (public `-focus`).
 
 With `hooks: true` the generated maps already carry that whole expression, so
 iterate them instead of repeating per-state declarations (see

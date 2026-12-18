@@ -1,17 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCaption from './CdrCaption.vue';
-import {
-  docStyles,
-  stateToggle,
-  renderTable,
-  hookTableRows,
-  type VarRow,
-} from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesReference from '../../../.storybook/docs/CustomPropertiesReference.vue';
+import type { VarRow } from '../../../.storybook/docs/customPropertiesDoc';
+import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
 
 /**
- * This is a documentation-only companion to `Components/Caption`. It documents the
- * `--cdr-caption-*` custom properties that CdrCaption exposes, how the cascade resolves
- * a value, and lets you try overrides live.
+ * Documentation-only companion to `Components/Caption`. It documents the
+ * `--cdr-caption-*` CSS custom properties CdrCaption exposes, how the cascade
+ * resolves a value. To try overrides live, open the Design tab on any of the
+ * component's stories.
  */
 const meta: Meta<typeof CdrCaption> = {
   title: 'Components/Caption/Custom properties',
@@ -20,134 +17,21 @@ const meta: Meta<typeof CdrCaption> = {
   parameters: {
     layout: 'padded',
     controls: { disable: true },
+    docs: {
+      page: CustomPropertiesDocsPage,
+      description: {
+        component:
+          'CdrCaption is themed through `--cdr-caption-*` CSS custom properties for the caption, its summary, and its cite. This page documents the full set; the Design tab on any component story lets you try overrides live.',
+      },
+    },
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof CdrCaption>;
 
-// ─── Overview ───────────────────────────────────────────────────────────────
-export const Overview: Story = {
-  name: 'Overview',
-  render: () => ({
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>What custom properties are</h2>
-        <p>
-          CdrCaption is styled through two color hooks: <code>--cdr-caption-text</code> for
-          the summary and <code>--cdr-caption-cite-text</code> for the credit line. The
-          remaining <code>--cdr-caption-*</code> properties cover layout and typography.
-          You can re-theme a caption by overriding these variables instead of forking
-          <code>CdrCaption.module.scss</code>.
-        </p>
-        <p>
-          Each color hook falls back to a Cedar semantic token, e.g.
-          <code>var(--cdr-caption-text, var(--cdr-text-neutral-prominent))</code>. The
-          typography hooks resolve to foundation values such as
-          <code>--cdr-font-family-sans</code> and the space scale.
-        </p>
-
-        <h2>Resolution order (lowest → highest precedence)</h2>
-        <div class="cascade-list">
-          <div><span class="step-num">1</span>Cedar semantic text token — the contract's mapped <code>--cdr-text-*</code> value</div>
-          <div><span class="step-num">2</span><code>--cdr-caption-*</code> custom property — set it anywhere up the tree to retint every caption</div>
-          <div><span class="step-num">3</span><code>--cdr-caption-*</code> base defaults — layout, spacing, and typography from the contract</div>
-          <div><span class="step-num">4</span>Inline style override — anything you set via the <code>style</code> attribute wins over all of the above</div>
-        </div>
-
-        <h2>When to use</h2>
-        <ul>
-          <li>Placing captions on a tinted or photographic surface that needs different contrast</li>
-          <li>Matching a caption to a one-off editorial treatment</li>
-          <li>Tightening the credit line without forking the component</li>
-        </ul>
-
-        <h2>When not to use</h2>
-        <ul>
-          <li>To restyle every caption in an app — prefer the semantic text tokens so type stays consistent</li>
-          <li>To change content structure — these properties only cover documented styling values</li>
-          <li>To hardcode brand values per page — that bypasses the token system and drifts out of sync</li>
-        </ul>
-
-        <p>
-          Source of truth: <code>src/components/caption/CdrCaption.tokens.ts</code> (contract) →
-          generated <code>styles/vars/CdrCaption.maps.scss</code> and
-          <code>styles/vars/CdrCaption.hooks.scss</code>. Run <code>pnpm build:maps</code> after
-          editing the contract.
-        </p>
-      </div>
-    `,
-  }),
-};
-
-// ─── Live Playground ──────────────────────────────────────────────────────
-export const LivePlayground: Story = {
-  name: 'Live Playground',
-  render: () => ({
-    components: { CdrCaption },
-    data() {
-      return {
-        summary:
-          'Lorem ipsum dolor sit amet consectetur adipisicing elit. At perferendis reiciendis sapiente delectus commodi eaque sunt aperiam ex aliquam.',
-        credit: 'Photo by John Doe',
-        text: '',
-        citeText: '',
-        maxWidth: '',
-      };
-    },
-    computed: {
-      overrideStyle(): Record<string, string> {
-        const style: Record<string, string> = {};
-        if (this.text) style['--cdr-caption-text'] = this.text;
-        if (this.citeText) style['--cdr-caption-cite-text'] = this.citeText;
-        if (this.maxWidth) style['--cdr-caption-max-width'] = this.maxWidth;
-        return style;
-      },
-    },
-    template: `${docStyles}
-      <div class="var-api-page">
-        <h2>Try overriding custom properties</h2>
-        <p>
-          These inputs set <code>--cdr-caption-*</code> custom properties on a wrapper
-          element — the same mechanism you'd use in app code to theme a section or a one-off
-          instance. Leave a field blank to fall back to the contract default.
-        </p>
-        <div class="playground">
-          <div class="playground-stage" :style="overrideStyle">
-            <CdrCaption :summary="summary" :credit="credit" />
-          </div>
-          <div class="playground-controls">
-            <label>
-              Summary
-              <input type="text" v-model="summary" />
-            </label>
-            <label>
-              Credit
-              <input type="text" v-model="credit" />
-            </label>
-            <label>
-              --cdr-caption-text
-              <input type="text" v-model="text" placeholder="e.g. #143528 or revert" />
-              <span class="hint">summary color</span>
-            </label>
-            <label>
-              --cdr-caption-cite-text
-              <input type="text" v-model="citeText" placeholder="e.g. #736e65 or revert" />
-              <span class="hint">credit color</span>
-            </label>
-            <label>
-              --cdr-caption-max-width
-              <input type="text" v-model="maxWidth" placeholder="e.g. 320px or revert" />
-            </label>
-          </div>
-        </div>
-      </div>
-    `,
-  }),
-};
-
-// ─── Reference tables ───────────────────────────────────────────────────────
-// Hook rows are generated from styles/vars/CdrCaption.hooks.scss via
+// ─── Reference ──────────────────────────────────────────────────────────────
+// Color rows are generated from styles/vars/CdrCaption.hooks.scss via
 // pnpm storybook:hook-docs; the base defaults below are the only
 // hand-authored values on this page.
 
@@ -174,29 +58,68 @@ const baseDefaults: VarRow[] = [
 export const Reference: Story = {
   name: 'Reference',
   render: () => ({
-    data() {
-      return { showStates: true };
-    },
-    template: `${docStyles}
+    components: { CustomPropertiesReference },
+    setup: () => ({ baseDefaults }),
+    template: `
+      <CustomPropertiesReference
+        component="caption"
+        :base-defaults="baseDefaults"
+        base-description="Layout, spacing, and typography values for the caption root, summary, and cite."
+      />
+    `,
+  }),
+};
+
+// ─── How it works ───────────────────────────────────────────────────────────
+
+export const HowItWorks: Story = {
+  name: 'How it works',
+  render: () => ({
+    template: `
       <div class="var-api-page">
-        ${stateToggle}
-        <h2>Public custom properties</h2>
+        <h4>What custom properties are</h4>
         <p>
-          Every public hook, generated from <code>styles/vars/CdrCaption.hooks.scss</code> —
-          what each one resolves to, its state variants, and what it styles.
+          CdrCaption is styled through two color properties: <code>--cdr-caption-text</code> for
+          the summary and <code>--cdr-caption-cite-text</code> for the credit line. The
+          remaining <code>--cdr-caption-*</code> properties cover layout and typography.
+          You can re-theme a caption by overriding these custom properties instead of forking
+          <code>CdrCaption.module.scss</code>.
         </p>
-        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('caption'), true)}</div>
-        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to', 'States', 'What it styles'], hookTableRows('caption'), false)}</div>
-        <h2>Base defaults</h2>
-        <p>Layout, spacing, and typography values declared once on <code>.cdr-caption</code>. Token references compile to literal values.</p>
-        <div v-show="showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, true)}</div>
-        <div v-show="!showStates">${renderTable(['Custom property', 'Resolves to'], baseDefaults, false)}</div>
         <p>
-          Source of truth: <code>src/components/caption/CdrCaption.tokens.ts</code> (contract) →
-          generated <code>styles/vars/CdrCaption.maps.scss</code> and
-          <code>styles/vars/CdrCaption.hooks.scss</code>. Run <code>pnpm build:maps</code> after
-          editing the contract.
+          Each color property falls back to a Cedar semantic token, e.g.
+          <code>var(--cdr-caption-text, var(--cdr-text-neutral-prominent))</code>. The
+          typography properties resolve to foundation values such as
+          <code>--cdr-font-family-sans</code> and the space scale.
         </p>
+
+        <h4>Resolution order (lowest → highest precedence)</h4>
+        <div class="cascade-list">
+          <div><span class="step-num">1</span>Component defaults — set on the component element, including each scope's resting color values</div>
+          <div><span class="step-num">2</span>State pseudo-class — <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, or <code>[disabled]</code> reads the <code>-hover</code> / <code>-focus</code> / <code>-active</code> / <code>-disabled</code> property, which falls back to that state's Cedar semantic token — not the resting value</div>
+          <div><span class="step-num">3</span>Your override — the same property set on the component element wins over every value above</div>
+        </div>
+        <p>
+          Override the property on the component element itself: inline style for a single
+          instance, or a rule that targets the component element for a whole surface. A value
+          inherited from an ancestor does not reach the component, because each property is
+          declared on the element with its own fallback. Overriding a resting property never
+          changes its hover, focus, active, or disabled appearance — each state has its own
+          property.
+        </p>
+
+        <h4>When to use</h4>
+        <ul>
+          <li>Placing captions on a tinted or photographic surface that needs different contrast</li>
+          <li>Matching a caption to a one-off editorial treatment</li>
+          <li>Tightening the credit line without forking the component</li>
+        </ul>
+
+        <h4>When not to use</h4>
+        <ul>
+          <li>To restyle every caption in an app — prefer the semantic text tokens so type stays consistent</li>
+          <li>To change content structure — these properties only cover documented styling values</li>
+          <li>To hardcode brand values per page — that bypasses the token system and drifts out of sync</li>
+        </ul>
       </div>
     `,
   }),

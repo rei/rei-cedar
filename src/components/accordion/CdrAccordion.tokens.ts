@@ -65,19 +65,25 @@ const contract: ComponentTokenContract = {
     header: {
       identity: 'neutral',
       element: 'label',
+      // Figma v9 accordion.label.surface is #FFFFFF (Primary/surface). Ruled transparent
+      // (mhewson, 2026-12-09): the border-aligned button bleeds past the inset content,
+      // so an opaque rest surface renders mismatched widths on non-white pages.
       rest: { text: 'neutral-prominent', icon: 'neutral-prominent' },
       hover: {
-        surface: 'neutral-faint',
+        // Figma v9: accordion.label.surface-hover (renamed surface-active) = neutral-subtle
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
       'focus-visible': {
-        surface: 'neutral-faint',
+        // No Figma v9 token; use same as hover per design direction
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
       active: {
-        surface: 'neutral-faint',
+        // No Figma v9 token; use same as hover per design direction
+        surface: 'neutral-subtle',
         text: 'neutral-prominent',
         icon: 'neutral-prominent',
       },
@@ -85,6 +91,7 @@ const contract: ComponentTokenContract = {
     },
     content: {
       identity: 'neutral',
+      // Figma v9 accordion.content.surface is #FFFFFF; ruled transparent with the label surface.
       rest: { text: 'neutral-prominent' },
       extras: { surface: literal('transparent') },
     },

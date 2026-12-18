@@ -6,15 +6,12 @@
 // copy-pasting chrome, so they cannot drift apart.
 
 import { componentHookDocs } from '../generated/component-hook-docs.generated';
+import { isStateRow } from './customPropertyOptions';
 
 // The CSS is a real stylesheet so Vite injects it into the preview iframe. A
 // <style> element inside a Vue template string is stripped by the runtime
 // compiler, which silently dropped the chrome before this module imported it.
 import './customPropertiesDoc.css';
-
-// Retained so the story templates keep a stable import; the chrome itself now
-// comes from the stylesheet above. Leaving the interpolation empty is harmless.
-export const docStyles = '';
 
 export interface VarRow {
   name: string;
@@ -23,13 +20,14 @@ export interface VarRow {
   note?: string;
 }
 
-export const stateToggle = `
-        <label class="state-toggle">
-          <input type="checkbox" v-model="showStates" /> Show state variables
-        </label>`;
-
-export function renderTable(headers: string[], rows: VarRow[], showStates = true): string {
-  const cols = showStates ? headers : headers.filter((header) => header !== 'States');
+/**
+ * Renders a reference table. With `showStates` off, the per-state rows are
+ * omitted: a base property still lists its state suffixes in the States column,
+ * but the table does not triple in length before the reader has asked for the
+ * state-by-state detail.
+ */
+export function renderTable(headers: string[], rows: VarRow[], showStates = false): string {
+  const visibleRows = showStates ? rows : rows.filter((row) => !isStateRow(row.name));
   const cell = (header: string, row: VarRow): string => {
     switch (header) {
       case 'Variable':
@@ -53,9 +51,9 @@ export function renderTable(headers: string[], rows: VarRow[], showStates = true
         return '<td></td>';
     }
   };
-  const headerHtml = cols.map((header) => `<th class="mono">${header}</th>`).join('');
-  const rowsHtml = rows
-    .map((row) => `<tr>${cols.map((header) => cell(header, row)).join('')}</tr>`)
+  const headerHtml = headers.map((header) => `<th class="mono">${header}</th>`).join('');
+  const rowsHtml = visibleRows
+    .map((row) => `<tr>${headers.map((header) => cell(header, row)).join('')}</tr>`)
     .join('');
   return `<table class="var-table"><thead><tr>${headerHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
 }
