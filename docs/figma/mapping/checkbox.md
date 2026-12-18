@@ -1,11 +1,11 @@
 # Checkbox — Figma to Cedar mapping (component-verification-003)
 
 - Component: `CdrCheckbox` (`rei-cedar/src/components/checkbox/`)
-- Figma source: `/Users/mhewson/Downloads/web-light.tokens 9.json` (web-light, **v9 beta**, approval pending; values may change)
+- Figma source: `docs/figma/web-light.tokens.9.json` (web-light, **v9 beta**, approval pending; values may change)
 - Figma scope: `checkbox/*` only
 - Cedar sources: `CdrCheckbox.tokens.ts`, `styles/vars/CdrCheckbox.maps.scss` (generated), `styles/vars/CdrCheckbox.hooks.scss` (generated), `styles/CdrCheckbox.module.scss`
 - Value source of truth: **Figma**. Cedar naming/contract may differ; differences are recorded as rulings/notes.
-- Status: mapping draft for sign-off. No final design sign-off recorded.
+- Status: engineering verification complete. Design sign-off follows in the design-review story `component-verification-028` (rei-cedar-ops).
 
 ## Token mapping (Figma `checkbox/*`)
 
@@ -50,7 +50,7 @@
 | `checkbox/container/checked/border-focus`   | `#171613`   | `control-border-neutral-intense` | `--cdr-checkbox-container-border-focus`   | Same ring as focus.                                                                                                                 |
 | (none: rest has no container fill in Figma) | none        | `control-surface-natural-faint`  | `--cdr-checkbox-container-surface`        | The contract requires a rest color; it matches the label wrapper's existing ~15% natural tint.                                      |
 
-## Rulings / decisions (Design Reviewer, 2026-12-14; pending mhewson sign-off)
+## Rulings / decisions (Design Reviewer, 2026-12-14; advisory, design sign-off in component-verification-028)
 
 | Delta                                                                                               | Disposition                                    | Notes                                                                                                                                     |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
