@@ -1,0 +1,98 @@
+// ============================================================================
+// GENERATED FILE — do not edit manually
+// Source: src/components/chip/CdrChip.tokens.ts
+// Regenerate: npx tsx build/generate-component-maps.ts
+// Documentation-only hook surface for docgen; not imported at runtime.
+// ============================================================================
+
+.cdr-chip {
+  // ITEM_DOC: Chip's background color. Override with --cdr-chip-surface.
+  --cdr-chip-surface: var(--cdr-chip-surface, var(--cdr-surface-neutral-trace));
+
+  // ITEM_DOC: Chip's text color. Override with --cdr-chip-text.
+  --cdr-chip-text: var(--cdr-chip-text, var(--cdr-control-text-neutral-prominent));
+
+  // ITEM_DOC: Chip's border color. Override with --cdr-chip-border.
+  --cdr-chip-border: var(--cdr-chip-border, var(--cdr-border-neutral-prominent));
+
+  // ITEM_DOC: Chip's icon color. Override with --cdr-chip-icon.
+  --cdr-chip-icon: var(--cdr-chip-icon, var(--cdr-control-icon-neutral-intense));
+
+  // ITEM_DOC: Chip's background color on hover. Override with --cdr-chip-surface-hover.
+  --cdr-chip-surface-hover: var(
+    --cdr-chip-surface-hover,
+    var(--cdr-control-surface-neutral-subtle)
+  );
+
+  // ITEM_DOC: Chip's border color on hover. Override with --cdr-chip-border-hover.
+  --cdr-chip-border-hover: var(--cdr-chip-border-hover, var(--cdr-border-neutral-prominent));
+
+  // ITEM_DOC: Chip's background color on focus. Override with --cdr-chip-surface-focus.
+  --cdr-chip-surface-focus: var(--cdr-chip-surface-focus, var(--cdr-surface-neutral-trace));
+
+  // ITEM_DOC: Chip's border color on focus. Override with --cdr-chip-border-focus.
+  --cdr-chip-border-focus: var(--cdr-chip-border-focus, var(--cdr-control-border-neutral-bold));
+
+  // ITEM_DOC: Chip's background color when active. Override with --cdr-chip-surface-active.
+  --cdr-chip-surface-active: var(--cdr-chip-surface-active, var(--cdr-control-surface-neutral));
+
+  // ITEM_DOC: Chip's border color when active. Override with --cdr-chip-border-active.
+  --cdr-chip-border-active: var(--cdr-chip-border-active, var(--cdr-border-neutral-prominent));
+
+  // ITEM_DOC: Chip's background color when disabled. Override with --cdr-chip-surface-disabled.
+  --cdr-chip-surface-disabled: var(--cdr-chip-surface-disabled, var(--cdr-surface-neutral-trace));
+
+  // ITEM_DOC: Chip's text color when disabled. Override with --cdr-chip-text-disabled.
+  --cdr-chip-text-disabled: var(--cdr-chip-text-disabled, var(--cdr-control-text-neutral-faint));
+
+  // ITEM_DOC: Chip's border color when disabled. Override with --cdr-chip-border-disabled.
+  --cdr-chip-border-disabled: var(--cdr-chip-border-disabled, var(--cdr-border-neutral));
+
+  // ITEM_DOC: Chip's icon color when disabled. Override with --cdr-chip-icon-disabled.
+  --cdr-chip-icon-disabled: var(--cdr-chip-icon-disabled, var(--cdr-control-icon-neutral));
+
+  // ITEM_DOC: Selected chip's background color. Override with --cdr-chip-selected-surface.
+  --cdr-chip-selected-surface: var(--cdr-chip-selected-surface, var(--cdr-control-surface-neutral));
+
+  // ITEM_DOC: Selected chip's border color. Override with --cdr-chip-selected-border.
+  --cdr-chip-selected-border: var(
+    --cdr-chip-selected-border,
+    var(--cdr-control-border-neutral-bold)
+  );
+
+  // ITEM_DOC: Selected chip's background color on hover. Override with --cdr-chip-selected-surface-hover.
+  --cdr-chip-selected-surface-hover: var(
+    --cdr-chip-selected-surface-hover,
+    var(--cdr-control-surface-neutral)
+  );
+
+  // ITEM_DOC: Selected chip's border color on hover. Override with --cdr-chip-selected-border-hover.
+  --cdr-chip-selected-border-hover: var(
+    --cdr-chip-selected-border-hover,
+    var(--cdr-action-border-neutral-prominent)
+  );
+
+  // ITEM_DOC: Selected chip's background color on focus. Override with --cdr-chip-selected-surface-focus.
+  --cdr-chip-selected-surface-focus: var(
+    --cdr-chip-selected-surface-focus,
+    var(--cdr-control-surface-neutral)
+  );
+
+  // ITEM_DOC: Selected chip's border color on focus. Override with --cdr-chip-selected-border-focus.
+  --cdr-chip-selected-border-focus: var(
+    --cdr-chip-selected-border-focus,
+    var(--cdr-control-border-neutral-bold)
+  );
+
+  // ITEM_DOC: Selected chip's background color when active. Override with --cdr-chip-selected-surface-active.
+  --cdr-chip-selected-surface-active: var(
+    --cdr-chip-selected-surface-active,
+    var(--cdr-control-surface-neutral)
+  );
+
+  // ITEM_DOC: Selected chip's border color when active. Override with --cdr-chip-selected-border-active.
+  --cdr-chip-selected-border-active: var(
+    --cdr-chip-selected-border-active,
+    var(--cdr-control-border-neutral-bold)
+  );
+}
