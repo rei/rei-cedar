@@ -100,7 +100,9 @@ test('Checkbox panel lists the flat API and starts on the v9 rest surface', asyn
   const surfaceRow = table
     .locator('tbody tr')
     .filter({ has: page.locator('td', { hasText: /^--cdr-checkbox-control-surface$/ }) });
-  await expect(surfaceRow.locator('select')).toHaveValue('var(--cdr-control-surface-natural-faint)');
+  await expect(surfaceRow.locator('select')).toHaveValue(
+    'var(--cdr-control-surface-natural-faint)',
+  );
 
   await surfaceRow.locator('select').selectOption('var(--cdr-control-surface-neutral-subtle)');
   const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
@@ -117,8 +119,6 @@ test('Checkbox panel lists the flat API and starts on the v9 rest surface', asyn
     '--cdr-checkbox-container-border-focus',
     '--cdr-checkbox-figure-radius',
   ]) {
-    await expect(
-      table.locator('tbody tr td', { hasText: new RegExp(`^${name}$`) }),
-    ).toHaveCount(1);
+    await expect(table.locator('tbody tr td', { hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
   }
 });
