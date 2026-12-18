@@ -3,11 +3,22 @@ import { ref } from 'vue';
 import CdrChip from './CdrChip.vue';
 import CdrChipGroup from './CdrChipGroup.vue';
 import { IconHeartStroke, IconHeartFill, IconXLg } from '../icon';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { chipLayoutRows } from './CdrChip.design';
 
 const meta: Meta<typeof CdrChip> = {
   title: 'Components/Chip',
   component: CdrChip,
   tags: ['autodocs'],
+  parameters: {
+    design: designParameters('chip', {
+      label: 'CdrChip',
+      // CSS-module classes are hashed (`cdr-chip_0-0-0`); match the stable prefix
+      // so the override lands on the chip element itself.
+      selector: '[class^="cdr-chip_"], [class*=" cdr-chip_"]',
+      extraRows: chipLayoutRows,
+    }),
+  },
 };
 
 export default meta;

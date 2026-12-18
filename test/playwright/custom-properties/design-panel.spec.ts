@@ -24,12 +24,13 @@ for (const [story, label] of [
   ['components-button--primary', 'Primary'],
   ['components-button--secondary', 'Secondary'],
   ['components-button--icon-only', 'Icon only'],
+  ['components-chip--default', 'Chip'],
   ['components-accordion--default', 'a story without parameters.design'],
 ] as const) {
   test(`Design tab is present on ${label}`, async ({ page }) => {
     await openStory(page, story);
     const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
-    await expect(design).toHaveCount(story.startsWith('components-button') ? 1 : 0);
+    await expect(design).toHaveCount(/^components-(button|chip)/.test(story) ? 1 : 0);
   });
 }
 
@@ -88,4 +89,28 @@ test("Variant stories start the panel on that variant's own values", async ({ pa
     .locator('tbody tr')
     .filter({ has: page.locator('td', { hasText: /^--cdr-button-text-hover$/ }) });
   await expect(textHoverRow.locator('select')).toHaveValue('var(--cdr-action-text-neutral-bold)');
+});
+
+test('Chip panel lists the flat API and overrides the preview', async ({ page }) => {
+  await openStory(page, 'components-chip--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  // 26 rows = the 21 published color names (13 default + 8 selected) plus the
+  // 5 hand-authored shape/typography rows; the count pins the enumerated API.
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  expect(await table.locator('tbody tr').count()).toBe(26);
+
+  const borderRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-chip-border$/ }) });
+  await expect(borderRow.locator('select')).toHaveValue('var(--cdr-border-neutral-prominent)');
+
+  await borderRow.locator('select').selectOption({ index: 2 });
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toMatch(/--cdr-chip-border: var\(--cdr-border-neutral-[a-z-]+\)/);
 });

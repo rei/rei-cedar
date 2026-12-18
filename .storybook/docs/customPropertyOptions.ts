@@ -7,6 +7,8 @@
 
 import actionColorCss from '@rei/cdr-tokens/css/color-action?raw';
 import borderColorCss from '@rei/cdr-tokens/css/color-border?raw';
+import controlColorCss from '@rei/cdr-tokens/css/color-control?raw';
+import universalColorCss from '@rei/cdr-tokens/css/color-universal?raw';
 
 /**
  * Every `--cdr-*` custom property published by the token package. The flat
@@ -14,7 +16,9 @@ import borderColorCss from '@rei/cdr-tokens/css/color-border?raw';
  * files that carry the actual declarations are imported directly.
  */
 const TOKEN_NAMES = new Set(
-  `${actionColorCss}\n${borderColorCss}`.match(/--cdr-[a-z0-9-]+/g) ?? [],
+  `${actionColorCss}\n${borderColorCss}\n${controlColorCss}\n${universalColorCss}`.match(
+    /--cdr-[a-z0-9-]+/g,
+  ) ?? [],
 );
 
 /** Token groups whose members are valid substitutes for one another. */
@@ -26,6 +30,7 @@ const SEMANTIC_GROUPS = new Set([
   'feedback',
   'graphic',
   'selection',
+  'surface',
   'universal',
 ]);
 

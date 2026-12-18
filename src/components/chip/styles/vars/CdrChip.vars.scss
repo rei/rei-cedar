@@ -12,20 +12,16 @@
   border: 0;
 
   // ITEM_DOC: Text color of a cdr-chip
-  color: var(--cdr-chip-text-color, map.get(maps.$chip-colors, default, text));
+  color: map.get(maps.$chip-colors, default, text);
 
   // ITEM_DOC: Fill color of a cdr-chip
-  fill: var(--cdr-chip-fill-color, map.get(maps.$chip-colors, default, fill));
+  fill: map.get(maps.$chip-colors, default, fill);
 
   // ITEM_DOC: Background color of a cdr-chip
-  background-color: var(
-    --cdr-chip-background-color-rest,
-    map.get(maps.$chip-colors, default, background)
-  );
+  background-color: map.get(maps.$chip-colors, default, background);
 
   // ITEM_DOC: Box-shadow color of a cdr-chip
-  box-shadow: inset 0 0 0 1px
-    var(--cdr-chip-box-shadow-color-rest, map.get(maps.$chip-colors, default, border));
+  box-shadow: inset 0 0 0 1px map.get(maps.$chip-colors, default, border);
   cursor: pointer;
   font-family: var(--cdr-chip-font-family);
   font-size: var(--cdr-chip-font-size);
@@ -44,35 +40,21 @@
     cursor: not-allowed !important;
 
     // ITEM_DOC: Background color of a cdr-chip when disabled
-    background-color: var(
-      --cdr-chip-background-color-disabled,
-      map.get(maps.$chip-colors, default, background-disabled)
-    ) !important;
+    background-color: map.get(maps.$chip-colors, default, background-disabled) !important;
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when disabled
-    box-shadow: inset 0 0 0 1px
-      var(
-        --cdr-chip-box-shadow-color-disabled,
-        map.get(maps.$chip-colors, default, border-disabled)
-      ) !important;
+    box-shadow: inset 0 0 0 1px map.get(maps.$chip-colors, default, border-disabled) !important;
 
     // ITEM_DOC: Text color of a cdr-chip when disabled
-    color: var(
-      --cdr-chip-text-color-disabled,
-      map.get(maps.$chip-colors, default, text-disabled)
-    ) !important;
+    color: map.get(maps.$chip-colors, default, text-disabled) !important;
   }
 
   &:hover {
     // ITEM_DOC: Background color of a cdr-chip on hover
-    background-color: var(
-      --cdr-chip-background-color-hover,
-      map.get(maps.$chip-colors, default, background-hover)
-    );
+    background-color: map.get(maps.$chip-colors, default, background-hover);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip on hover
-    box-shadow: inset 0 0 0 2px
-      var(--cdr-chip-box-shadow-color-hover, map.get(maps.$chip-colors, default, border-hover));
+    box-shadow: inset 0 0 0 2px map.get(maps.$chip-colors, default, border-hover);
   }
 
   &:focus {
@@ -80,32 +62,21 @@
     outline-offset: 0;
 
     // ITEM_DOC: Background color of a cdr-chip on focus
-    background-color: var(
-      --cdr-chip-background-color-focus,
-      map.get(maps.$chip-colors, default, background-focus-visible)
-    );
+    background-color: map.get(maps.$chip-colors, default, background-focus-visible);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip on focus
     box-shadow:
-      inset 0 0 0 3px
-        var(
-          --cdr-chip-box-shadow-color-focus,
-          map.get(maps.$chip-colors, default, border-focus-visible)
-        ),
+      inset 0 0 0 3px map.get(maps.$chip-colors, default, border-focus-visible),
       tokens.$cdr-prominence-raised;
   }
 
   &:active {
     // ITEM_DOC: Background color of a cdr-chip when active
-    background-color: var(
-      --cdr-chip-background-color-active,
-      map.get(maps.$chip-colors, default, background-active)
-    );
+    background-color: map.get(maps.$chip-colors, default, background-active);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when active
     box-shadow:
-      inset 0 0 0 3px
-        var(--cdr-chip-box-shadow-color-active, map.get(maps.$chip-colors, default, border-active)),
+      inset 0 0 0 3px map.get(maps.$chip-colors, default, border-active),
       tokens.$cdr-prominence-raised;
   }
 
@@ -114,65 +85,40 @@
     font-weight: 500;
 
     // ITEM_DOC: Background color of a cdr-chip when selected
-    background-color: var(
-      --cdr-chip-background-color-selected-rest,
-      map.get(maps.$chip-colors, selected, background)
-    );
+    background-color: map.get(maps.$chip-colors, selected, background);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when selected
-    box-shadow: inset 0 0 0 2px
-      var(--cdr-chip-box-shadow-color-selected-rest, map.get(maps.$chip-colors, selected, border));
+    box-shadow: inset 0 0 0 2px map.get(maps.$chip-colors, selected, border);
   }
 
   &[aria-pressed='true']:hover,
   &[aria-checked='true']:hover {
     // ITEM_DOC: Background color of a cdr-chip when selected and hovered
-    background-color: var(
-      --cdr-chip-background-color-selected-hover,
-      map.get(maps.$chip-colors, selected, background-hover)
-    );
+    background-color: map.get(maps.$chip-colors, selected, background-hover);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when selected and hovered
-    box-shadow: inset 0 0 0 2px
-      var(
-        --cdr-chip-box-shadow-color-selected-hover,
-        map.get(maps.$chip-colors, selected, border-hover)
-      );
+    box-shadow: inset 0 0 0 2px map.get(maps.$chip-colors, selected, border-hover);
   }
 
   &[aria-pressed='true']:focus,
   &[aria-checked='true']:focus {
     // ITEM_DOC: Background color of a cdr-chip when selected and focused
-    background-color: var(
-      --cdr-chip-background-color-selected-focus,
-      map.get(maps.$chip-colors, selected, background-focus-visible)
-    );
+    background-color: map.get(maps.$chip-colors, selected, background-focus-visible);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when selected and focused
     box-shadow:
-      inset 0 0 0 3px
-        var(
-          --cdr-chip-box-shadow-color-selected-focus,
-          map.get(maps.$chip-colors, selected, border-focus-visible)
-        ),
+      inset 0 0 0 3px map.get(maps.$chip-colors, selected, border-focus-visible),
       tokens.$cdr-prominence-raised;
   }
 
   &[aria-pressed='true']:active,
   &[aria-checked='true']:active {
     // ITEM_DOC: Background color of a cdr-chip when selected and active
-    background-color: var(
-      --cdr-chip-background-color-selected-active,
-      map.get(maps.$chip-colors, selected, background-active)
-    );
+    background-color: map.get(maps.$chip-colors, selected, background-active);
 
     // ITEM_DOC: Box-shadow color of a cdr-chip when selected and active
     box-shadow:
-      inset 0 0 0 3px
-        var(
-          --cdr-chip-box-shadow-color-selected-focus,
-          map.get(maps.$chip-colors, selected, border-active)
-        ),
+      inset 0 0 0 3px map.get(maps.$chip-colors, selected, border-active),
       tokens.$cdr-prominence-raised;
   }
 }
