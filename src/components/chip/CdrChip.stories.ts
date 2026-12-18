@@ -1,16 +1,48 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
-import { ref } from 'vue';
+import { defineComponent, ref } from 'vue';
 import CdrChip from './CdrChip.vue';
 import CdrChipGroup from './CdrChipGroup.vue';
 import { IconHeartStroke, IconHeartFill, IconXLg } from '../icon';
 import { designParameters } from '../../../.storybook/docs/designParameters';
 import { chipLayoutRows } from './CdrChip.design';
 
+/**
+ * Story-only wrapper. CdrChip is stateless: it renders a native `<button>` and
+ * looks selected only when its parent sets `aria-pressed="true"` (or
+ * `aria-checked="true"`). This wrapper owns that state so every chip in the
+ * layout stories toggles on click.
+ */
+const SelectableChip = defineComponent({
+  name: 'SelectableChip',
+  components: { CdrChip },
+  props: { selected: { type: Boolean, default: false } },
+  setup(props) {
+    const pressed = ref(props.selected);
+    return { pressed };
+  },
+  template: `
+    <CdrChip :aria-pressed="pressed ? 'true' : 'false'" @click="pressed = !pressed">
+      <template v-if="$slots['icon-left']" #icon-left><slot name="icon-left" /></template>
+      <slot />
+      <template v-if="$slots['icon-right']" #icon-right><slot name="icon-right" /></template>
+    </CdrChip>
+  `,
+});
+
+const TOGGLE_PATTERN =
+  'Pattern: toggle button. A native `<button>` with `aria-pressed="true|false"`, flipped on click. The chip is stateless, so the parent owns the state. Use it for a chip that turns one thing on and off.';
+
 const meta: Meta<typeof CdrChip> = {
   title: 'Components/Chip',
   component: CdrChip,
   tags: ['autodocs'],
   parameters: {
+    docs: {
+      description: {
+        component:
+          'CdrChip renders a native `<button>` and holds no selection state: it looks selected only when the parent sets `aria-pressed="true"` or `aria-checked="true"`. Pick the underlying pattern by intent. **Toggle button** (`aria-pressed`): one chip that turns something on or off. **Filter chip** (`aria-pressed="true"` plus a remove icon): an applied filter. **Single choice** (`role="radio"`, `aria-checked`, roving `tabindex`, inside `CdrChipGroup`): choose exactly one. **Multiple choice** (`role="checkbox"`, `aria-checked`, inside `CdrChipGroup`): choose any number. **Action chip** (no pressed or checked attribute): triggers an immediate action and never stays selected. Each story names its pattern.',
+      },
+    },
     design: designParameters('chip', {
       label: 'CdrChip',
       // CSS-module classes are hashed (`cdr-chip_0-0-0`); match the stable prefix
@@ -26,20 +58,25 @@ type Story = StoryObj<typeof CdrChip>;
 
 export const Default: Story = {
   render: () => ({
-    components: { CdrChip },
-    template: '<CdrChip>Default Chip</CdrChip>',
+    components: { SelectableChip },
+    template: '<SelectableChip>Default Chip</SelectableChip>',
   }),
+  parameters: {
+    docs: {
+      description: { story: `${TOGGLE_PATTERN} This is the base chip: click it to toggle.` },
+    },
+  },
 };
 
 export const DefaultLongText: Story = {
   render: () => ({
-    components: { CdrChip },
-    template: '<CdrChip>Very Long Default Chip Text Content</CdrChip>',
+    components: { SelectableChip },
+    template: '<SelectableChip>Very Long Default Chip Text Content</SelectableChip>',
   }),
   parameters: {
     docs: {
       description: {
-        story: 'Tests default chip with longer text content to ensure proper spacing and layout.',
+        story: `${TOGGLE_PATTERN} Checks spacing with longer text.`,
       },
     },
   },
@@ -47,35 +84,37 @@ export const DefaultLongText: Story = {
 
 export const WithIconLeft: Story = {
   render: () => ({
-    components: { CdrChip, IconHeartStroke },
+    components: { SelectableChip, IconHeartStroke },
     template: `
-      <CdrChip>
+      <SelectableChip>
         <template #icon-left>
           <IconHeartStroke inherit-color size="small" />
         </template>
         Favorite
-      </CdrChip>
+      </SelectableChip>
     `,
   }),
+  parameters: {
+    docs: { description: { story: `${TOGGLE_PATTERN} Icon in the left slot.` } },
+  },
 };
 
 export const WithIconLeftLongText: Story = {
   render: () => ({
-    components: { CdrChip, IconHeartStroke },
+    components: { SelectableChip, IconHeartStroke },
     template: `
-      <CdrChip>
+      <SelectableChip>
         <template #icon-left>
           <IconHeartStroke inherit-color size="small" />
         </template>
         Very Long Favorite Item Name
-      </CdrChip>
+      </SelectableChip>
     `,
   }),
   parameters: {
     docs: {
       description: {
-        story:
-          'Tests icon-left spacing with longer text content to ensure proper spacing between icon and text.',
+        story: `${TOGGLE_PATTERN} Checks spacing between a left icon and longer text.`,
       },
     },
   },
@@ -83,43 +122,45 @@ export const WithIconLeftLongText: Story = {
 
 export const WithIconRight: Story = {
   render: () => ({
-    components: { CdrChip, IconXLg },
+    components: { SelectableChip, IconXLg },
     template: `
-      <CdrChip>
+      <SelectableChip>
         Filter
         <template #icon-right>
           <IconXLg inherit-color size="small" />
         </template>
-      </CdrChip>
+      </SelectableChip>
     `,
   }),
+  parameters: {
+    docs: { description: { story: `${TOGGLE_PATTERN} Icon in the right slot.` } },
+  },
 };
 
 export const WithIconRightLongText: Story = {
   render: () => ({
-    components: { CdrChip, IconXLg },
+    components: { SelectableChip, IconXLg },
     template: `
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <CdrChip>
+        <SelectableChip>
           Very Long Filter Name That Should Have Proper Spacing
           <template #icon-right>
             <IconXLg inherit-color size="small" />
           </template>
-        </CdrChip>
-        <CdrChip>
+        </SelectableChip>
+        <SelectableChip>
           Another Filter With Icon Right
           <template #icon-right>
             <IconXLg inherit-color size="small" />
           </template>
-        </CdrChip>
+        </SelectableChip>
       </div>
     `,
   }),
   parameters: {
     docs: {
       description: {
-        story:
-          'This example specifically tests icon-right spacing with longer text content. The icon should be properly spaced from the text without overlapping. This story would have exposed the v16→v17 render order issue where the CSS selector broke.',
+        story: `${TOGGLE_PATTERN} Checks right-icon spacing with longer text. This would have exposed the v16 to v17 render-order issue where the CSS selector broke.`,
       },
     },
   },
@@ -145,6 +186,14 @@ export const ToggleChip: Story = {
       </CdrChip>
     `,
   }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pattern: toggle button. A native <button> with aria-pressed="true|false" flipped on click; the icon and label change with the state. Use it for a single chip that turns a setting or favorite on and off.',
+      },
+    },
+  },
 };
 
 export const ToggleChipLongText: Story = {
@@ -171,7 +220,7 @@ export const ToggleChipLongText: Story = {
     docs: {
       description: {
         story:
-          'Tests toggle chip with longer text content to ensure proper spacing and icon positioning during state changes.',
+          'Pattern: toggle button (aria-pressed). Tests a toggle chip with longer text so spacing and icon position hold during state changes.',
       },
     },
   },
@@ -209,6 +258,14 @@ export const FilterChip: Story = {
       </div>
     `,
   }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pattern: filter chip. A toggle button that is always aria-pressed="true" while the filter is applied, with a remove icon in the right slot; click removes it. If it controls an input elsewhere, point aria-controls at that input.',
+      },
+    },
+  },
 };
 
 export const FilterChipLongText: Story = {
@@ -251,7 +308,7 @@ export const FilterChipLongText: Story = {
     docs: {
       description: {
         story:
-          'Tests filter chips with longer text content and icon-right to ensure proper spacing and prevent overlap issues.',
+          'Pattern: filter chip (aria-pressed="true" plus a right remove icon). Tests longer text so the icon does not overlap the label.',
       },
     },
   },
@@ -287,6 +344,14 @@ export const ChipGroupRadio: Story = {
       </div>
     `,
   }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pattern: single choice. Use when exactly one option may be selected (like radio buttons). Wrap in CdrChipGroup; each chip gets role="radio" and aria-checked; only the checked chip is tabbable (tabindex 0, others -1) and Arrow keys move between chips. Picking a chip deselects the others.',
+      },
+    },
+  },
 };
 
 export const ChipGroupCheckbox: Story = {
@@ -325,27 +390,27 @@ export const ChipGroupCheckbox: Story = {
       </div>
     `,
   }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pattern: multiple choice. Use when any number of options may be selected (like checkboxes). Wrap in CdrChipGroup; each chip gets role="checkbox" and aria-checked; each chip toggles on its own and does not change the others.',
+      },
+    },
+  },
 };
 
-export const Selected: Story = {
+export const ActionChip: Story = {
   render: () => ({
-    components: { CdrChip, IconHeartFill },
+    components: { CdrChip },
+    setup() {
+      const count = ref(0);
+      return { count };
+    },
     template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <CdrChip aria-pressed="true">Selected</CdrChip>
-        <CdrChip aria-pressed="true">
-          <template #icon-left>
-            <IconHeartFill inherit-color size="small" />
-          </template>
-          Selected with icon
-        </CdrChip>
-        <CdrChip aria-pressed="true">
-          <template #icon-right>
-            <IconXLg inherit-color size="small" />
-          </template>
-          Selected with icon
-        </CdrChip>
-        <CdrChip aria-pressed="true">Very Long Selected Chip Text Content</CdrChip>
+      <div>
+        <CdrChip @click="count += 1">Add to trip</CdrChip>
+        <p style="margin-top: 12px; color: #666;">Triggered {{ count }} times</p>
       </div>
     `,
   }),
@@ -353,7 +418,38 @@ export const Selected: Story = {
     docs: {
       description: {
         story:
-          'A chip is selected when it carries aria-pressed="true" (or aria-checked="true"). Hover, focus with the keyboard, and press these chips to check each selected state against Figma.',
+          'Pattern: action chip. A native <button> with no aria-pressed or aria-checked: it performs an immediate action and never stays selected, so it returns to rest after the click. This is the only story where that is correct.',
+      },
+    },
+  },
+};
+
+export const Selected: Story = {
+  render: () => ({
+    components: { SelectableChip, IconHeartFill },
+    template: `
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <SelectableChip selected>Selected</SelectableChip>
+        <SelectableChip selected>
+          <template #icon-left>
+            <IconHeartFill inherit-color size="small" />
+          </template>
+          Selected with icon
+        </SelectableChip>
+        <SelectableChip selected>
+          <template #icon-right>
+            <IconXLg inherit-color size="small" />
+          </template>
+          Selected with icon
+        </SelectableChip>
+        <SelectableChip selected>Very Long Selected Chip Text Content</SelectableChip>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: `${TOGGLE_PATTERN} These chips start selected (aria-pressed="true"); click to deselect. Hover, press, and Tab to them to check each selected state against Figma.`,
       },
     },
   },
@@ -383,47 +479,53 @@ export const DisabledChipLongText: Story = {
 
 export const MultipleChips: Story = {
   render: () => ({
-    components: { CdrChip, IconHeartStroke },
+    components: { SelectableChip, IconHeartStroke },
     template: `
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <CdrChip>Hiking</CdrChip>
-        <CdrChip aria-pressed="true">Camping</CdrChip>
-        <CdrChip>Backpacking</CdrChip>
-        <CdrChip>Climbing</CdrChip>
-        <CdrChip>
+        <SelectableChip>Hiking</SelectableChip>
+        <SelectableChip selected>Camping</SelectableChip>
+        <SelectableChip>Backpacking</SelectableChip>
+        <SelectableChip>Climbing</SelectableChip>
+        <SelectableChip>
           <template #icon-left>
             <IconHeartStroke inherit-color size="small" />
           </template>
           Favorites
-        </CdrChip>
-      </div>
-    `,
-  }),
-};
-
-export const MultipleChipsLongText: Story = {
-  render: () => ({
-    components: { CdrChip, IconHeartStroke },
-    template: `
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <CdrChip>Extended Hiking Activity</CdrChip>
-        <CdrChip aria-pressed="true">Camping Experience Weekend</CdrChip>
-        <CdrChip>Backpacking Adventure Trip</CdrChip>
-        <CdrChip>Rock Climbing Course</CdrChip>
-        <CdrChip aria-pressed="true">
-          <template #icon-left>
-            <IconHeartStroke inherit-color size="small" />
-          </template>
-          Favorite Activities List
-        </CdrChip>
+        </SelectableChip>
       </div>
     `,
   }),
   parameters: {
     docs: {
       description: {
-        story:
-          'Tests multiple chips with longer text content to ensure proper spacing and layout in flex containers.',
+        story: `${TOGGLE_PATTERN} Each chip toggles independently, so any number can be selected. For a managed set where the choice matters, use the single-choice or multiple-choice group stories instead.`,
+      },
+    },
+  },
+};
+
+export const MultipleChipsLongText: Story = {
+  render: () => ({
+    components: { SelectableChip, IconHeartStroke },
+    template: `
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <SelectableChip>Extended Hiking Activity</SelectableChip>
+        <SelectableChip selected>Camping Experience Weekend</SelectableChip>
+        <SelectableChip>Backpacking Adventure Trip</SelectableChip>
+        <SelectableChip>Rock Climbing Course</SelectableChip>
+        <SelectableChip selected>
+          <template #icon-left>
+            <IconHeartStroke inherit-color size="small" />
+          </template>
+          Favorite Activities List
+        </SelectableChip>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: `${TOGGLE_PATTERN} Checks spacing and layout in a flex container with longer text; one chip starts selected.`,
       },
     },
   },
@@ -431,10 +533,10 @@ export const MultipleChipsLongText: Story = {
 
 export const BothIconsLongText: Story = {
   render: () => ({
-    components: { CdrChip, IconHeartStroke, IconXLg },
+    components: { SelectableChip, IconHeartStroke, IconXLg },
     template: `
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <CdrChip>
+        <SelectableChip>
           <template #icon-left>
             <IconHeartStroke inherit-color size="small" />
           </template>
@@ -442,8 +544,8 @@ export const BothIconsLongText: Story = {
           <template #icon-right>
             <IconXLg inherit-color size="small" />
           </template>
-        </CdrChip>
-        <CdrChip>
+        </SelectableChip>
+        <SelectableChip>
           <template #icon-left>
             <IconHeartStroke inherit-color size="small" />
           </template>
@@ -451,15 +553,14 @@ export const BothIconsLongText: Story = {
           <template #icon-right>
             <IconXLg inherit-color size="small" />
           </template>
-        </CdrChip>
+        </SelectableChip>
       </div>
     `,
   }),
   parameters: {
     docs: {
       description: {
-        story:
-          'Tests chips with both icon-left and icon-right using longer text to ensure spacing works correctly in both directions. This would have exposed spacing issues in either icon position.',
+        story: `${TOGGLE_PATTERN} Checks spacing with both icon slots and longer text.`,
       },
     },
   },
