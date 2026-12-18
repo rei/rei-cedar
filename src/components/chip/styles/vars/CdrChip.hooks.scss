@@ -48,6 +48,9 @@
   // ITEM_DOC: Chip's border color when disabled. Override with --cdr-chip-border-disabled.
   --cdr-chip-border-disabled: var(--cdr-chip-border-disabled, var(--cdr-border-neutral));
 
+  // ITEM_DOC: Chip's icon color when disabled. Override with --cdr-chip-icon-disabled.
+  --cdr-chip-icon-disabled: var(--cdr-chip-icon-disabled, var(--cdr-control-icon-neutral));
+
   // ITEM_DOC: Selected chip's background color. Override with --cdr-chip-selected-surface.
   --cdr-chip-selected-surface: var(--cdr-chip-selected-surface, var(--cdr-control-surface-neutral));
 

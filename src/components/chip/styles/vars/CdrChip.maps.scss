@@ -52,6 +52,8 @@ $chip-colors: (
     text-disabled: var(--cdr-chip-text-disabled, var(--cdr-control-text-neutral-faint)),
     // ITEM_DOC: Chip's border color when disabled. Override with --cdr-chip-border-disabled.
     border-disabled: var(--cdr-chip-border-disabled, var(--cdr-border-neutral)),
+    // ITEM_DOC: Chip's icon color when disabled. Override with --cdr-chip-icon-disabled.
+    fill-disabled: var(--cdr-chip-icon-disabled, var(--cdr-control-icon-neutral)),
   ),
   selected: (
     // ITEM_DOC: Selected chip's background color. Override with --cdr-chip-selected-surface.

@@ -639,7 +639,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       name: '--cdr-chip-icon',
       doc: "Chip's icon color.",
       resolvesTo: 'var(--cdr-control-icon-neutral-intense)',
-      states: [],
+      states: ['disabled'],
     },
     {
       name: '--cdr-chip-surface-hover',
@@ -693,6 +693,12 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       name: '--cdr-chip-border-disabled',
       doc: "Chip's border color when disabled.",
       resolvesTo: 'var(--cdr-border-neutral)',
+      states: [],
+    },
+    {
+      name: '--cdr-chip-icon-disabled',
+      doc: "Chip's icon color when disabled.",
+      resolvesTo: 'var(--cdr-control-icon-neutral)',
       states: [],
     },
     {

@@ -47,6 +47,9 @@
 
     // ITEM_DOC: Text color of a cdr-chip when disabled
     color: map.get(maps.$chip-colors, default, text-disabled) !important;
+
+    // ITEM_DOC: Icon color of a cdr-chip when disabled
+    fill: map.get(maps.$chip-colors, default, fill-disabled) !important;
   }
 
   &:hover {

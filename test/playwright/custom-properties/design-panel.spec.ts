@@ -95,11 +95,11 @@ test('Chip panel lists the flat API and overrides the preview', async ({ page })
   await openStory(page, 'components-chip--default');
   await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
 
-  // 26 rows = the 21 published color names (13 default + 8 selected) plus the
+  // 27 rows = the 22 published color names (14 default + 8 selected) plus the
   // 5 hand-authored shape/typography rows; the count pins the enumerated API.
   const table = page.locator(`${PANEL} .docblock-argstable:visible`);
   await expect(table).toBeVisible();
-  expect(await table.locator('tbody tr').count()).toBe(26);
+  expect(await table.locator('tbody tr').count()).toBe(27);
 
   const borderRow = table
     .locator('tbody tr')

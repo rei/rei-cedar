@@ -57,6 +57,7 @@ const contract: ComponentTokenContract = {
         surface: { fullPath: 'surface-neutral-trace' },
         border: { fullPath: 'border-neutral' },
         text: 'neutral-faint',
+        icon: 'neutral',
       },
     },
     selected: {

@@ -174,6 +174,23 @@ export const ToggleChipLongText: Story = {
   ),
 };
 
+export const DisabledToggleChip: Story = {
+  render: () => ({
+    components: { CdrChip, IconHeartStroke },
+    template: `
+      <CdrChip disabled aria-pressed="false">
+        <template #icon-left>
+          <IconHeartStroke inherit-color size="small" />
+        </template>
+        Favorite
+      </CdrChip>
+    `,
+  }),
+  parameters: describe(
+    'A disabled toggle chip: use the native disabled attribute, keep aria-pressed so the state is still announced, and keep the left icon. Figma defines Disabled for unselected chips only; a disabled selected chip is a Figma gap.',
+  ),
+};
+
 // ─── Filter chips: X on the right, removes the chip ─────────────────────────
 
 const filterStory = (initial: string[], label: string) => ({
@@ -239,6 +256,23 @@ export const FilterChipLongText: Story = {
     ),
   parameters: describe(
     `${WHEN.filter} Checks right-icon spacing with longer text so the X does not overlap the label. This would have exposed the v16 to v17 render-order issue where the CSS selector broke.`,
+  ),
+};
+
+export const DisabledFilterChip: Story = {
+  render: () => ({
+    components: { CdrChip, IconXLg },
+    template: `
+      <CdrChip disabled aria-pressed="true">
+        Hiking
+        <template #icon-right>
+          <IconXLg size="small" inherit-color />
+        </template>
+      </CdrChip>
+    `,
+  }),
+  parameters: describe(
+    'A disabled filter chip: the filter stays applied but cannot be removed. Use the native disabled attribute with aria-pressed="true". Figma has no Selected + Disabled frame, so how this looks is a design question.',
   ),
 };
 
