@@ -60,6 +60,6 @@ v17.1.0 predates the semantic colors, so its values are different hexes; its beh
 
 ## Evidence / gaps
 
-- Pre/post captures in `docs/figma/captures/chip/`: post re-captured after the state alignment; `selected--1280x800.png` added.
+- Pre/post captures in `docs/figma/captures/chip/`: post re-captured after the state alignment and the story restructure (default, disabled, filter, multiple default chips, toggle, toggle selected, single choice, multiple choice). `with-icon-left` and `selected` were retired with the stories that produced them (icon-left is now toggle-only, X is filter-only).
 - Design tab: `CdrChip.design.ts` + `parameters.design` on the Chip stories; `design-panel.spec.ts` pins 26 rows (21 color hooks + 5 shape/typography).
 - Dark mode not validated (web-light only export).
