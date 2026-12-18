@@ -11,15 +11,9 @@
 // ============================================================================
 
 $checkbox-defaults: (
-  figure-radius: tokens.$cdr-radius-soft,
-  svg-box-right: 2.8rem,
-  svg-box-top: 2rem,
-  svg-top: -1.7rem,
-  svg-left: 0.35rem,
-  svg-width: 1.6rem,
-  svg-height: 1.6rem,
-  indeterminate-width: 8px,
-  indeterminate-height: 2px,
+  figure-radius: tokens.$cdr-radius-softer,
+  svg-top: 0rem,
+  svg-left: 0rem,
 );
 
 // ============================================================================
@@ -29,7 +23,7 @@ $checkbox-defaults: (
 $checkbox-colors: (
   default: (
     // ITEM_DOC: Control checkbox's background color. Override with --cdr-checkbox-control-surface.
-    background: var(--cdr-checkbox-control-surface, var(--cdr-control-surface-neutral-faint)),
+    background: var(--cdr-checkbox-control-surface, var(--cdr-control-surface-natural-faint)),
     // ITEM_DOC: Control checkbox's border color. Override with --cdr-checkbox-control-border.
     border: var(--cdr-checkbox-control-border, var(--cdr-control-border-neutral)),
     // ITEM_DOC: Control checkbox's background color on hover. Override with --cdr-checkbox-control-surface-hover.
@@ -139,6 +133,36 @@ $checkbox-colors: (
     fill-disabled: var(
         --cdr-checkbox-control-icon-checked-disabled,
         var(--cdr-control-icon-neutral)
+      ),
+  ),
+  label: (
+    // ITEM_DOC: Label checkbox's text color. Override with --cdr-checkbox-label-text.
+    text: var(--cdr-checkbox-label-text, var(--cdr-control-text-neutral-prominent)),
+    // ITEM_DOC: Label checkbox's text color when disabled. Override with --cdr-checkbox-label-text-disabled.
+    text-disabled: var(--cdr-checkbox-label-text-disabled, var(--cdr-control-text-neutral-subtle)),
+  ),
+  container: (
+    // ITEM_DOC: Container checkbox's background color. Override with --cdr-checkbox-container-surface.
+    background: var(--cdr-checkbox-container-surface, var(--cdr-control-surface-natural-faint)),
+    // ITEM_DOC: Container checkbox's background color on hover. Override with --cdr-checkbox-container-surface-hover.
+    background-hover: var(
+        --cdr-checkbox-container-surface-hover,
+        var(--cdr-control-surface-neutral-subtle)
+      ),
+    // ITEM_DOC: Container checkbox's background color on focus. Override with --cdr-checkbox-container-surface-focus.
+    background-focus-visible: var(
+        --cdr-checkbox-container-surface-focus,
+        var(--cdr-control-surface-neutral-subtle)
+      ),
+    // ITEM_DOC: Container checkbox's border color on focus. Override with --cdr-checkbox-container-border-focus.
+    border-focus-visible: var(
+        --cdr-checkbox-container-border-focus,
+        var(--cdr-control-border-neutral-intense)
+      ),
+    // ITEM_DOC: Container checkbox's background color when active. Override with --cdr-checkbox-container-surface-active.
+    background-active: var(
+        --cdr-checkbox-container-surface-active,
+        var(--cdr-control-surface-neutral)
       ),
   ),
 );

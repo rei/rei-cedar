@@ -24,6 +24,8 @@ export type CdrCheckboxProps = {
   background?: PrimarySecondary;
   /** Sets the checkbox size */
   size?: string;
+  /** Reduces the vertical padding of the row */
+  compact?: boolean;
   /** Modifies the component style variant */
   modifier?: CheckboxModifier;
   /** Model value for v-model binding */

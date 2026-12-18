@@ -53,5 +53,8 @@
 }
 
 @mixin cdr-form-figure-checkbox-checked-focus-mixin() {
+  box-shadow:
+    inset 0 0 0 1px map.get(maps.$checkbox-colors, checked, border-focus-visible),
+    0 0 0 1px map.get(maps.$checkbox-colors, checked, border-focus-visible);
   background-color: map.get(maps.$checkbox-colors, checked, background-focus-visible);
 }
