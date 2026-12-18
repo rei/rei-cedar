@@ -24,12 +24,13 @@ for (const [story, label] of [
   ['components-button--primary', 'Primary'],
   ['components-button--secondary', 'Secondary'],
   ['components-button--icon-only', 'Icon only'],
+  ['components-caption--default', 'Caption'],
   ['components-accordion--default', 'a story without parameters.design'],
 ] as const) {
   test(`Design tab is present on ${label}`, async ({ page }) => {
     await openStory(page, story);
     const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
-    await expect(design).toHaveCount(story.startsWith('components-button') ? 1 : 0);
+    await expect(design).toHaveCount(/^components-(button|caption)/.test(story) ? 1 : 0);
   });
 }
 
@@ -88,4 +89,32 @@ test("Variant stories start the panel on that variant's own values", async ({ pa
     .locator('tbody tr')
     .filter({ has: page.locator('td', { hasText: /^--cdr-button-text-hover$/ }) });
   await expect(textHoverRow.locator('select')).toHaveValue('var(--cdr-action-text-neutral-bold)');
+});
+
+test('Caption panel lists the flat API and overrides the preview', async ({ page }) => {
+  await openStory(page, 'components-caption--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  // 14 rows = the 2 published color names (summary text, cite text) plus the
+  // 12 hand-authored layout rows; the count pins the enumerated API.
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  expect(await table.locator('tbody tr').count()).toBe(14);
+
+  const textRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-caption-text$/ }) });
+  await expect(textRow.locator('select')).toHaveValue('var(--cdr-text-neutral-prominent)');
+  const citeRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-caption-cite-text$/ }) });
+  await expect(citeRow.locator('select')).toHaveValue('var(--cdr-text-neutral)');
+
+  await textRow.locator('select').selectOption('var(--cdr-text-neutral-bold)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-caption-text: var(--cdr-text-neutral-bold)');
 });
