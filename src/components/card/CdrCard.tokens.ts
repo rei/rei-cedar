@@ -27,7 +27,7 @@ const contract: ComponentTokenContract = {
       identity: 'neutral',
       element: '',
       rest: {
-        surface: { fullPath: 'surface-natural' },
+        surface: { fullPath: 'surface-neutral-trace' },
         text: { fullPath: 'text-neutral-prominent' },
       },
     },

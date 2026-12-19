@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCard from './CdrCard.vue';
-import CdrButton from '../button/CdrButton.vue';
 import CdrLink from '../link/CdrLink.vue';
 import CdrText from '../text/CdrText.vue';
 import CdrEyebrow from '../text/presets/CdrEyebrow.vue';
 import CdrHeadingSerif from '../text/presets/CdrHeadingSerif.vue';
 import CdrImg from '../image/CdrImg.vue';
 import CdrRating from '../rating/CdrRating.vue';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { cardLayoutRows } from './CdrCard.design';
 import tileImage from '../../dev/static/tile-image.jpg';
 import leadImage from '../../dev/static/lead-static.jpg';
 
@@ -16,6 +17,15 @@ const meta: Meta<typeof CdrCard> = {
   tags: ['autodocs'],
   args: {
     tag: 'article',
+  },
+  parameters: {
+    design: designParameters('card', {
+      label: 'CdrCard',
+      // CSS-module classes are hashed (`cdr-card_0-0-0`); match the stable
+      // prefix so the override lands on the card element itself.
+      selector: '[class^="cdr-card_"], [class*=" cdr-card_"]',
+      extraRows: cardLayoutRows,
+    }),
   },
 };
 
@@ -118,24 +128,6 @@ export const CardGrid: Story = {
           </CdrText>
         </CdrCard>
       </div>
-    `,
-  }),
-};
-
-export const InfoCard: Story = {
-  render: () => ({
-    components: { CdrCard, CdrText, CdrButton },
-    template: `
-      <CdrCard style="max-width: 400px; padding: 24px; text-align: center;">
-        <CdrText>
-          <div style="width: 64px; height: 64px; background: #2d5a27; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
-            <span style="color: white; font-size: 24px;">✓</span>
-          </div>
-          <h3 style="margin: 0 0 8px 0;">Thank You!</h3>
-          <p style="color: #666; margin: 0 0 16px 0;">Your membership has been renewed. You'll receive a confirmation email shortly.</p>
-        </CdrText>
-        <CdrButton modifier="secondary">View Account</CdrButton>
-      </CdrCard>
     `,
   }),
 };

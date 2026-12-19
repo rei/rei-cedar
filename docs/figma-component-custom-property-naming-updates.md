@@ -211,9 +211,9 @@ These are the Cedar contract/style changes required to match the now-correct Fig
 
 ### Card
 
-| Current Cedar hook / contract                                | Proposed Cedar hook / contract                | Files to update                                          | Status                                                                                                                |
-| ------------------------------------------------------------ | --------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `--cdr-card-surface` fallback is `surface-natural` (#f8f7f2) | Update to `neutral-trace` (#FFFFFF) per Figma | `src/components/card/CdrCard.tokens.ts`, generated hooks | Mismatch recorded; accept-or-change ruling pending in the Card design-review story (see `docs/figma/mapping/card.md`) |
+| Current Cedar hook / contract                                 | Proposed Cedar hook / contract                 | Files to update                                          | Status   |
+| ------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- | -------- |
+| `--cdr-card-surface` fallback was `surface-natural` (#f8f7f2) | Updated to `neutral-trace` (#FFFFFF) per Figma | `src/components/card/CdrCard.tokens.ts`, generated hooks | Migrated |
 
 ### Select
 

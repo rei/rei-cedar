@@ -7,6 +7,7 @@
 
 import actionColorCss from '@rei/cdr-tokens/css/color-action?raw';
 import borderColorCss from '@rei/cdr-tokens/css/color-border?raw';
+import universalColorCss from '@rei/cdr-tokens/css/color-universal?raw';
 
 /**
  * Every `--cdr-*` custom property published by the token package. The flat
@@ -14,7 +15,7 @@ import borderColorCss from '@rei/cdr-tokens/css/color-border?raw';
  * files that carry the actual declarations are imported directly.
  */
 const TOKEN_NAMES = new Set(
-  `${actionColorCss}\n${borderColorCss}`.match(/--cdr-[a-z0-9-]+/g) ?? [],
+  `${actionColorCss}\n${borderColorCss}\n${universalColorCss}`.match(/--cdr-[a-z0-9-]+/g) ?? [],
 );
 
 /** Token groups whose members are valid substitutes for one another. */
@@ -26,6 +27,8 @@ const SEMANTIC_GROUPS = new Set([
   'feedback',
   'graphic',
   'selection',
+  'surface',
+  'text',
   'universal',
 ]);
 
@@ -40,13 +43,15 @@ export interface CustomPropertyRow {
  * The token family a property resolves into, e.g. `--cdr-action-surface-brand`
  * becomes `--cdr-action-surface-`. Swapping within that family keeps the
  * override semantically valid (an action surface for an action surface).
+ * Universal surfaces swap across the whole `--cdr-surface-` set, so a card or
+ * page surface can be explored across every surface color.
  */
 function familyPrefix(value?: string): string | null {
   const match = value?.match(/^var\((--cdr-[a-z0-9-]+)\)$/);
   if (!match) return null;
   const segments = match[1].replace(/^--/, '').split('-');
   if (segments.length < 4 || !SEMANTIC_GROUPS.has(segments[1])) return null;
-  return `--${segments.slice(0, 3).join('-')}-`;
+  return `--${segments.slice(0, segments[1] === 'surface' ? 2 : 3).join('-')}-`;
 }
 
 /**

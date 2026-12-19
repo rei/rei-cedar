@@ -6,7 +6,7 @@ describe('CdrCard token contract', () => {
   });
 
   it('maps the base surface and text to Universal tokens', () => {
-    expect(contract.variants.base.rest.surface).toEqual({ fullPath: 'surface-natural' });
+    expect(contract.variants.base.rest.surface).toEqual({ fullPath: 'surface-neutral-trace' });
     expect(contract.variants.base.rest.text).toEqual({ fullPath: 'text-neutral-prominent' });
   });
 

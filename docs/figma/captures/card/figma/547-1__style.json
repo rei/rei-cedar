@@ -1,0 +1,29 @@
+{
+  "id": "547:1",
+  "name": "Hover",
+  "json": {
+    "document": {
+      "id": "547:1",
+      "name": "Hover",
+      "type": "COMPONENT",
+      "styles": { "effect": "546:8" }
+    },
+    "styles": {
+      "546:8": {
+        "key": "5a2eb8b4bc0fa4cc3b35ac007c3eb1c18211aed2",
+        "name": "Default / 4 - cdr-prominence-floating",
+        "styleType": "EFFECT",
+        "remote": true,
+        "description": ""
+      }
+    }
+  },
+  "styles": {
+    "width": "343px",
+    "height": "360px",
+    "border-radius": "4px",
+    "background": "var(--card-surface, #FFF)",
+    "box-shadow": "0 8px 8px 0 rgba(78, 77, 73, 0.20)"
+  },
+  "childrenStyles": {}
+}
