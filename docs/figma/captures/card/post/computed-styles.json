@@ -1,0 +1,194 @@
+[
+  {
+    "id": "components-card--default",
+    "w": 375,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null
+  },
+  {
+    "id": "components-card--default",
+    "w": 768,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null
+  },
+  {
+    "id": "components-card--default",
+    "w": 1280,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null
+  },
+  {
+    "id": "components-card--default",
+    "w": 1920,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null
+  },
+  {
+    "id": "components-card--product-card",
+    "w": 375,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--product-card",
+    "w": 768,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--product-card",
+    "w": 1280,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--product-card",
+    "w": 1920,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--article-card",
+    "w": 375,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--article-card",
+    "w": 768,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--article-card",
+    "w": 1280,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  },
+  {
+    "id": "components-card--article-card",
+    "w": 1920,
+    "rest": {
+      "card": {
+        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": {
+        "color": "oklch(0.39995 0.0161 82.35)",
+        "text-decoration-line": "none"
+      }
+    },
+    "hover": {
+      "color": "oklch(0.53893 0.1305 259.24)",
+      "text-decoration-line": "underline"
+    }
+  }
+]
