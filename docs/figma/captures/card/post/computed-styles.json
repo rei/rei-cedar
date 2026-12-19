@@ -4,55 +4,75 @@
     "w": 375,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": null
     },
-    "hover": null
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
   },
   {
     "id": "components-card--default",
     "w": 768,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": null
     },
-    "hover": null
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
   },
   {
     "id": "components-card--default",
     "w": 1280,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": null
     },
-    "hover": null
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
   },
   {
     "id": "components-card--default",
     "w": 1920,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": null
     },
-    "hover": null
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
   },
   {
     "id": "components-card--product-card",
     "w": 375,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -63,6 +83,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -70,7 +95,7 @@
     "w": 768,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -81,6 +106,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -88,7 +118,7 @@
     "w": 1280,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -99,6 +129,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -106,7 +141,7 @@
     "w": 1920,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -117,6 +152,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -124,7 +164,7 @@
     "w": 375,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -135,6 +175,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -142,7 +187,7 @@
     "w": 768,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -153,6 +198,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -160,7 +210,7 @@
     "w": 1280,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -171,6 +221,11 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   },
   {
@@ -178,7 +233,7 @@
     "w": 1920,
     "rest": {
       "card": {
-        "background-color": "oklch(0.97552 0.0067 97.35)",
+        "background-color": "oklch(1 0 0)",
         "color": "oklch(0.39995 0.0161 82.35)"
       },
       "link": {
@@ -189,6 +244,147 @@
     "hover": {
       "color": "oklch(0.53893 0.1305 259.24)",
       "text-decoration-line": "underline"
+    },
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--card-grid",
+    "w": 375,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--card-grid",
+    "w": 768,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--card-grid",
+    "w": 1280,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--card-grid",
+    "w": 1920,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--as-section",
+    "w": 375,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--as-section",
+    "w": 768,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--as-section",
+    "w": 1280,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
+    }
+  },
+  {
+    "id": "components-card--as-section",
+    "w": 1920,
+    "rest": {
+      "card": {
+        "background-color": "oklch(1 0 0)",
+        "color": "oklch(0.39995 0.0161 82.35)"
+      },
+      "link": null
+    },
+    "hover": null,
+    "overflow": false,
+    "consoleErrors": [],
+    "cardBg": {
+      "background-color": "oklch(1 0 0)"
     }
   }
 ]
