@@ -1,8 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCard from './CdrCard.vue';
-import CdrButton from '../button/CdrButton.vue';
 import CdrLink from '../link/CdrLink.vue';
 import CdrText from '../text/CdrText.vue';
+import CdrEyebrow from '../text/presets/CdrEyebrow.vue';
+import CdrHeadingSerif from '../text/presets/CdrHeadingSerif.vue';
+import CdrImg from '../image/CdrImg.vue';
+import CdrRating from '../rating/CdrRating.vue';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { cardLayoutRows } from './CdrCard.design';
+import tileImage from '../../dev/static/tile-image.jpg';
+import leadImage from '../../dev/static/lead-static.jpg';
 
 const meta: Meta<typeof CdrCard> = {
   title: 'Components/Card',
@@ -10,6 +17,15 @@ const meta: Meta<typeof CdrCard> = {
   tags: ['autodocs'],
   args: {
     tag: 'article',
+  },
+  parameters: {
+    design: designParameters('card', {
+      label: 'CdrCard',
+      // CSS-module classes are hashed (`cdr-card_0-0-0`); match the stable
+      // prefix so the override lands on the card element itself.
+      selector: '[class^="cdr-card_"], [class*=" cdr-card_"]',
+      extraRows: cardLayoutRows,
+    }),
   },
 };
 
@@ -35,21 +51,28 @@ export const Default: Story = {
 
 export const ProductCard: Story = {
   render: () => ({
-    components: { CdrCard, CdrButton, CdrLink, CdrText },
+    components: { CdrCard, CdrText, CdrImg, CdrRating },
+    setup: () => ({ tileImage }),
     template: `
       <CdrCard style="max-width: 280px;">
-        <div style="aspect-ratio: 1; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
-          <span style="color: #666;">Product Image</span>
+        <div style="background: var(--cdr-surface-natural); aspect-ratio: 1; display: flex; align-items: center; justify-content: center;">
+          <CdrImg :src="tileImage" alt="" style="width: 80%; height: 80%; object-fit: contain; mix-blend-mode: multiply;" />
         </div>
-        <div style="padding: 16px;">
-          <CdrText>
-            <CdrLink href="#" modifier="standalone">
-              <h3 style="margin: 0 0 8px 0;">Trail Running Shoes</h3>
-            </CdrLink>
-            <p style="color: #666; margin: 0 0 8px 0;">Lightweight and durable for all terrains</p>
-            <p style="font-weight: bold; margin: 0 0 16px 0;">$129.99</p>
+        <div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 6px;">
+          <CdrText style="margin: 0;"><strong>Arc'teryx</strong></CdrText>
+          <CdrText style="margin: 0;">
+            <a href="#" class="cdr-card__link">Beta Jacket - Men's</a>
           </CdrText>
-          <CdrButton full-width>Add to Cart</CdrButton>
+          <CdrText style="margin: 0; display: flex; align-items: center; gap: 8px;">
+            <strong style="color: #c5361b;">$359.73</strong>
+            <s style="color: #6c675e;">$599.00</s>
+            <span style="background: #c5361b; color: #fff; font-weight: bold; font-size: 12px; padding: 2px 6px; border-radius: 2px;">Save 40%</span>
+          </CdrText>
+          <CdrRating rating="4.5" count="108" size="small" compact />
+          <div aria-hidden="true" style="display: flex; gap: 8px;">
+            <span style="width: 24px; height: 24px; border-radius: 2px; background: #b3472e;"></span>
+            <span style="width: 24px; height: 24px; border-radius: 2px; background: #2f4a5c;"></span>
+          </div>
         </div>
       </CdrCard>
     `,
@@ -58,20 +81,17 @@ export const ProductCard: Story = {
 
 export const ArticleCard: Story = {
   render: () => ({
-    components: { CdrCard, CdrLink, CdrText },
+    components: { CdrCard, CdrText, CdrEyebrow, CdrHeadingSerif, CdrImg },
+    setup: () => ({ leadImage }),
     template: `
       <CdrCard style="max-width: 350px;">
-        <div style="aspect-ratio: 16/9; background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%); display: flex; align-items: center; justify-content: center;">
-          <span style="color: white;">Featured Image</span>
-        </div>
-        <div style="padding: 16px;">
-          <CdrText>
-            <span style="text-transform: uppercase; font-size: 12px; color: #666; letter-spacing: 1px;">Expert Advice</span>
-            <h3 style="margin: 8px 0;">
-              <CdrLink href="#">10 Tips for Your First Backpacking Trip</CdrLink>
-            </h3>
-            <p style="color: #666; margin: 0;">Learn essential skills and gear recommendations from our outdoor experts.</p>
-          </CdrText>
+        <CdrImg :src="leadImage" alt="" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: 70% 50%; display: block;" />
+        <div style="padding: 24px 16px 32px; display: flex; flex-direction: column; gap: 12px;">
+          <CdrEyebrow style="margin: 0;">Buying advice</CdrEyebrow>
+          <CdrHeadingSerif tag="h3" scale="scale-2" style="margin: 0;">
+            <a href="#" class="cdr-card__link">How to Choose a Car Camping Tent</a>
+          </CdrHeadingSerif>
+          <CdrText style="margin: 0;">Learn how to pick the right tent for your trips, from size and weather protection to setup and comfort.</CdrText>
         </div>
       </CdrCard>
     `,
@@ -108,24 +128,6 @@ export const CardGrid: Story = {
           </CdrText>
         </CdrCard>
       </div>
-    `,
-  }),
-};
-
-export const InfoCard: Story = {
-  render: () => ({
-    components: { CdrCard, CdrText, CdrButton },
-    template: `
-      <CdrCard style="max-width: 400px; padding: 24px; text-align: center;">
-        <CdrText>
-          <div style="width: 64px; height: 64px; background: #2d5a27; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;">
-            <span style="color: white; font-size: 24px;">✓</span>
-          </div>
-          <h3 style="margin: 0 0 8px 0;">Thank You!</h3>
-          <p style="color: #666; margin: 0 0 16px 0;">Your membership has been renewed. You'll receive a confirmation email shortly.</p>
-        </CdrText>
-        <CdrButton modifier="secondary">View Account</CdrButton>
-      </CdrCard>
     `,
   }),
 };

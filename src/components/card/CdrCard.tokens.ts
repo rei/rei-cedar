@@ -18,7 +18,7 @@ const contract: ComponentTokenContract = {
 
   defaults: {
     'border-radius': token('cdr-radius-softer'),
-    'box-shadow': token('cdr-prominence-raised'),
+    'box-shadow': token('cdr-prominence-elevated'),
     'box-shadow-hover': token('cdr-prominence-floating'),
   },
 
@@ -27,7 +27,7 @@ const contract: ComponentTokenContract = {
       identity: 'neutral',
       element: '',
       rest: {
-        surface: { fullPath: 'surface-natural' },
+        surface: { fullPath: 'surface-neutral-trace' },
         text: { fullPath: 'text-neutral-prominent' },
       },
     },

@@ -67,7 +67,7 @@ This section lists Figma variable paths that need to change, be added, or be def
 | ------------------------------------------ | ------------------- | ---------------------------- | -------- |
 | `card.base.surface` (removed `base` scope) | `card.surface`      | `--cdr-card-surface`         | Migrated |
 
-> Card text and link roles continue to use Cedar semantic tokens; no additional component variable changes are needed.
+> Card text and link roles continue to use Cedar semantic tokens; no additional component variable changes are needed. Figma web-light v9 defines only `card.surface`; the text and link hooks are Cedar-only (no Figma variable). See `docs/figma/mapping/card.md`.
 
 ### Checkbox
 
@@ -211,9 +211,9 @@ These are the Cedar contract/style changes required to match the now-correct Fig
 
 ### Card
 
-| Current Cedar hook / contract                                | Proposed Cedar hook / contract                | Files to update                                          | Status  |
-| ------------------------------------------------------------ | --------------------------------------------- | -------------------------------------------------------- | ------- |
-| `--cdr-card-surface` fallback is `surface-natural` (#f8f7f2) | Update to `neutral-trace` (#FFFFFF) per Figma | `src/components/card/CdrCard.tokens.ts`, generated hooks | Pending |
+| Current Cedar hook / contract                                 | Proposed Cedar hook / contract                 | Files to update                                          | Status   |
+| ------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- | -------- |
+| `--cdr-card-surface` fallback was `surface-natural` (#f8f7f2) | Updated to `neutral-trace` (#FFFFFF) per Figma | `src/components/card/CdrCard.tokens.ts`, generated hooks | Migrated |
 
 ### Select
 
