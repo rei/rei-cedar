@@ -28,5 +28,5 @@ Not hooks (unchanged defaults): `border-radius` `cdr-radius-softer`, `box-shadow
 
 1. **Surface mismatch (open ruling):** `--cdr-card-surface` falls back to #f8f7f2 while Figma v9 says #FFFFFF. Not changed here pending the designer's decision.
 2. **No link border hook exists.** The story text mentions link border hover; the generated surface has only `link-text` and `link-text-hover`. There is no border mapping to review.
-3. **Link hooks are not exercised by any Card story.** No story in `CdrCard.stories.ts` renders an element with `cdr-card__link` (only the demo examples and Skeleton/Choreographer do). The captures add the class to the first `a` in the card at capture time to read the hover value.
+3. **Link hooks were not exercised by Card stories:** the Product and Article stories now render a single `a.cdr-card__link` title (whole card clickable via its `::before`, no secondary links or buttons), so the link text and hover hooks apply for real. The default story has no link, so the capture script still adds the class to the first `a` when one exists.
 4. **No pre/post rendering delta:** because the contract values are unchanged, a main-vs-#260 diff of Card is expected to be empty. The existing `audits/verification/pr-260-visual-diff` run already records identical rest-state rendering.
