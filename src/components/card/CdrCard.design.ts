@@ -38,7 +38,7 @@ export const cardLayoutRows: CdrDesignRow[] = [
   },
   {
     name: '--cdr-card-box-shadow',
-    defaultValue: 'var(--cdr-prominence-raised)',
+    defaultValue: 'var(--cdr-prominence-elevated)',
     note: 'Resting elevation.',
     options: prominenceOptions,
   },

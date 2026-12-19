@@ -18,7 +18,7 @@ const contract: ComponentTokenContract = {
 
   defaults: {
     'border-radius': token('cdr-radius-softer'),
-    'box-shadow': token('cdr-prominence-raised'),
+    'box-shadow': token('cdr-prominence-elevated'),
     'box-shadow-hover': token('cdr-prominence-floating'),
   },
 

@@ -37,7 +37,7 @@ type Story = StoryObj<typeof CdrCard>;
 
 const baseDefaults: VarRow[] = [
   { name: '--cdr-card-border-radius', defaultValue: 'cdr-radius-softer' },
-  { name: '--cdr-card-box-shadow', defaultValue: 'cdr-prominence-raised' },
+  { name: '--cdr-card-box-shadow', defaultValue: 'cdr-prominence-elevated' },
   { name: '--cdr-card-box-shadow-hover', defaultValue: 'cdr-prominence-floating' },
 ];
 

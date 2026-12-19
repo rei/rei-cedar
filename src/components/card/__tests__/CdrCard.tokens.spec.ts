@@ -22,7 +22,7 @@ describe('CdrCard token contract', () => {
     });
     expect(contract.defaults['box-shadow']).toEqual({
       kind: 'token',
-      name: 'cdr-prominence-raised',
+      name: 'cdr-prominence-elevated',
     });
   });
 });
