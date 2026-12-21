@@ -468,7 +468,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-checkbox-control-surface',
       doc: "Control checkbox's background color.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
       states: ['checked', 'hover', 'focus', 'active', 'disabled'],
     },
     {
@@ -613,6 +613,48 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       name: '--cdr-checkbox-control-icon-checked-disabled',
       doc: "Control checkbox's checked icon color when disabled.",
       resolvesTo: 'var(--cdr-control-icon-neutral)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-label-text',
+      doc: "Label checkbox's text color.",
+      resolvesTo: 'var(--cdr-control-text-neutral-prominent)',
+      states: ['disabled'],
+    },
+    {
+      name: '--cdr-checkbox-label-text-disabled',
+      doc: "Label checkbox's text color when disabled.",
+      resolvesTo: 'var(--cdr-control-text-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface',
+      doc: "Container checkbox's background color.",
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-hover',
+      doc: "Container checkbox's background color on hover.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-focus',
+      doc: "Container checkbox's background color on focus.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-border-focus',
+      doc: "Container checkbox's border color on focus.",
+      resolvesTo: 'var(--cdr-control-border-neutral-intense)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-active',
+      doc: "Container checkbox's background color when active.",
+      resolvesTo: 'var(--cdr-control-surface-neutral)',
       states: [],
     },
   ],
