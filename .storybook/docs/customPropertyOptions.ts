@@ -30,6 +30,7 @@ const SEMANTIC_GROUPS = new Set([
   'feedback',
   'graphic',
   'selection',
+  'surface',
   'text',
   'universal',
 ]);

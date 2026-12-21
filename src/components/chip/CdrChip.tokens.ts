@@ -8,8 +8,11 @@ import { literal, token } from '../../../build/component-tokens/types';
  * list), so the component is Control. The static white surface and the
  * resting/disabled outlines are plain neutral content and keep their exact
  * Universal namespace via fullPath; the selected-hover outline has no Control
- * equivalent and keeps its Action namespace via fullPath. Documented overrides
- * keep their names (no hooks are generated).
+ * equivalent and keeps its Action namespace via fullPath. Overrides are
+ * published as flat `--cdr-chip-*` hooks (the default variant omits the scope;
+ * selected reads `--cdr-chip-selected-*`). They replace the retired
+ * `--cdr-chip-background-color-*`, `--cdr-chip-box-shadow-color-*`,
+ * `--cdr-chip-text-color*` and `--cdr-chip-fill-color` names.
  *
  * Cutover mode: no `legacy` section.
  *
@@ -25,6 +28,8 @@ import { literal, token } from '../../../build/component-tokens/types';
 const contract: ComponentTokenContract = {
   component: 'cdr-chip',
   prefix: '--cdr-chip',
+  hooks: true,
+  defaultVariant: 'default',
   interaction: 'control',
 
   defaults: {
@@ -45,20 +50,21 @@ const contract: ComponentTokenContract = {
         icon: 'neutral-intense',
         border: { fullPath: 'border-neutral-prominent' },
       },
-      hover: { surface: 'neutral-subtle', border: 'neutral' },
+      hover: { surface: 'neutral-subtle', border: { fullPath: 'border-neutral-prominent' } },
       'focus-visible': { surface: { fullPath: 'surface-neutral-trace' }, border: 'neutral-bold' },
-      active: { surface: 'neutral', border: 'neutral-bold' },
+      active: { surface: 'neutral', border: { fullPath: 'border-neutral-prominent' } },
       disabled: {
         surface: { fullPath: 'surface-neutral-trace' },
         border: { fullPath: 'border-neutral' },
         text: 'neutral-faint',
+        icon: 'neutral',
       },
     },
     selected: {
       identity: 'neutral',
-      rest: { surface: 'natural-bold', border: 'neutral-bold' },
+      rest: { surface: 'neutral', border: 'neutral-bold' },
       hover: { surface: 'neutral', border: { fullPath: 'action-border-neutral-prominent' } },
-      'focus-visible': { surface: 'natural-bold', border: 'neutral-bold' },
+      'focus-visible': { surface: 'neutral', border: 'neutral-bold' },
       active: { surface: 'neutral', border: 'neutral-bold' },
     },
   },
