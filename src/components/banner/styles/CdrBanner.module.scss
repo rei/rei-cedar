@@ -10,6 +10,7 @@
   .cdr-banner__main {
     background-color: map.get($colors, background);
     outline-color: map.get($colors, outline);
+    color: map.get($colors, text);
   }
 
   .cdr-banner__icon-left {
@@ -82,6 +83,7 @@
   &__message-body {
     grid-area: message-body;
     background-color: map.get(maps.$banner-colors, message-body, background);
+    color: map.get(maps.$banner-colors, message-body, text);
     padding: var(--cdr-banner-message-body-padding);
   }
 

@@ -31,6 +31,7 @@ const SEMANTIC_GROUPS = new Set([
   'graphic',
   'selection',
   'surface',
+  'text',
   'universal',
 ]);
 

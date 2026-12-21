@@ -110,6 +110,12 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       states: [],
     },
     {
+      name: '--cdr-banner-text',
+      doc: "Banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-natural)',
+      states: [],
+    },
+    {
       name: '--cdr-banner-border',
       doc: "Banner's border color.",
       resolvesTo: 'var(--cdr-feedback-border-natural)',
@@ -118,7 +124,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-icon',
       doc: "Banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-natural)',
+      resolvesTo: 'var(--cdr-feedback-icon-natural)',
       states: [],
     },
     {
@@ -136,13 +142,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-icon-stroke',
       doc: "Banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-info-surface',
       doc: "Info banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-info-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-info-text',
+      doc: "Info banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-info)',
       states: [],
     },
     {
@@ -154,7 +166,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-info-icon',
       doc: "Info banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-info)',
+      resolvesTo: 'var(--cdr-feedback-icon-info)',
       states: [],
     },
     {
@@ -172,13 +184,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-info-icon-stroke',
       doc: "Info banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-success-surface',
       doc: "Success banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-success-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-success-text',
+      doc: "Success banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-success)',
       states: [],
     },
     {
@@ -190,7 +208,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-success-icon',
       doc: "Success banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-success)',
+      resolvesTo: 'var(--cdr-feedback-icon-success)',
       states: [],
     },
     {
@@ -208,13 +226,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-success-icon-stroke',
       doc: "Success banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-warning-surface',
       doc: "Warning banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-warning-faint)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-warning-text',
+      doc: "Warning banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-warning)',
       states: [],
     },
     {
@@ -226,7 +250,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-warning-icon',
       doc: "Warning banner's icon color.",
-      resolvesTo: 'var(--cdr-feedback-border-warning)',
+      resolvesTo: 'var(--cdr-feedback-icon-warning)',
       states: [],
     },
     {
@@ -244,13 +268,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-warning-icon-stroke',
       doc: "Warning banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-error-surface',
       doc: "Error banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-error-trace)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-error-text',
+      doc: "Error banner's text color.",
+      resolvesTo: 'var(--cdr-feedback-text-error)',
       states: [],
     },
     {
@@ -280,13 +310,19 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-error-icon-stroke',
       doc: "Error banner's icon stroke.",
-      resolvesTo: 'var(--cdr-feedback-icon-neutral)',
+      resolvesTo: 'var(--cdr-graphic-border-natural)',
       states: [],
     },
     {
       name: '--cdr-banner-message-body-surface',
       doc: "Message body banner's background color.",
       resolvesTo: 'var(--cdr-feedback-surface-neutral-trace)',
+      states: [],
+    },
+    {
+      name: '--cdr-banner-message-body-text',
+      doc: "Message body banner's text color.",
+      resolvesTo: 'var(--cdr-text-primary)',
       states: [],
     },
     {
@@ -298,6 +334,56 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-info-action-icon',
       doc: "Info action banner's icon color.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+  ],
+  breadcrumb: [
+    {
+      name: '--cdr-breadcrumb-default-text',
+      doc: "Default breadcrumb's text color.",
+      resolvesTo: 'var(--cdr-action-text-neutral-prominent)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-hover',
+      doc: "Default breadcrumb's text color on hover.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-focus',
+      doc: "Default breadcrumb's text color on focus.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-default-text-active',
+      doc: "Default breadcrumb's text color when active.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text',
+      doc: "Ellipsis breadcrumb's text color.",
+      resolvesTo: 'var(--cdr-action-text-neutral-prominent)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-hover',
+      doc: "Ellipsis breadcrumb's text color on hover.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-focus',
+      doc: "Ellipsis breadcrumb's text color on focus.",
+      resolvesTo: 'var(--cdr-action-text-trigger)',
+      states: [],
+    },
+    {
+      name: '--cdr-breadcrumb-ellipsis-text-active',
+      doc: "Ellipsis breadcrumb's text color when active.",
       resolvesTo: 'var(--cdr-action-text-trigger)',
       states: [],
     },
@@ -468,7 +554,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-checkbox-control-surface',
       doc: "Control checkbox's background color.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
       states: ['checked', 'hover', 'focus', 'active', 'disabled'],
     },
     {
@@ -613,6 +699,48 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       name: '--cdr-checkbox-control-icon-checked-disabled',
       doc: "Control checkbox's checked icon color when disabled.",
       resolvesTo: 'var(--cdr-control-icon-neutral)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-label-text',
+      doc: "Label checkbox's text color.",
+      resolvesTo: 'var(--cdr-control-text-neutral-prominent)',
+      states: ['disabled'],
+    },
+    {
+      name: '--cdr-checkbox-label-text-disabled',
+      doc: "Label checkbox's text color when disabled.",
+      resolvesTo: 'var(--cdr-control-text-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface',
+      doc: "Container checkbox's background color.",
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-hover',
+      doc: "Container checkbox's background color on hover.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-focus',
+      doc: "Container checkbox's background color on focus.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-border-focus',
+      doc: "Container checkbox's border color on focus.",
+      resolvesTo: 'var(--cdr-control-border-neutral-intense)',
+      states: [],
+    },
+    {
+      name: '--cdr-checkbox-container-surface-active',
+      doc: "Container checkbox's background color when active.",
+      resolvesTo: 'var(--cdr-control-surface-neutral)',
       states: [],
     },
   ],

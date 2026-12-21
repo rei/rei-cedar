@@ -81,6 +81,15 @@ describe('CdrCheckbox', () => {
       it('renders correctly', async () => {
         expect(wrapper.element).toMatchSnapshot();
       });
+
+      it('exposes the mixed state on the native input and clears it', async () => {
+        const input = wrapper.find('input');
+        expect(input.element.indeterminate).toBe(true);
+        expect(input.attributes('indeterminate')).toBeDefined();
+        await wrapper.setProps({ indeterminate: false });
+        expect(input.element.indeterminate).toBe(false);
+        expect(input.attributes('indeterminate')).toBeUndefined();
+      });
     });
 
     describe('when modelValue is set to false', () => {

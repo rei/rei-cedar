@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrBanner from './CdrBanner.vue';
+import { bannerLayoutRows } from './CdrBanner.design';
 import CustomPropertiesReference from '../../../.storybook/docs/CustomPropertiesReference.vue';
 import type { VarRow } from '../../../.storybook/docs/customPropertiesDoc';
 import CustomPropertiesDocsPage from '../../../.storybook/docs/CustomPropertiesDocsPage';
@@ -35,22 +36,10 @@ type Story = StoryObj<typeof CdrBanner>;
 // pnpm storybook:hook-docs; the base defaults below are the only
 // hand-authored values on this page.
 
-const baseDefaults: VarRow[] = [
-  { name: '--cdr-banner-left-border-width', defaultValue: '0.4rem' },
-  { name: '--cdr-banner-left-border-style', defaultValue: 'solid' },
-  { name: '--cdr-banner-main-min-height', defaultValue: '3.2rem' },
-  { name: '--cdr-banner-message-padding', defaultValue: 'cdr-space-half-x' },
-  { name: '--cdr-banner-message-body-padding', defaultValue: 'cdr-space-half-x' },
-  { name: '--cdr-banner-icon-left-size', defaultValue: '2.2rem' },
-  { name: '--cdr-banner-icon-left-margin', defaultValue: 'cdr-space-quarter-x' },
-  { name: '--cdr-banner-icon-left-stroke-width', defaultValue: '0.4rem' },
-  { name: '--cdr-banner-icon-left-paint-order', defaultValue: 'stroke fill' },
-  { name: '--cdr-banner-icon-right-size', defaultValue: '2rem' },
-  { name: '--cdr-banner-info-action-max-height', defaultValue: '3.2rem' },
-  { name: '--cdr-banner-info-action-width', defaultValue: '4rem' },
-  { name: '--cdr-banner-info-action-icon-size', defaultValue: '2.2rem' },
-  { name: '--cdr-banner-prominence', defaultValue: 'cdr-prominence-raised' },
-];
+const baseDefaults: VarRow[] = bannerLayoutRows.map(({ name, defaultValue = '' }) => ({
+  name,
+  defaultValue,
+}));
 
 export const Reference: Story = {
   name: 'Reference',
