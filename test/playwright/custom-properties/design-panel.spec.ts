@@ -119,3 +119,36 @@ test('Banner status stories list only their own scope and override the root elem
     )
     .toContain('--cdr-banner-icon-left-size: 2.4rem');
 });
+
+test('Checkbox panel lists the flat API and starts on the v9 rest surface', async ({ page }) => {
+  await openStory(page, 'components-checkbox--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+
+  const surfaceRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-checkbox-control-surface$/ }) });
+  await expect(surfaceRow.locator('select')).toHaveValue(
+    'var(--cdr-control-surface-natural-faint)',
+  );
+
+  await surfaceRow.locator('select').selectOption('var(--cdr-control-surface-neutral-subtle)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-checkbox-control-surface: var(--cdr-control-surface-neutral-subtle)');
+
+  // The label and container hooks are part of the same flat API.
+  for (const name of [
+    '--cdr-checkbox-label-text',
+    '--cdr-checkbox-container-surface-hover',
+    '--cdr-checkbox-container-border-focus',
+    '--cdr-checkbox-figure-radius',
+  ]) {
+    await expect(table.locator('tbody tr td', { hasText: new RegExp(`^${name}$`) })).toHaveCount(1);
+  }
+});

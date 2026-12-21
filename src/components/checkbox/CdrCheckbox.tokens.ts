@@ -30,22 +30,16 @@ const contract: ComponentTokenContract = {
   defaultVariant: 'default',
 
   defaults: {
-    'figure-radius': token('cdr-radius-soft'),
-    'svg-box-right': literal('2.8rem'),
-    'svg-box-top': literal('2rem'),
-    'svg-top': literal('-1.7rem'),
-    'svg-left': literal('0.35rem'),
-    'svg-width': literal('1.6rem'),
-    'svg-height': literal('1.6rem'),
-    'indeterminate-width': literal('8px'),
-    'indeterminate-height': literal('2px'),
+    'figure-radius': token('cdr-radius-softer'),
+    'svg-top': literal('0rem'),
+    'svg-left': literal('0rem'),
   },
 
   variants: {
     default: {
       identity: 'neutral',
       element: 'control',
-      rest: { surface: 'neutral-faint', border: 'neutral' },
+      rest: { surface: 'natural-faint', border: 'neutral' },
       hover: { surface: 'neutral-subtle', border: 'neutral-intense' },
       'focus-visible': { surface: 'neutral-subtle', border: 'neutral-intense' },
       active: { surface: 'neutral-subtle', border: 'neutral-intense' },
@@ -76,6 +70,20 @@ const contract: ComponentTokenContract = {
         border: 'neutral-faint',
         icon: 'neutral',
       },
+    },
+    label: {
+      identity: 'neutral',
+      element: 'label',
+      rest: { text: 'neutral-prominent' },
+      disabled: { text: 'neutral-subtle' },
+    },
+    container: {
+      identity: 'neutral',
+      element: 'container',
+      rest: { surface: 'natural-faint' },
+      hover: { surface: 'neutral-subtle' },
+      'focus-visible': { surface: 'neutral-subtle', border: 'neutral-intense' },
+      active: { surface: 'neutral' },
     },
   },
 };

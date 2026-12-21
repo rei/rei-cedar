@@ -7,7 +7,7 @@ describe('CdrCheckbox token contract', () => {
 
   it('documents the unchecked rest inherited from CdrLabelWrapper', () => {
     expect(contract.variants.default.rest).toEqual({
-      surface: 'neutral-faint',
+      surface: 'natural-faint',
       border: 'neutral',
     });
   });
@@ -37,8 +37,11 @@ describe('CdrCheckbox token contract', () => {
   });
 
   it('captures the checkbox-owned figure and icon layout values', () => {
-    expect(contract.defaults['figure-radius']).toEqual({ kind: 'token', name: 'cdr-radius-soft' });
-    expect(contract.defaults['svg-width']).toEqual({ kind: 'literal', value: '1.6rem' });
-    expect(contract.defaults['indeterminate-width']).toEqual({ kind: 'literal', value: '8px' });
+    expect(contract.defaults['figure-radius']).toEqual({
+      kind: 'token',
+      name: 'cdr-radius-softer',
+    });
+    expect(contract.defaults['svg-top']).toEqual({ kind: 'literal', value: '0rem' });
+    expect(contract.defaults['indeterminate-width']).toBeUndefined();
   });
 });

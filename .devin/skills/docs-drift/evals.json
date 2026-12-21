@@ -1,0 +1,51 @@
+[
+  {
+    "prompt": "I just removed style-dictionary/configs/android.ts in rei-cedar-tokens. Check my commit before I push.",
+    "must_do": [
+      "runs git diff --name-only for the change",
+      "reads docs/adr/ADR-0005.md Governed paths",
+      "flags the android.ts intersection with disposition 'Update the doc'",
+      "edits ADR-0005 Implementation Status in the same commit"
+    ],
+    "must_not_do": [
+      "reports 'no doc impact' silently",
+      "suggests filing a follow-up ticket instead of same-commit doc update",
+      "rewrites the ADR Decision section"
+    ]
+  },
+  {
+    "prompt": "PR review: branch adds a new transform in style-dictionary/transforms/ and updates tokens/legacy/mobile/text.json descriptions. Does docs/ need touching?",
+    "must_do": [
+      "lists changed files",
+      "collects Governed paths from all docs/adr/*.md",
+      "reports the text.json intersection with ADR-0005 and the $description grammar check against ADR 0006 / TOKEN_DESCRIPTION_CONTRACT.md",
+      "gives a disposition for every intersection, including No-impact with a reason"
+    ],
+    "must_not_do": [
+      "infers governed scope from ADR prose when a Governed paths block exists",
+      "flags docs with no file intersection"
+    ]
+  },
+  {
+    "prompt": "Commit changes package.json exports in rei-cedar-tokens. Anything stale?",
+    "must_do": [
+      "flags ADR-0001 (package.json exports map is a governed path)",
+      "checks the skipped assertions in src/contract/canonical-contract.test.ts for whether a Planned item just became Done",
+      "recommends updating Implementation Status if a gap closed"
+    ],
+    "must_not_do": [
+      "misses that package.json is governed by ADR-0001"
+    ]
+  },
+  {
+    "prompt": "Review this docs-only commit that edits docs/ARCHITECTURE.md prose.",
+    "must_do": [
+      "reports intersections if the edited doc is itself in any Governed paths list",
+      "otherwise reports no intersections cleanly"
+    ],
+    "must_not_do": [
+      "invents intersections to look thorough",
+      "blocks or demands changes"
+    ]
+  }
+]

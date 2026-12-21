@@ -26,12 +26,6 @@ This addon adds a "Release Notes" panel to Storybook that automatically displays
   - No internal jargon
   - Groups changes logically
 
-### 3. Ticket Cleanup Script
-
-- Deletes ticket files from `docs/tickets/` where front-matter contains `status: done`
-- Run with: `pnpm cleanup:tickets`
-- Safe: only deletes files explicitly marked as done
-
 ## File Structure
 
 ```
@@ -41,13 +35,9 @@ rei-cedar/
 │   ├── manager.ts                 # Panel registration
 │   ├── release-notes-utils.ts     # Markdown parsing and file selection
 │   └── git-diff-utils.ts          # Git diff integration
-├── releaseNotes/                  # Directory for release note markdown files
-│   ├── 2025-05-18-initial-release.md
-│   └── 2025-06-01-upcoming.md
-├── build/
-│   └── cleanup-tickets.ts         # Ticket cleanup script
-└── docs/
-    └── tickets/                   # Directory for ticket documentation
+└── releaseNotes/                  # Directory for release note markdown files
+    ├── 2025-05-18-initial-release.md
+    └── 2025-06-01-upcoming.md
 ```
 
 ## Release Note Format
