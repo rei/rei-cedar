@@ -274,7 +274,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-banner-error-surface',
       doc: "Error banner's background color.",
-      resolvesTo: 'var(--cdr-feedback-surface-error-trace)',
+      resolvesTo: 'var(--cdr-feedback-surface-error-faint)',
       states: [],
     },
     {
@@ -528,7 +528,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-card-surface',
       doc: "Card's background color.",
-      resolvesTo: 'var(--cdr-surface-natural)',
+      resolvesTo: 'var(--cdr-surface-neutral-trace)',
       states: [],
     },
     {

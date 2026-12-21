@@ -1,0 +1,29 @@
+{
+  "id": "547:0",
+  "name": "State=Rest",
+  "json": {
+    "document": {
+      "id": "547:0",
+      "name": "State=Rest",
+      "type": "COMPONENT",
+      "styles": { "effect": "41:23" }
+    },
+    "styles": {
+      "41:23": {
+        "key": "8c06ae937fc0cde40285aa0b3e86f65f435cc04a",
+        "name": "Default / 3 - cdr-prominence-elevated",
+        "styleType": "EFFECT",
+        "remote": true,
+        "description": ""
+      }
+    }
+  },
+  "styles": {
+    "width": "343px",
+    "height": "360px",
+    "border-radius": "4px",
+    "background": "var(--card-surface, #FFF)",
+    "box-shadow": "0 4px 4px 0 rgba(78, 77, 73, 0.20)"
+  },
+  "childrenStyles": {}
+}
