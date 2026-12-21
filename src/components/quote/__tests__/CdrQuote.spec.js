@@ -19,6 +19,17 @@ describe('CdrQuote', () => {
     });
   });
 
+  it('uses phrasing content for inline quote summaries', () => {
+    const wrapper = mount(CdrQuote, {
+      props: { tag: 'q', summary: 'An inline quote', citation: 'Author' },
+    });
+
+    expect(wrapper.element.tagName).toBe('Q');
+    expect(wrapper.find('p').exists()).toBe(false);
+    expect(wrapper.find('span').text()).toBe('An inline quote');
+    expect(wrapper.find('cite').text()).toBe('Author');
+  });
+
   describe('pullquote', () => {
     let wrapper;
     beforeEach(() => {

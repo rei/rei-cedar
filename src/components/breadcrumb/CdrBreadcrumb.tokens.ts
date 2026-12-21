@@ -25,6 +25,7 @@ const contract: ComponentTokenContract = {
   component: 'cdr-breadcrumb',
   prefix: '--cdr-breadcrumb',
   interaction: 'action',
+  hooks: true,
 
   // Base values grabbed from the existing stylesheet — every declaration in the
   // module consumes one of these properties instead of repeating the literal.

@@ -1,0 +1,56 @@
+// ============================================================================
+// GENERATED FILE — do not edit manually
+// Source: src/components/breadcrumb/CdrBreadcrumb.tokens.ts
+// Regenerate: npx tsx build/generate-component-maps.ts
+// Documentation-only hook surface for docgen; not imported at runtime.
+// ============================================================================
+
+.cdr-breadcrumb {
+  // ITEM_DOC: Default breadcrumb's text color. Override with --cdr-breadcrumb-default-text.
+  --cdr-breadcrumb-default-text: var(
+    --cdr-breadcrumb-default-text,
+    var(--cdr-action-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Default breadcrumb's text color on hover. Override with --cdr-breadcrumb-default-text-hover.
+  --cdr-breadcrumb-default-text-hover: var(
+    --cdr-breadcrumb-default-text-hover,
+    var(--cdr-action-text-trigger)
+  );
+
+  // ITEM_DOC: Default breadcrumb's text color on focus. Override with --cdr-breadcrumb-default-text-focus.
+  --cdr-breadcrumb-default-text-focus: var(
+    --cdr-breadcrumb-default-text-focus,
+    var(--cdr-action-text-trigger)
+  );
+
+  // ITEM_DOC: Default breadcrumb's text color when active. Override with --cdr-breadcrumb-default-text-active.
+  --cdr-breadcrumb-default-text-active: var(
+    --cdr-breadcrumb-default-text-active,
+    var(--cdr-action-text-trigger)
+  );
+
+  // ITEM_DOC: Ellipsis breadcrumb's text color. Override with --cdr-breadcrumb-ellipsis-text.
+  --cdr-breadcrumb-ellipsis-text: var(
+    --cdr-breadcrumb-ellipsis-text,
+    var(--cdr-action-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Ellipsis breadcrumb's text color on hover. Override with --cdr-breadcrumb-ellipsis-text-hover.
+  --cdr-breadcrumb-ellipsis-text-hover: var(
+    --cdr-breadcrumb-ellipsis-text-hover,
+    var(--cdr-action-text-trigger)
+  );
+
+  // ITEM_DOC: Ellipsis breadcrumb's text color on focus. Override with --cdr-breadcrumb-ellipsis-text-focus.
+  --cdr-breadcrumb-ellipsis-text-focus: var(
+    --cdr-breadcrumb-ellipsis-text-focus,
+    var(--cdr-action-text-trigger)
+  );
+
+  // ITEM_DOC: Ellipsis breadcrumb's text color when active. Override with --cdr-breadcrumb-ellipsis-text-active.
+  --cdr-breadcrumb-ellipsis-text-active: var(
+    --cdr-breadcrumb-ellipsis-text-active,
+    var(--cdr-action-text-trigger)
+  );
+}

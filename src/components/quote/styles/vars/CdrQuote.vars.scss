@@ -9,9 +9,10 @@
     @include tokens.cdr-text-utility-sans-100;
 
     // ITEM_DOC: Text color of a cdr-quote citation
+    // Figma v9: quote.attribution.text = #746E63 (Secondary/text) -> --cdr-text-neutral
     color: var(
       --cdr-quote-cite-text-color,
-      var(--cdr-color-text-secondary, #{tokens.$cdr-color-text-secondary})
+      var(--cdr-text-neutral, var(--cdr-color-text-secondary, #746e63))
     );
     display: block;
   }
@@ -25,9 +26,10 @@
   letter-spacing: -0.08rem;
 
   // ITEM_DOC: Text color of cdr-quote content
+  // Figma v9: quote.text = #4C473E (Primary/text)
   color: var(
     --cdr-quote-content-text-color,
-    var(--cdr-color-text-primary, #{tokens.$cdr-color-text-primary})
+    var(--cdr-text-neutral-prominent, var(--cdr-color-text-primary, #4c473e))
   );
   margin: 0;
 
@@ -45,9 +47,10 @@
   border-style: solid;
 
   // ITEM_DOC: Border color of a cdr-quote pull container
+  // Figma v9: quote.border = #CECAC3 (Primary/border) -> --cdr-border-neutral
   border-color: var(
     --cdr-quote-pull-container-border-color,
-    var(--cdr-color-border-primary, #{tokens.$cdr-color-border-primary})
+    var(--cdr-border-neutral, var(--cdr-color-border-primary, #cecac3))
   );
 
   @include tokens.cdr-xs-mq-up {

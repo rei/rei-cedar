@@ -25,6 +25,7 @@ const modifierClass = computed(() => (props.modifier ? `${baseClass}--${props.mo
 const sizeClass = computed(() =>
   props.size ? responsiveModifyClass(baseClass, '', props.size) : '',
 );
+const compactClass = computed(() => (props.compact ? `${baseClass}--compact` : ''));
 const disabledClass = computed(() => (props.disabled ? `${baseClass}--disabled` : ''));
 </script>
 <template>
@@ -37,6 +38,7 @@ const disabledClass = computed(() => (props.disabled ? `${baseClass}--disabled` 
           `cdr-label-wrapper--${background}`,
           disabledClass,
           modifierClass,
+          compactClass,
           sizeClass,
         ).concat(` ${labelClass || ''}`)
       "
