@@ -9,7 +9,7 @@
   // ITEM_DOC: Control checkbox's background color. Override with --cdr-checkbox-control-surface.
   --cdr-checkbox-control-surface: var(
     --cdr-checkbox-control-surface,
-    var(--cdr-control-surface-neutral-faint)
+    var(--cdr-control-surface-natural-faint)
   );
 
   // ITEM_DOC: Control checkbox's border color. Override with --cdr-checkbox-control-border.
@@ -154,5 +154,47 @@
   --cdr-checkbox-control-icon-checked-disabled: var(
     --cdr-checkbox-control-icon-checked-disabled,
     var(--cdr-control-icon-neutral)
+  );
+
+  // ITEM_DOC: Label checkbox's text color. Override with --cdr-checkbox-label-text.
+  --cdr-checkbox-label-text: var(
+    --cdr-checkbox-label-text,
+    var(--cdr-control-text-neutral-prominent)
+  );
+
+  // ITEM_DOC: Label checkbox's text color when disabled. Override with --cdr-checkbox-label-text-disabled.
+  --cdr-checkbox-label-text-disabled: var(
+    --cdr-checkbox-label-text-disabled,
+    var(--cdr-control-text-neutral-subtle)
+  );
+
+  // ITEM_DOC: Container checkbox's background color. Override with --cdr-checkbox-container-surface.
+  --cdr-checkbox-container-surface: var(
+    --cdr-checkbox-container-surface,
+    var(--cdr-control-surface-natural-faint)
+  );
+
+  // ITEM_DOC: Container checkbox's background color on hover. Override with --cdr-checkbox-container-surface-hover.
+  --cdr-checkbox-container-surface-hover: var(
+    --cdr-checkbox-container-surface-hover,
+    var(--cdr-control-surface-neutral-subtle)
+  );
+
+  // ITEM_DOC: Container checkbox's background color on focus. Override with --cdr-checkbox-container-surface-focus.
+  --cdr-checkbox-container-surface-focus: var(
+    --cdr-checkbox-container-surface-focus,
+    var(--cdr-control-surface-neutral-subtle)
+  );
+
+  // ITEM_DOC: Container checkbox's border color on focus. Override with --cdr-checkbox-container-border-focus.
+  --cdr-checkbox-container-border-focus: var(
+    --cdr-checkbox-container-border-focus,
+    var(--cdr-control-border-neutral-intense)
+  );
+
+  // ITEM_DOC: Container checkbox's background color when active. Override with --cdr-checkbox-container-surface-active.
+  --cdr-checkbox-container-surface-active: var(
+    --cdr-checkbox-container-surface-active,
+    var(--cdr-control-surface-neutral)
   );
 }

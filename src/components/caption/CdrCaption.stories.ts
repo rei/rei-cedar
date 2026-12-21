@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrCaption from './CdrCaption.vue';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { captionLayoutRows } from './CdrCaption.design';
 
 const meta: Meta<typeof CdrCaption> = {
   title: 'Components/Caption',
@@ -9,6 +11,15 @@ const meta: Meta<typeof CdrCaption> = {
     summary:
       'Lorem ipsum dolor sit amet consectetur adipisicing elit. At perferendis reiciendis sapiente delectus commodi eaque sunt aperiam ex aliquam.',
     credit: 'Photo by John Doe',
+  },
+  parameters: {
+    design: designParameters('caption', {
+      label: 'CdrCaption',
+      // CSS-module classes are hashed (`cdr-caption_0-0-0`); match the stable
+      // prefix so the override lands on the component element itself.
+      selector: '[class^="cdr-caption_"], [class*=" cdr-caption_"]',
+      extraRows: captionLayoutRows,
+    }),
   },
 };
 

@@ -13,8 +13,8 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './test/playwright',
-  /* Requires a sibling rei-cedar-component-variables checkout; run via playwright.component-variables.config.ts */
-  testIgnore: ['**/component-variables/**', '**/custom-properties/**'],
+  /* These suites need a Storybook server; run them via their dedicated configs. */
+  testIgnore: ['**/component-variables/**', '**/custom-properties/**', '**/quote.spec.ts'],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -73,10 +73,19 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'pnpm run dev',
-    url: 'http://localhost:3000/rei-cedar/',
-    reuseExistingServer: !process.env.CI,
-    stdout: 'pipe',
-  },
+  webServer: [
+    {
+      command: 'pnpm run dev',
+      url: 'http://localhost:3000/rei-cedar/',
+      reuseExistingServer: !process.env.CI,
+      stdout: 'pipe',
+    },
+    {
+      command: 'pnpm exec storybook dev -p 6006 --ci',
+      url: 'http://localhost:6006/iframe.html',
+      reuseExistingServer: !process.env.CI,
+      timeout: 180_000,
+      stdout: 'pipe',
+    },
+  ],
 });

@@ -75,6 +75,8 @@ const props = defineProps({
     default: '',
     validator: (value: string) => propValidator(value, ['', 'hide-figure']),
   },
+  /** Reduces the vertical padding of the row. Can be combined with any modifier. */
+  compact: Boolean,
   /** @ignore */
   modelValue: {
     type: [String, Number, Boolean, Object, Array, Symbol, Function],
@@ -95,21 +97,18 @@ const emits = defineEmits({
 /**
  * Custom directive to manage indeterminate state on checkbox input
  */
+const syncIndeterminate = (el: HTMLElement, value: unknown) => {
+  (el as HTMLInputElement).indeterminate = !!value;
+  if (value) {
+    el.setAttribute('indeterminate', String(value));
+    return;
+  }
+  el.removeAttribute('indeterminate');
+};
+
 const vIndeterminate: Directive<HTMLElement> = {
-  mounted(el, binding) {
-    if (binding.value) {
-      el.setAttribute('indeterminate', binding.value);
-      return;
-    }
-    el.removeAttribute('indeterminate');
-  },
-  updated(el, binding) {
-    if (binding.value) {
-      el.setAttribute('indeterminate', binding.value);
-      return;
-    }
-    el.removeAttribute('indeterminate');
-  },
+  mounted: (el, binding) => syncIndeterminate(el, binding.value),
+  updated: (el, binding) => syncIndeterminate(el, binding.value),
 };
 
 const style: Record<string, string> = useCssModule();
@@ -131,6 +130,7 @@ const checkboxModel = computed({
     :class="style[baseClass]"
     :size="size"
     :modifier="modifier"
+    :compact="compact"
     :label-class="labelClass"
     :content-class="contentClass"
     :background="background"

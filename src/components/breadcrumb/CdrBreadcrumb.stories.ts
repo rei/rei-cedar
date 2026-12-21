@@ -1,148 +1,106 @@
+import { computed } from 'vue';
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrBreadcrumb from './CdrBreadcrumb.vue';
 import type { BreadcrumbItem } from './types';
 
-const meta: Meta<typeof CdrBreadcrumb> = {
+const trails = {
+  'Short names': ['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6', 'Item 7'],
+  'Average names': [
+    'Breadcrumb 1',
+    'Longer Breadcrumb 2',
+    'Breadcrumb 3',
+    'Really Really Long Breadcrumb 4',
+    'Breadcrumb 5',
+    'Breadcrumb 6',
+    'Breadcrumb 7',
+  ],
+  'Long names': [
+    'Long Breadcrumb Item 1',
+    'Super Long Breadcrumb Item 2',
+    'Super Really Long Breadcrumb Item 3',
+    'Super Really Long Breadcrumb Item 4',
+    'Super Really Long Breadcrumb Item 5',
+    'Super Really Long Breadcrumb Item 6',
+    'Super Really Long Breadcrumb Item 7',
+  ],
+  'REI product trail': [
+    'Clothing',
+    'Clothing Accessories',
+    'Gloves and Mittens',
+    'Gloves',
+    'Snowsports Gloves',
+    'Cross-Country Ski Gloves',
+    "Women's Cross-Country Ski Gloves",
+  ],
+} as const;
+
+type TrailName = keyof typeof trails;
+type BreadcrumbStoryArgs = InstanceType<typeof CdrBreadcrumb>['$props'] & {
+  trail: TrailName;
+  itemCount: number;
+};
+
+const buildItems = (trail: TrailName, itemCount: number): BreadcrumbItem[] =>
+  trails[trail].slice(0, itemCount).map((name) => ({ item: { url: 'http://rei.com', name } }));
+
+const meta: Meta<BreadcrumbStoryArgs> = {
   title: 'Components/Breadcrumb',
   component: CdrBreadcrumb,
   tags: ['autodocs'],
   args: {
     truncationEnabled: true,
+    trail: 'Average names',
+    itemCount: 5,
+  },
+  argTypes: {
+    // `items` is an array of objects, which Storybook would render as a raw JSON editor. The
+    // two controls below build it instead, so the playground needs no code.
+    items: { table: { disable: true }, control: false },
+    trail: {
+      name: 'Trail names',
+      description: 'Which set of link names the playground builds the trail from.',
+      control: 'radio',
+      options: Object.keys(trails),
+      table: { category: 'Playground' },
+    },
+    itemCount: {
+      name: 'Number of items',
+      description: 'How many links the trail contains.',
+      control: { type: 'range', min: 1, max: 7, step: 1 },
+      table: { category: 'Playground' },
+    },
+    truncationEnabled: { control: 'boolean' },
+    id: { control: 'text' },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof CdrBreadcrumb>;
+type Story = StoryObj<BreadcrumbStoryArgs>;
 
-const shortBreadcrumbItems: BreadcrumbItem[] = [
-  {
-    item: {
-      url: 'http://google.com',
-      name: 'Item 1',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Item 2',
-    },
-  },
-];
+const bindings = (args: BreadcrumbStoryArgs) => {
+  const { trail, itemCount, ...rest } = args;
+  return { ...rest, items: buildItems(trail, itemCount) };
+};
 
-const averageBreadcrumbItems: BreadcrumbItem[] = [
-  {
-    item: {
-      url: 'http://google.com',
-      name: 'Breadcrumb 1',
-    },
+const render: Story['render'] = (args) => ({
+  components: { CdrBreadcrumb },
+  setup() {
+    const props = computed(() => bindings(args));
+    return { props };
   },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Longer Breadcrumb 2',
-    },
-  },
-  {
-    item: {
-      url: 'http://yahoo.com',
-      name: 'Breadcrumb 3',
-    },
-  },
-  {
-    item: {
-      url: 'http://bing.com',
-      name: 'Really Really Long Breadcrumb 4',
-    },
-  },
-  {
-    item: {
-      url: 'http://bing.com',
-      name: 'Breadcrumb 5',
-    },
-  },
-];
-
-const superLongBreadcrumbItems: BreadcrumbItem[] = [
-  {
-    item: {
-      url: 'http://google.com',
-      name: 'Long Breadcrumb Item 1',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Super Long Breadcrumb Item 2',
-    },
-  },
-  {
-    item: {
-      url: 'http://yahoo.com',
-      name: 'Super Really Long Breadcrumb Item 3',
-    },
-  },
-];
-
-const reiExampleBreadcrumbItems: BreadcrumbItem[] = [
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Clothing',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Clothing Accessories',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Gloves and Mittens',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Gloves',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Snowsports Gloves',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: 'Cross-Country Ski Gloves',
-    },
-  },
-  {
-    item: {
-      url: 'http://rei.com',
-      name: "Women's Cross-Country Ski Gloves",
-    },
-  },
-];
+  template: '<CdrBreadcrumb v-bind="props" />',
+});
 
 /**
  * Two-item breadcrumb - no truncation occurs
  */
 export const TwoItem: Story = {
   args: {
-    items: shortBreadcrumbItems,
+    trail: 'Short names',
+    itemCount: 2,
     id: 'two-item-breadcrumb',
   },
-  render: (args) => ({
-    components: { CdrBreadcrumb },
-    setup() {
-      return { args };
-    },
-    template: '<CdrBreadcrumb v-bind="args" />',
-  }),
+  render,
 };
 
 /**
@@ -150,16 +108,11 @@ export const TwoItem: Story = {
  */
 export const ThreeItem: Story = {
   args: {
-    items: superLongBreadcrumbItems,
+    trail: 'Long names',
+    itemCount: 3,
     id: 'three-item-breadcrumb',
   },
-  render: (args) => ({
-    components: { CdrBreadcrumb },
-    setup() {
-      return { args };
-    },
-    template: '<CdrBreadcrumb v-bind="args" />',
-  }),
+  render,
 };
 
 /**
@@ -167,17 +120,12 @@ export const ThreeItem: Story = {
  */
 export const WithEllipsis: Story = {
   args: {
-    items: averageBreadcrumbItems,
+    trail: 'Average names',
+    itemCount: 5,
     truncationEnabled: true,
     id: 'ellipsis-breadcrumb',
   },
-  render: (args) => ({
-    components: { CdrBreadcrumb },
-    setup() {
-      return { args };
-    },
-    template: '<CdrBreadcrumb v-bind="args" />',
-  }),
+  render,
 };
 
 /**
@@ -185,16 +133,11 @@ export const WithEllipsis: Story = {
  */
 export const LongestBreadcrumb: Story = {
   args: {
-    items: reiExampleBreadcrumbItems,
+    trail: 'REI product trail',
+    itemCount: 7,
     id: 'longest-breadcrumb',
   },
-  render: (args) => ({
-    components: { CdrBreadcrumb },
-    setup() {
-      return { args };
-    },
-    template: '<CdrBreadcrumb v-bind="args" />',
-  }),
+  render,
 };
 
 /**
@@ -202,7 +145,8 @@ export const LongestBreadcrumb: Story = {
  */
 export const WithNavigateEvent: Story = {
   args: {
-    items: shortBreadcrumbItems,
+    trail: 'Short names',
+    itemCount: 2,
     id: 'navigate-event-breadcrumb',
   },
   render: (args) => ({
@@ -214,9 +158,10 @@ export const WithNavigateEvent: Story = {
         alert(`Navigated to: ${breadcrumb.item.name}`);
       };
 
-      return { args, handleNavigate };
+      const props = computed(() => bindings(args));
+      return { props, handleNavigate };
     },
-    template: '<CdrBreadcrumb v-bind="args" @navigate="handleNavigate" />',
+    template: '<CdrBreadcrumb v-bind="props" @navigate="handleNavigate" />',
   }),
 };
 
@@ -225,15 +170,10 @@ export const WithNavigateEvent: Story = {
  */
 export const WithoutTruncation: Story = {
   args: {
-    items: averageBreadcrumbItems,
+    trail: 'Average names',
+    itemCount: 5,
     truncationEnabled: false,
     id: 'no-truncation-breadcrumb',
   },
-  render: (args) => ({
-    components: { CdrBreadcrumb },
-    setup() {
-      return { args };
-    },
-    template: '<CdrBreadcrumb v-bind="args" />',
-  }),
+  render,
 };
