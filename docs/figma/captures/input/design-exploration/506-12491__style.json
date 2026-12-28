@@ -1,0 +1,183 @@
+{
+  "id": "506:12491",
+  "name": "Frame 2247",
+  "json": {
+    "document": {
+      "id": "506:12491",
+      "name": "Frame 2247",
+      "type": "FRAME",
+      "children": [
+        {
+          "id": "506:12492",
+          "name": "Frame 2249",
+          "type": "FRAME",
+          "children": [
+            {
+              "id": "506:12493",
+              "name": "Field label *",
+              "type": "TEXT",
+              "characters": "Field label *",
+              "style": {
+                "fontFamily": "Google Sans Code",
+                "fontPostScriptName": "GoogleSansCode-Regular",
+                "fontStyle": "Regular",
+                "fontWeight": 400,
+                "textAutoResize": "HEIGHT",
+                "fontSize": 10,
+                "textAlignHorizontal": "LEFT",
+                "textAlignVertical": "TOP",
+                "letterSpacing": -0.07999999821186066,
+                "lineHeightPx": 12.519999504089355,
+                "lineHeightPercent": 100,
+                "lineHeightUnit": "INTRINSIC_%"
+              }
+            }
+          ]
+        },
+        {
+          "id": "506:12494",
+          "name": "Frame 2234",
+          "type": "FRAME",
+          "children": [
+            { "id": "506:12495", "name": "Vector 65", "type": "VECTOR" },
+            {
+              "id": "506:12496",
+              "name": "Placeholder Text",
+              "type": "TEXT",
+              "characters": "Placeholder Text",
+              "style": {
+                "fontFamily": "Google Sans Code",
+                "fontPostScriptName": "GoogleSansCode-Regular",
+                "fontStyle": "Regular",
+                "fontWeight": 400,
+                "textAutoResize": "WIDTH_AND_HEIGHT",
+                "fontSize": 11,
+                "textAlignHorizontal": "LEFT",
+                "textAlignVertical": "TOP",
+                "letterSpacing": -0.07999999821186066,
+                "lineHeightPx": 13.77199935913086,
+                "lineHeightPercent": 100,
+                "lineHeightUnit": "INTRINSIC_%"
+              }
+            },
+            {
+              "id": "506:12497",
+              "name": "Group 152",
+              "type": "GROUP",
+              "children": [
+                { "id": "506:12498", "name": "Vector 84", "type": "VECTOR" },
+                { "id": "506:12499", "name": "Vector 85", "type": "VECTOR" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "506:12500",
+          "name": "Frame 2248",
+          "type": "FRAME",
+          "children": [
+            {
+              "id": "506:12501",
+              "name": "Helper Text Below.",
+              "type": "TEXT",
+              "characters": "Helper Text Below.",
+              "style": {
+                "fontFamily": "Google Sans Code",
+                "fontPostScriptName": "GoogleSansCode-Regular",
+                "fontStyle": "Regular",
+                "fontWeight": 400,
+                "textAutoResize": "WIDTH_AND_HEIGHT",
+                "fontSize": 6,
+                "textAlignHorizontal": "LEFT",
+                "textAlignVertical": "TOP",
+                "letterSpacing": -0.07999999821186066,
+                "lineHeightPx": 7.51200008392334,
+                "lineHeightPercent": 100,
+                "lineHeightUnit": "INTRINSIC_%"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {}
+  },
+  "styles": {
+    "display": "flex",
+    "width": "246px",
+    "flex-direction": "column",
+    "align-items": "flex-start",
+    "gap": "4px"
+  },
+  "childrenStyles": {
+    "506:12492": {
+      "display": "flex",
+      "padding-left": "4px",
+      "justify-content": "center",
+      "align-items": "center",
+      "gap": "10px",
+      "align-self": "stretch"
+    },
+    "506:12493": {
+      "width": "246px",
+      "color": "var(--warm-grey-1300, #4C473E)",
+      "font-family": "\"Google Sans Code\"",
+      "font-size": "10px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "normal",
+      "letter-spacing": "-0.08px"
+    },
+    "506:12494": {
+      "height": "29px",
+      "align-self": "stretch",
+      "border-radius": "4px",
+      "border": "1px solid var(--warm-grey-900, #8E887D)",
+      "background": "rgba(244, 240, 230, 0.15)"
+    },
+    "506:12495": {
+      "width": "0",
+      "height": "15.5px",
+      "stroke-width": "1px",
+      "stroke": "var(--natural-grey-1000, #847D69)"
+    },
+    "506:12496": {
+      "color": "var(--warm-grey-1100, #746E63)",
+      "font-family": "\"Google Sans Code\"",
+      "font-size": "11px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "normal",
+      "letter-spacing": "-0.08px"
+    },
+    "506:12497": { "width": "8px", "height": "8px", "aspect-ratio": "1/1" },
+    "506:12498": {
+      "width": "8px",
+      "height": "8px",
+      "stroke-width": "2px",
+      "stroke": "var(--warm-grey-900, #8E887D)"
+    },
+    "506:12499": {
+      "width": "8px",
+      "height": "8px",
+      "stroke-width": "2px",
+      "stroke": "var(--warm-grey-900, #8E887D)"
+    },
+    "506:12500": {
+      "display": "flex",
+      "padding-left": "4px",
+      "justify-content": "center",
+      "align-items": "center",
+      "gap": "10px"
+    },
+    "506:12501": {
+      "color": "var(--warm-grey-1100, #746E63)",
+      "font-family": "\"Google Sans Code\"",
+      "font-size": "6px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "normal",
+      "letter-spacing": "-0.08px"
+    }
+  }
+}

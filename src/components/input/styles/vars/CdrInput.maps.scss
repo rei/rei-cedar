@@ -27,7 +27,7 @@ $input-defaults: (
 $input-colors: (
   default: (
     // ITEM_DOC: Input's background color. Override with --cdr-input-surface.
-    background: var(--cdr-input-surface, var(--cdr-control-surface-neutral-faint)),
+    background: var(--cdr-input-surface, var(--cdr-control-surface-natural-faint)),
     // ITEM_DOC: Input's text color. Override with --cdr-input-text.
     text: var(--cdr-input-text, var(--cdr-control-text-neutral-bold)),
     // ITEM_DOC: Input's border color. Override with --cdr-input-border.
@@ -37,7 +37,7 @@ $input-colors: (
     // ITEM_DOC: Input's background color on focus. Override with --cdr-input-surface-focus.
     background-focus-visible: var(
         --cdr-input-surface-focus,
-        var(--cdr-control-surface-neutral-faint)
+        var(--cdr-selection-surface-neutral-subtle)
       ),
     // ITEM_DOC: Input's border color on focus. Override with --cdr-input-border-focus.
     border-focus-visible: var(--cdr-input-border-focus, var(--cdr-control-border-neutral-intense)),
@@ -47,13 +47,13 @@ $input-colors: (
     background-disabled:
       var(--cdr-input-surface-disabled, var(--cdr-control-surface-neutral-faint)),
     // ITEM_DOC: Input's text color when disabled. Override with --cdr-input-text-disabled.
-    text-disabled: var(--cdr-input-text-disabled, var(--cdr-control-text-neutral-faint)),
+    text-disabled: var(--cdr-input-text-disabled, var(--cdr-control-text-neutral-subtle)),
     // ITEM_DOC: Input's border color when disabled. Override with --cdr-input-border-disabled.
     border-disabled: var(--cdr-input-border-disabled, var(--cdr-control-border-neutral-faint)),
   ),
   secondary: (
     // ITEM_DOC: Secondary input's background color. Override with --cdr-input-secondary-surface.
-    background: var(--cdr-input-secondary-surface, var(--cdr-control-surface-neutral-trace)),
+    background: var(--cdr-input-secondary-surface, var(--cdr-control-surface-neutral-faint)),
     // ITEM_DOC: Secondary input's background color on focus. Override with --cdr-input-secondary-surface-focus.
     background-focus-visible: var(
         --cdr-input-secondary-surface-focus,
@@ -70,7 +70,10 @@ $input-colors: (
     // ITEM_DOC: Placeholder input's text color. Override with --cdr-input-placeholder-text.
     text: var(--cdr-input-placeholder-text, var(--cdr-control-text-neutral)),
     // ITEM_DOC: Placeholder input's text color when disabled. Override with --cdr-input-placeholder-text-disabled.
-    text-disabled: var(--cdr-input-placeholder-text-disabled, var(--cdr-control-text-neutral-faint)),
+    text-disabled: var(
+        --cdr-input-placeholder-text-disabled,
+        var(--cdr-control-text-neutral-subtle)
+      ),
   ),
   helper: (
     // ITEM_DOC: Helper input's text color. Override with --cdr-input-helper-text.
@@ -79,5 +82,44 @@ $input-colors: (
   label: (
     // ITEM_DOC: Label input's border color. Override with --cdr-input-label-border.
     border: var(--cdr-input-label-border, var(--cdr-control-border-neutral)),
+  ),
+  control: (
+    // ITEM_DOC: Control input's background color. Override with --cdr-input-control-surface.
+    background: var(--cdr-input-control-surface, var(--cdr-control-surface-neutral-subtle)),
+    // ITEM_DOC: Control input's border color. Override with --cdr-input-control-border.
+    border: var(--cdr-input-control-border, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Control input's icon color. Override with --cdr-input-control-icon.
+    fill: var(--cdr-input-control-icon, var(--cdr-control-icon-neutral-prominent)),
+    // ITEM_DOC: Control input's background color on hover. Override with --cdr-input-control-surface-hover.
+    background-hover: var(
+        --cdr-input-control-surface-hover,
+        var(--cdr-control-surface-neutral-subtle)
+      ),
+    // ITEM_DOC: Control input's border color on hover. Override with --cdr-input-control-border-hover.
+    border-hover: var(--cdr-input-control-border-hover, var(--cdr-control-border-neutral-bold)),
+    // ITEM_DOC: Control input's icon color on hover. Override with --cdr-input-control-icon-hover.
+    fill-hover: var(--cdr-input-control-icon-hover, var(--cdr-control-icon-neutral-intense)),
+    // ITEM_DOC: Control input's background color on focus. Override with --cdr-input-control-surface-focus.
+    background-focus-visible: var(
+        --cdr-input-control-surface-focus,
+        var(--cdr-control-surface-neutral-subtle)
+      ),
+    // ITEM_DOC: Control input's border color on focus. Override with --cdr-input-control-border-focus.
+    border-focus-visible: var(
+        --cdr-input-control-border-focus,
+        var(--cdr-control-border-neutral-bold)
+      ),
+    // ITEM_DOC: Control input's icon color on focus. Override with --cdr-input-control-icon-focus.
+    fill-focus-visible:
+      var(--cdr-input-control-icon-focus, var(--cdr-control-icon-neutral-intense)),
+    // ITEM_DOC: Control input's background color when active. Override with --cdr-input-control-surface-active.
+    background-active: var(
+        --cdr-input-control-surface-active,
+        var(--cdr-control-surface-neutral-prominent)
+      ),
+    // ITEM_DOC: Control input's border color when active. Override with --cdr-input-control-border-active.
+    border-active: var(--cdr-input-control-border-active, var(--cdr-control-border-neutral)),
+    // ITEM_DOC: Control input's icon color when active. Override with --cdr-input-control-icon-active.
+    fill-active: var(--cdr-input-control-icon-active, var(--cdr-control-icon-neutral-subtle)),
   ),
 );

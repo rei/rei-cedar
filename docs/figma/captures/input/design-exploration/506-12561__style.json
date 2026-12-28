@@ -1,0 +1,38 @@
+{
+  "id": "506:12561",
+  "name": "other elements in the component use tokens from the other groups:",
+  "json": {
+    "document": {
+      "id": "506:12561",
+      "name": "other elements in the component use tokens from the other groups:",
+      "type": "TEXT",
+      "characters": "other elements in the component use tokens from the other groups:",
+      "style": {
+        "fontFamily": "Google Sans Code",
+        "fontPostScriptName": "GoogleSansCode-Regular",
+        "fontStyle": "Regular",
+        "fontWeight": 400,
+        "textAutoResize": "HEIGHT",
+        "fontSize": 12,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": -0.07999999821186066,
+        "lineHeightPx": 15.02400016784668,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+      }
+    },
+    "styles": {}
+  },
+  "styles": {
+    "width": "293px",
+    "color": "var(--blue-spruce-green-1000, #3B8F70)",
+    "font-family": "\"Google Sans Code\"",
+    "font-size": "12px",
+    "font-style": "normal",
+    "font-weight": "400",
+    "line-height": "normal",
+    "letter-spacing": "-0.08px"
+  },
+  "childrenStyles": {}
+}

@@ -29,41 +29,73 @@
   # INPUT LABEL
   ========================================================================== */
 
-:global(.cdr-input__button) {
+:global(.cdr-input__button):global(.cdr-input__button) {
+  // An in-field button is a boxed control (design's PrivacyVis_IconButton frames): a 1px
+  // border at rest, a 3px bold border on hover and focus, and a filled surface with a light
+  // icon when pressed. CdrButton's icon-only styles set the same properties, so the class is
+  // doubled to win without !important.
   display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  background-color: map.get(maps.$input-colors, control, background);
+  box-shadow: inset 0 0 0 1px map.get(maps.$input-colors, control, border);
+  fill: map.get(maps.$input-colors, control, fill);
 
+  svg {
+    fill: map.get(maps.$input-colors, control, fill) !important;
+  }
+
+  // Two buttons share one border where they meet, and only the last one is boxed at rest: the
+  // first reads as an icon, with the box appearing on hover, focus and press.
   & ~ & {
-    position: relative;
-    margin-left: -4px;
+    margin-left: -1px;
+  }
 
-    &::before {
-      content: '';
-      background-color: map.get(maps.$input-colors, label, border);
-      position: absolute;
-      left: -1px;
-      width: 1px;
-      height: 55%;
-      top: 50%;
-      transform: translateY(-50%);
+  &:not(:last-child) {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  &:hover {
+    z-index: 1;
+    background-color: map.get(maps.$input-colors, control, background-hover);
+    box-shadow:
+      inset 0 0 0 3px map.get(maps.$input-colors, control, border-hover),
+      tokens.$cdr-prominence-raised;
+    fill: map.get(maps.$input-colors, control, fill-hover);
+
+    svg {
+      fill: map.get(maps.$input-colors, control, fill-hover) !important;
     }
   }
 
-  &:hover,
-  &:active,
-  &:focus,
-  &:focus-within {
-    background-color: map.get(maps.$input-colors, default, background-focus-visible);
-    box-shadow: inset 0 0 0 2px map.get(maps.$input-colors, default, border-focus-visible);
+  &:focus-visible {
+    z-index: 1;
     outline: none;
-    fill: map.get(maps.$input-colors, default, fill-focus-visible);
+    background-color: map.get(maps.$input-colors, control, background-focus-visible);
+    box-shadow:
+      inset 0 0 0 3px map.get(maps.$input-colors, control, border-focus-visible),
+      tokens.$cdr-prominence-raised;
+    fill: map.get(maps.$input-colors, control, fill-focus-visible);
 
     svg {
-      box-shadow: none;
-      fill: map.get(maps.$input-colors, default, fill-focus-visible) !important;
+      fill: map.get(maps.$input-colors, control, fill-focus-visible) !important;
     }
+  }
 
-    &::before {
-      width: 0;
+  &:active {
+    z-index: 1;
+    background-color: map.get(maps.$input-colors, control, background-active);
+
+    // 3px border, then a 3px gap of the rest surface, then the filled centre.
+    box-shadow:
+      inset 0 0 0 3px map.get(maps.$input-colors, control, border-active),
+      inset 0 0 0 6px map.get(maps.$input-colors, control, background),
+      tokens.$cdr-prominence-raised;
+    fill: map.get(maps.$input-colors, control, fill-active);
+
+    svg {
+      fill: map.get(maps.$input-colors, control, fill-active) !important;
     }
   }
 

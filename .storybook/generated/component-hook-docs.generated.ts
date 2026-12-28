@@ -882,7 +882,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-surface',
       doc: "Input's background color.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-surface-natural-faint)',
       states: ['focus', 'disabled'],
     },
     {
@@ -906,7 +906,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-surface-focus',
       doc: "Input's background color on focus.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
+      resolvesTo: 'var(--cdr-selection-surface-neutral-subtle)',
       states: [],
     },
     {
@@ -930,7 +930,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-text-disabled',
       doc: "Input's text color when disabled.",
-      resolvesTo: 'var(--cdr-control-text-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-text-neutral-subtle)',
       states: [],
     },
     {
@@ -942,7 +942,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-secondary-surface',
       doc: "Secondary input's background color.",
-      resolvesTo: 'var(--cdr-control-surface-neutral-trace)',
+      resolvesTo: 'var(--cdr-control-surface-neutral-faint)',
       states: ['focus'],
     },
     {
@@ -972,7 +972,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-placeholder-text-disabled',
       doc: "Placeholder input's text color when disabled.",
-      resolvesTo: 'var(--cdr-control-text-neutral-faint)',
+      resolvesTo: 'var(--cdr-control-text-neutral-subtle)',
       states: [],
     },
     {
@@ -985,6 +985,78 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
       name: '--cdr-input-label-border',
       doc: "Label input's border color.",
       resolvesTo: 'var(--cdr-control-border-neutral)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-surface',
+      doc: "Control input's background color.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-input-control-border',
+      doc: "Control input's border color.",
+      resolvesTo: 'var(--cdr-control-border-neutral)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-input-control-icon',
+      doc: "Control input's icon color.",
+      resolvesTo: 'var(--cdr-control-icon-neutral-prominent)',
+      states: ['hover', 'focus', 'active'],
+    },
+    {
+      name: '--cdr-input-control-surface-hover',
+      doc: "Control input's background color on hover.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-border-hover',
+      doc: "Control input's border color on hover.",
+      resolvesTo: 'var(--cdr-control-border-neutral-bold)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-icon-hover',
+      doc: "Control input's icon color on hover.",
+      resolvesTo: 'var(--cdr-control-icon-neutral-intense)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-surface-focus',
+      doc: "Control input's background color on focus.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-border-focus',
+      doc: "Control input's border color on focus.",
+      resolvesTo: 'var(--cdr-control-border-neutral-bold)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-icon-focus',
+      doc: "Control input's icon color on focus.",
+      resolvesTo: 'var(--cdr-control-icon-neutral-intense)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-surface-active',
+      doc: "Control input's background color when active.",
+      resolvesTo: 'var(--cdr-control-surface-neutral-prominent)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-border-active',
+      doc: "Control input's border color when active.",
+      resolvesTo: 'var(--cdr-control-border-neutral)',
+      states: [],
+    },
+    {
+      name: '--cdr-input-control-icon-active',
+      doc: "Control input's icon color when active.",
+      resolvesTo: 'var(--cdr-control-icon-neutral-subtle)',
       states: [],
     },
   ],

@@ -1,0 +1,389 @@
+{
+  "id": "1133:4962",
+  "name": "Size=Default, Required=False, Icons=None, Text=Placeholder, Helpers=Text below, State=Disabled",
+  "json": {
+    "document": {
+      "id": "1133:4962",
+      "name": "Size=Default, Required=False, Icons=None, Text=Placeholder, Helpers=Text below, State=Disabled",
+      "type": "COMPONENT",
+      "children": [
+        {
+          "id": "1133:4963",
+          "name": ".base/🔒cdr-text-input",
+          "type": "INSTANCE",
+          "children": [
+            {
+              "id": "I1133:4963;1133:3843",
+              "name": "component-lockup",
+              "type": "FRAME",
+              "children": [
+                {
+                  "id": "I1133:4963;1133:3844",
+                  "name": ".base/🔒text-above-field",
+                  "type": "INSTANCE",
+                  "children": [
+                    {
+                      "id": "I1133:4963;1133:3844;1133:3840",
+                      "name": ".base/🔒label+helper",
+                      "type": "INSTANCE",
+                      "children": [
+                        {
+                          "id": "I1133:4963;1133:3844;1133:3840;1133:3835",
+                          "name": ".base/🔒label+mark",
+                          "type": "INSTANCE",
+                          "children": [
+                            {
+                              "id": "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3831",
+                              "name": ".base/🔒label-text",
+                              "type": "INSTANCE",
+                              "children": [
+                                {
+                                  "id": "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3831;1133:3829",
+                                  "name": "✏️Field Label Text",
+                                  "type": "TEXT",
+                                  "characters": "Field label",
+                                  "style": {
+                                    "fontFamily": "Graphik App",
+                                    "fontPostScriptName": "GraphikApp-Regular",
+                                    "fontStyle": "Regular",
+                                    "fontWeight": 400,
+                                    "paragraphSpacing": 18,
+                                    "textAutoResize": "WIDTH_AND_HEIGHT",
+                                    "fontSize": 14,
+                                    "textAlignHorizontal": "LEFT",
+                                    "textAlignVertical": "TOP",
+                                    "letterSpacing": -0.1599999964237213,
+                                    "lineHeightPx": 18,
+                                    "lineHeightPercent": 109.32943725585938,
+                                    "lineHeightPercentFontSize": 128.57142639160156,
+                                    "lineHeightUnit": "PIXELS"
+                                  },
+                                  "styles": { "text": "6060:783" }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3832",
+                              "name": ".base/🔒optional-mark",
+                              "type": "INSTANCE",
+                              "children": [
+                                {
+                                  "id": "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3832;1133:3827",
+                                  "name": "optional-mark",
+                                  "type": "TEXT",
+                                  "characters": " (optional)",
+                                  "style": {
+                                    "fontFamily": "Graphik App",
+                                    "fontPostScriptName": "GraphikApp-Regular",
+                                    "fontStyle": "Regular",
+                                    "fontWeight": 400,
+                                    "paragraphSpacing": 18,
+                                    "textAutoResize": "WIDTH_AND_HEIGHT",
+                                    "fontSize": 14,
+                                    "textAlignHorizontal": "LEFT",
+                                    "textAlignVertical": "TOP",
+                                    "letterSpacing": -0.1599999964237213,
+                                    "lineHeightPx": 18,
+                                    "lineHeightPercent": 109.32943725585938,
+                                    "lineHeightPercentFontSize": 128.57142639160156,
+                                    "lineHeightUnit": "PIXELS"
+                                  },
+                                  "styles": { "text": "6060:783" }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3833",
+                              "name": ".base/🔒required-mark",
+                              "type": "INSTANCE"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "I1133:4963;1133:3844;1133:3840;1133:3836",
+                          "name": ".base/🔒helper-text-above",
+                          "type": "INSTANCE"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "I1133:4963;1133:3844;1133:3841",
+                      "name": ".base/🔒helper-action",
+                      "type": "INSTANCE"
+                    }
+                  ]
+                },
+                {
+                  "id": "I1133:4963;1133:3845",
+                  "name": ".base/🔒feild+helper-icon",
+                  "type": "INSTANCE",
+                  "children": [
+                    {
+                      "id": "I1133:4963;1133:3845;1133:3775",
+                      "name": "field",
+                      "type": "FRAME",
+                      "children": [
+                        {
+                          "id": "I1133:4963;1133:3845;1133:3776",
+                          "name": "input-bg",
+                          "type": "RECTANGLE"
+                        },
+                        {
+                          "id": "I1133:4963;1133:3845;1133:3777",
+                          "name": "contents",
+                          "type": "FRAME",
+                          "children": [
+                            {
+                              "id": "I1133:4963;1133:3845;1133:3778",
+                              "name": "field-group",
+                              "type": "FRAME",
+                              "children": [
+                                {
+                                  "id": "I1133:4963;1133:3845;1133:3779",
+                                  "name": ".base/🔒field-icon-left",
+                                  "type": "INSTANCE"
+                                },
+                                {
+                                  "id": "I1133:4963;1133:3845;1133:3780",
+                                  "name": ".base/🔒input-text",
+                                  "type": "INSTANCE",
+                                  "children": [
+                                    {
+                                      "id": "I1133:4963;1133:3845;1133:3780;1133:3734",
+                                      "name": "✏️In-field Text",
+                                      "type": "TEXT",
+                                      "characters": "Placeholder text",
+                                      "style": {
+                                        "fontFamily": "Graphik App",
+                                        "fontPostScriptName": "GraphikApp-Regular",
+                                        "fontStyle": "Regular",
+                                        "fontWeight": 400,
+                                        "paragraphSpacing": 22,
+                                        "fontSize": 16,
+                                        "textAlignHorizontal": "LEFT",
+                                        "textAlignVertical": "TOP",
+                                        "letterSpacing": -0.1599999964237213,
+                                        "lineHeightPx": 22,
+                                        "lineHeightPercent": 116.92176818847656,
+                                        "lineHeightPercentFontSize": 137.5,
+                                        "lineHeightUnit": "PIXELS"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": "I1133:4963;1133:3845;1133:3781",
+                              "name": ".base/🔒field-icon-second-right",
+                              "type": "INSTANCE"
+                            },
+                            {
+                              "id": "I1133:4963;1133:3845;1133:3782",
+                              "name": ".base/🔒field-icon-right",
+                              "type": "INSTANCE"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "I1133:4963;1133:3845;1133:3783",
+                      "name": ".base/🔒helper-icon",
+                      "type": "INSTANCE"
+                    }
+                  ]
+                },
+                {
+                  "id": "I1133:4963;1133:3846",
+                  "name": ".base/🔒text-below-field",
+                  "type": "INSTANCE",
+                  "children": [
+                    {
+                      "id": "I1133:4963;1133:3846;1133:3729",
+                      "name": ".base/🔒helper-text-below",
+                      "type": "INSTANCE",
+                      "children": [
+                        {
+                          "id": "I1133:4963;1133:3846;1133:3729;1133:3720",
+                          "name": "Text ✏️",
+                          "type": "TEXT",
+                          "characters": "Helper text below. ",
+                          "style": {
+                            "fontFamily": "Graphik App",
+                            "fontPostScriptName": "GraphikApp-Regular",
+                            "fontStyle": "Regular",
+                            "fontWeight": 400,
+                            "paragraphSpacing": 18,
+                            "textAutoResize": "HEIGHT",
+                            "fontSize": 14,
+                            "textAlignHorizontal": "LEFT",
+                            "textAlignVertical": "TOP",
+                            "letterSpacing": -0.07999999821186066,
+                            "lineHeightPx": 18,
+                            "lineHeightPercent": 109.32943725585938,
+                            "lineHeightPercentFontSize": 128.57142639160156,
+                            "lineHeightUnit": "PIXELS"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "I1133:4963;1133:3846;1133:3730",
+                      "name": ".base/🔒error-message",
+                      "type": "INSTANCE"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "6060:783": {
+        "key": "1e7f5d57adb72d6e0cc37e34e958ecff6b6c4879",
+        "name": "Utility Sans/200 \\ cdr-text-utility-sans-200",
+        "styleType": "TEXT",
+        "remote": true,
+        "description": ""
+      }
+    }
+  },
+  "styles": {
+    "display": "flex",
+    "width": "344.35px",
+    "height": "94px",
+    "flex-direction": "column",
+    "align-items": "flex-start",
+    "gap": "8px"
+  },
+  "childrenStyles": {
+    "1133:4963": {
+      "display": "flex",
+      "width": "343px",
+      "padding": "0 1px",
+      "flex-direction": "column",
+      "align-items": "flex-start",
+      "gap": "8px"
+    },
+    "I1133:4963;1133:3843": {
+      "display": "flex",
+      "flex-direction": "column",
+      "align-items": "flex-start",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3844": {
+      "display": "flex",
+      "align-items": "flex-end",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3844;1133:3840": {
+      "display": "flex",
+      "flex-direction": "column",
+      "align-items": "flex-start",
+      "flex": "1 0 0"
+    },
+    "I1133:4963;1133:3844;1133:3840;1133:3835": { "display": "flex", "align-items": "flex-start" },
+    "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3831": {
+      "display": "flex",
+      "height": "18px",
+      "align-items": "flex-start"
+    },
+    "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3831;1133:3829": {
+      "color": "var(--input-text-label-disabled, #B4AFA6)",
+      "font-family": "\"Graphik App\"",
+      "font-size": "14px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "18px /* 128.571% */",
+      "letter-spacing": "-0.16px"
+    },
+    "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3832": {
+      "display": "flex",
+      "width": "65px",
+      "height": "18px",
+      "justify-content": "center",
+      "align-items": "center"
+    },
+    "I1133:4963;1133:3844;1133:3840;1133:3835;1133:3832;1133:3827": {
+      "color": "var(--input-text-label-disabled, #B4AFA6)",
+      "font-family": "\"Graphik App\"",
+      "font-size": "14px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "18px /* 128.571% */",
+      "letter-spacing": "-0.16px"
+    },
+    "I1133:4963;1133:3845": {
+      "display": "flex",
+      "padding-top": "8px",
+      "align-items": "flex-start",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3845;1133:3775": { "height": "38px", "flex": "1 0 0" },
+    "I1133:4963;1133:3845;1133:3776": {
+      "width": "341px",
+      "height": "38px",
+      "border-radius": "4px",
+      "border": "1px solid var(--input-border, #8E887D)",
+      "background": "var(--input-surface-disabled, #FAFBF9)"
+    },
+    "I1133:4963;1133:3845;1133:3777": {
+      "display": "flex",
+      "width": "341px",
+      "height": "38px",
+      "justify-content": "center",
+      "align-items": "center"
+    },
+    "I1133:4963;1133:3845;1133:3778": {
+      "display": "flex",
+      "height": "38px",
+      "align-items": "flex-start",
+      "flex": "1 0 0",
+      "border-radius": "4px"
+    },
+    "I1133:4963;1133:3845;1133:3780": {
+      "display": "flex",
+      "padding": "8px",
+      "align-items": "flex-start",
+      "gap": "10px",
+      "flex": "1 0 0",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3845;1133:3780;1133:3734": {
+      "height": "22px",
+      "flex": "1 0 0",
+      "color": "var(--input-text-label-disabled, #B4AFA6)",
+      "font-family": "\"Graphik App\"",
+      "font-size": "16px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "22px /* 137.5% */",
+      "letter-spacing": "-0.16px"
+    },
+    "I1133:4963;1133:3846": {
+      "display": "flex",
+      "flex-direction": "column",
+      "align-items": "flex-start",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3846;1133:3729": {
+      "display": "flex",
+      "padding-top": "4px",
+      "align-items": "flex-start",
+      "align-self": "stretch"
+    },
+    "I1133:4963;1133:3846;1133:3729;1133:3720": {
+      "flex": "1 0 0",
+      "color": "var(--input-text-label-disabled, #B4AFA6)",
+      "font-family": "\"Graphik App\"",
+      "font-size": "14px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "18px /* 128.571% */",
+      "letter-spacing": "-0.08px"
+    }
+  }
+}

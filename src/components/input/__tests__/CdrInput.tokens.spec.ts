@@ -28,6 +28,7 @@ describe('CdrInput token contract', () => {
       'placeholder',
       'helper',
       'label',
+      'control',
     ]);
   });
 
@@ -36,20 +37,42 @@ describe('CdrInput token contract', () => {
 
     expect(defaultScope.identity).toBe('neutral');
     expect(defaultScope.rest).toEqual({
-      surface: 'neutral-faint',
+      surface: 'natural-faint',
       text: 'neutral-bold',
       border: 'neutral',
       icon: 'neutral-prominent',
     });
     expect(defaultScope['focus-visible']).toEqual({
-      surface: 'neutral-faint',
+      surface: { fullPath: 'selection-surface-neutral-subtle' },
       border: 'neutral-intense',
       icon: 'neutral-intense',
     });
     expect(defaultScope.disabled).toEqual({
       surface: 'neutral-faint',
-      text: 'neutral-faint',
+      text: 'neutral-subtle',
       border: 'neutral-faint',
+    });
+  });
+
+  it('maps the in-field button states to the PrivacyVis_IconButton frames', () => {
+    const { control } = contract.variants;
+
+    expect(control.identity).toBe('neutral');
+    expect(control.rest).toEqual({
+      surface: 'neutral-subtle',
+      border: 'neutral',
+      icon: 'neutral-prominent',
+    });
+    expect(control.hover).toEqual({
+      surface: 'neutral-subtle',
+      border: 'neutral-bold',
+      icon: 'neutral-intense',
+    });
+    expect(control['focus-visible']).toEqual(control.hover);
+    expect(control.active).toEqual({
+      surface: 'neutral-prominent',
+      border: 'neutral',
+      icon: 'neutral-subtle',
     });
   });
 
@@ -57,7 +80,7 @@ describe('CdrInput token contract', () => {
     const { secondary, error, placeholder, helper, label } = contract.variants;
 
     expect(secondary.identity).toBe('neutral');
-    expect(secondary.rest).toEqual({ surface: 'neutral-trace' });
+    expect(secondary.rest).toEqual({ surface: 'neutral-faint' });
     expect(secondary['focus-visible']).toEqual({ surface: 'neutral-trace' });
 
     expect(error.identity).toBe('error');
@@ -68,7 +91,7 @@ describe('CdrInput token contract', () => {
 
     expect(placeholder.identity).toBe('neutral');
     expect(placeholder.rest).toEqual({ text: 'neutral' });
-    expect(placeholder.disabled).toEqual({ text: 'neutral-faint' });
+    expect(placeholder.disabled).toEqual({ text: 'neutral-subtle' });
 
     expect(helper.identity).toBe('neutral');
     expect(helper.rest).toEqual({ text: 'neutral' });
