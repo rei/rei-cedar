@@ -1004,7 +1004,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-link-text-hover',
       doc: "Link's text color on hover.",
-      resolvesTo: 'var(--cdr-action-text-trigger)',
+      resolvesTo: 'var(--cdr-action-text-trigger-faint)',
       states: [],
     },
     {

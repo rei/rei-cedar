@@ -8,7 +8,7 @@ import { literal } from '../../../build/component-tokens/types';
  * navigates or activates. The retired `link` identity is `trigger`, so the
  * default scope carries the trigger text across its states:
  *   - rest          → trigger
- *   - hover         → trigger (hover is decoration-only in the module)
+ *   - hover         → trigger-faint (matches Figma hover #5889D6)
  *   - focus-visible → trigger-bold
  *   - active        → trigger-bold
  *
@@ -63,7 +63,7 @@ const contract: ComponentTokenContract = {
     default: {
       identity: 'trigger',
       rest: { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
-      hover: { text: 'trigger' },
+      hover: { text: 'trigger-faint' },
       'focus-visible': { text: 'trigger-bold' },
       active: { text: 'trigger-bold' },
     },

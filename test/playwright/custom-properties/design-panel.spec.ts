@@ -28,13 +28,14 @@ for (const [story, label] of [
   ['components-caption--default', 'Caption'],
   ['components-chip--default', 'Chip'],
   ['components-card--product-card', 'Card'],
+  ['components-link--default', 'Link'],
   ['components-accordion--default', 'a story without parameters.design'],
 ] as const) {
   test(`Design tab is present on ${label}`, async ({ page }) => {
     await openStory(page, story);
     const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
     await expect(design).toHaveCount(
-      /^components-(button|banner|caption|chip|card)/.test(story) ? 1 : 0,
+      /^components-(button|banner|caption|chip|card|link)/.test(story) ? 1 : 0,
     );
   });
 }
@@ -232,4 +233,47 @@ test('Card panel lists the flat API and overrides the preview', async ({ page })
       frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
     )
     .toContain('--cdr-card-surface: var(--cdr-surface-brand)');
+});
+
+test('Link panel lists the flat API and overrides the preview', async ({ page }) => {
+  await openStory(page, 'components-link--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  // 23 rows = the 9 published color names (5 default + 4 neutral) plus the 14
+  // hand-authored layout rows; the count pins the enumerated API.
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  expect(await table.locator('tbody tr').count()).toBe(23);
+
+  const textRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-link-text$/ }) });
+  await expect(textRow.locator('select')).toHaveValue('var(--cdr-action-text-trigger)');
+  const hoverRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-link-text-hover$/ }) });
+  await expect(hoverRow.locator('select')).toHaveValue('var(--cdr-action-text-trigger-faint)');
+
+  await textRow.locator('select').selectOption('var(--cdr-action-text-trigger-bold)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-link-text: var(--cdr-action-text-trigger-bold)');
+});
+
+test('Standalone link starts the panel on its own decoration values', async ({ page }) => {
+  await openStory(page, 'components-link--standalone');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  const decorationRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-link-text-decoration$/ }) });
+  await expect(decorationRow.locator('select')).toHaveValue('none');
+  const hoverRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-link-text-decoration-hover$/ }) });
+  await expect(hoverRow.locator('select')).toHaveValue('underline');
 });

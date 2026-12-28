@@ -13,7 +13,7 @@
   --cdr-link-icon: var(--cdr-link-icon, var(--cdr-action-text-trigger));
 
   // ITEM_DOC: Link's text color on hover. Override with --cdr-link-text-hover.
-  --cdr-link-text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger));
+  --cdr-link-text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger-faint));
 
   // ITEM_DOC: Link's text color on focus. Override with --cdr-link-text-focus.
   --cdr-link-text-focus: var(--cdr-link-text-focus, var(--cdr-action-text-trigger-bold));

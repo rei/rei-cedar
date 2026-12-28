@@ -46,7 +46,7 @@ describe('CdrLink token contract', () => {
       text: 'trigger',
       icon: { fullPath: 'action-text-trigger' },
     });
-    expect(defaultScope.hover).toEqual({ text: 'trigger' });
+    expect(defaultScope.hover).toEqual({ text: 'trigger-faint' });
     expect(defaultScope['focus-visible']).toEqual({ text: 'trigger-bold' });
     expect(defaultScope.active).toEqual({ text: 'trigger-bold' });
 

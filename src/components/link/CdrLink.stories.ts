@@ -1,11 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrLink from './CdrLink.vue';
 import { linkModifierOptions, linkTagOptions } from '../../types/componentOptions';
+import { designParameters } from '../../../.storybook/docs/designParameters';
+import { linkLayoutRows, linkStandaloneDefaults } from './CdrLink.design';
+
+const designPanel = (defaults?: Record<string, string>) =>
+  designParameters('link', {
+    label: 'CdrLink',
+    // CSS-module classes are hashed (`cdr-link_0-0-0`); match the stable
+    // prefix so the override lands on the component element itself.
+    selector: '[class^="cdr-link_"], [class*=" cdr-link_"]',
+    extraRows: linkLayoutRows,
+    defaults,
+  });
 
 const meta: Meta<typeof CdrLink> = {
   title: 'Components/Link',
   component: CdrLink,
   tags: ['autodocs'],
+  parameters: { design: designPanel() },
   args: {
     tag: 'a',
     href: '#',
@@ -48,6 +61,7 @@ export const Default: Story = {
 };
 
 export const Standalone: Story = {
+  parameters: { design: designPanel(linkStandaloneDefaults) },
   args: {
     modifier: 'standalone',
   },

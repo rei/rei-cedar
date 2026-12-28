@@ -24,6 +24,11 @@
   color: map.get(maps.$link-colors, default, text);
   fill: map.get(maps.$link-colors, default, fill);
 
+  &:hover {
+    color: map.get(maps.$link-colors, default, text-hover);
+    text-decoration: var(--cdr-link-text-decoration-hover);
+  }
+
   &:focus {
     color: map.get(maps.$link-colors, default, text-focus-visible);
     outline: 2px solid var(--cdr-color-outline, Highlight);
@@ -33,11 +38,6 @@
 
   &:active {
     color: map.get(maps.$link-colors, default, text-active);
-  }
-
-  &:hover {
-    color: map.get(maps.$link-colors, default, text-hover);
-    text-decoration: var(--cdr-link-text-decoration-hover);
   }
 }
 

@@ -41,7 +41,7 @@ $link-colors: (
     // ITEM_DOC: Link's icon color. Override with --cdr-link-icon.
     fill: var(--cdr-link-icon, var(--cdr-action-text-trigger)),
     // ITEM_DOC: Link's text color on hover. Override with --cdr-link-text-hover.
-    text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger)),
+    text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger-faint)),
     // ITEM_DOC: Link's text color on focus. Override with --cdr-link-text-focus.
     text-focus-visible: var(--cdr-link-text-focus, var(--cdr-action-text-trigger-bold)),
     // ITEM_DOC: Link's text color when active. Override with --cdr-link-text-active.
