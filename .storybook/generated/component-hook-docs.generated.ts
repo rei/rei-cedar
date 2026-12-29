@@ -906,7 +906,7 @@ export const componentHookDocs: Record<string, ComponentHookDoc[]> = {
     {
       name: '--cdr-input-surface-focus',
       doc: "Input's background color on focus.",
-      resolvesTo: 'var(--cdr-selection-surface-neutral-subtle)',
+      resolvesTo: 'var(--cdr-control-surface-neutral-subtle)',
       states: [],
     },
     {

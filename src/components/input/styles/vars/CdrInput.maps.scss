@@ -37,7 +37,7 @@ $input-colors: (
     // ITEM_DOC: Input's background color on focus. Override with --cdr-input-surface-focus.
     background-focus-visible: var(
         --cdr-input-surface-focus,
-        var(--cdr-selection-surface-neutral-subtle)
+        var(--cdr-control-surface-neutral-subtle)
       ),
     // ITEM_DOC: Input's border color on focus. Override with --cdr-input-border-focus.
     border-focus-visible: var(--cdr-input-border-focus, var(--cdr-control-border-neutral-intense)),

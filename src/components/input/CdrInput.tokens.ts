@@ -68,7 +68,7 @@ const contract: ComponentTokenContract = {
         icon: 'neutral-prominent',
       },
       'focus-visible': {
-        surface: { fullPath: 'selection-surface-neutral-subtle' },
+        surface: 'neutral-subtle',
         border: 'neutral-intense',
         icon: 'neutral-intense',
       },

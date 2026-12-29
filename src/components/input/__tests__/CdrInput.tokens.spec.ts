@@ -43,7 +43,7 @@ describe('CdrInput token contract', () => {
       icon: 'neutral-prominent',
     });
     expect(defaultScope['focus-visible']).toEqual({
-      surface: { fullPath: 'selection-surface-neutral-subtle' },
+      surface: 'neutral-subtle',
       border: 'neutral-intense',
       icon: 'neutral-intense',
     });
