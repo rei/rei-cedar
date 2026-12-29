@@ -49,6 +49,10 @@
   // Only set text-decoration if not already set by another variant
   --cdr-link-text-decoration: none;
   --cdr-link-text-decoration-hover: underline;
+
+  &:focus {
+    text-decoration: var(--cdr-link-text-decoration-hover);
+  }
 }
 
 @mixin cdr-link-inherit-color-mixin() {
