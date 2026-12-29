@@ -46,14 +46,43 @@ describe('CdrLink token contract', () => {
       text: 'trigger',
       icon: { fullPath: 'action-text-trigger' },
     });
-    expect(defaultScope.hover).toEqual({ text: 'trigger' });
-    expect(defaultScope['focus-visible']).toEqual({ text: 'trigger-bold' });
-    expect(defaultScope.active).toEqual({ text: 'trigger-bold' });
+    expect(defaultScope.hover).toEqual({
+      text: 'trigger',
+      icon: { fullPath: 'action-text-trigger' },
+    });
+    expect(defaultScope['focus-visible']).toEqual({
+      text: 'trigger',
+      icon: { fullPath: 'action-text-trigger' },
+    });
+    expect(defaultScope.active).toEqual({
+      text: 'trigger-faint',
+      icon: { fullPath: 'action-text-trigger-faint' },
+    });
+    expect(defaultScope.disabled).toEqual({
+      text: 'neutral-subtle',
+      icon: { fullPath: 'action-text-neutral-subtle' },
+    });
 
     expect(neutral.identity).toBe('neutral');
-    expect(neutral.rest).toEqual({ text: 'neutral-bold' });
-    expect(neutral.hover).toEqual({ text: 'neutral-bold' });
-    expect(neutral['focus-visible']).toEqual({ text: 'neutral-bold' });
-    expect(neutral.active).toEqual({ text: 'neutral-bold' });
+    expect(neutral.rest).toEqual({
+      text: 'neutral-bold',
+      icon: { fullPath: 'action-text-neutral-bold' },
+    });
+    expect(neutral.hover).toEqual({
+      text: 'neutral-prominent',
+      icon: { fullPath: 'action-text-neutral-prominent' },
+    });
+    expect(neutral['focus-visible']).toEqual({
+      text: 'neutral-prominent',
+      icon: { fullPath: 'action-text-neutral-prominent' },
+    });
+    expect(neutral.active).toEqual({
+      text: 'neutral',
+      icon: { fullPath: 'action-text-neutral' },
+    });
+    expect(neutral.disabled).toEqual({
+      text: 'neutral-subtle',
+      icon: { fullPath: 'action-text-neutral-subtle' },
+    });
   });
 });

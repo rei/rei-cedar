@@ -293,13 +293,13 @@ retired with it.
 
 ## link
 
-| Property                                                                                      | File                            | Legacy token                 | Hex     | Semantic equivalent              |
-| --------------------------------------------------------------------------------------------- | ------------------------------- | ---------------------------- | ------- | -------------------------------- |
-| `--cdr-link-active-text-color-active`, `--cdr-link-text-color`, `--cdr-link-text-color-hover` | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-primary`     | #4b4a48 | `--cdr-action-text-neutral-bold` |
-| `color`                                                                                       | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-active` | #0b2d60 | `--cdr-action-text-trigger-bold` |
-| `color`                                                                                       | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-hover`  | #406eb5 | `--cdr-action-text-trigger`      |
-| `color`, `fill`                                                                               | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-rest`   | #406eb5 | `--cdr-action-text-trigger`      |
-| `outline`                                                                                     | `styles/vars/CdrLink.vars.scss` | `cdr-color-outline`          | ?       | (no approved token; kept as-is)  |
+| Property                                                                                      | File                            | Legacy token                 | Hex     | Semantic equivalent               |
+| --------------------------------------------------------------------------------------------- | ------------------------------- | ---------------------------- | ------- | --------------------------------- |
+| `--cdr-link-active-text-color-active`, `--cdr-link-text-color`, `--cdr-link-text-color-hover` | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-primary`     | #4b4a48 | `--cdr-action-text-neutral-bold`  |
+| `color`                                                                                       | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-active` | #0b2d60 | `--cdr-action-text-trigger-faint` |
+| `color`                                                                                       | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-hover`  | #406eb5 | `--cdr-action-text-trigger`       |
+| `color`, `fill`                                                                               | `styles/vars/CdrLink.vars.scss` | `cdr-color-text-link-rest`   | #406eb5 | `--cdr-action-text-trigger`       |
+| `outline`                                                                                     | `styles/vars/CdrLink.vars.scss` | `cdr-color-outline`          | ?       | (no approved token; kept as-is)   |
 
 ## list
 

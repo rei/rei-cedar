@@ -8,16 +8,17 @@ import { literal } from '../../../build/component-tokens/types';
  * navigates or activates. The retired `link` identity is `trigger`, so the
  * default scope carries the trigger text across its states:
  *   - rest          → trigger
- *   - hover         → trigger (hover is decoration-only in the module)
- *   - focus-visible → trigger-bold
- *   - active        → trigger-bold
+ *   - hover         → trigger (the underline carries the change)
+ *   - focus-visible → trigger
+ *   - active        → trigger-faint
  *
  * There is no approved action-icon-trigger token, so the icon (the element's
  * `fill`, painting icons inside the link) reuses the approved trigger text
  * token via fullPath — declared explicitly, not mirrored.
  *
- * The `neutral` scope is the plain neutral link: every state stays on
- * neutral-bold, matching the retired `cdr-color-text-primary` behavior.
+ * The `neutral` scope is the plain neutral link: neutral-bold at rest,
+ * neutral-prominent on hover/focus and neutral when pressed. Both scopes use
+ * neutral-subtle when a button-tag link is `disabled`.
  * The `standalone` and `inherit-color` modifiers stay structural (decoration
  * and inherited paint); they carry no palette entries.
  *
@@ -60,21 +61,29 @@ const contract: ComponentTokenContract = {
   },
 
   variants: {
+    // Figma mapping exercise (CdrLink): hover and focus keep the resting blue
+    // (the underline carries the change), pressed lightens to trigger-faint.
+    // The icon fill follows the text in every state.
     default: {
       identity: 'trigger',
       rest: { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
-      hover: { text: 'trigger' },
-      'focus-visible': { text: 'trigger-bold' },
-      active: { text: 'trigger-bold' },
+      hover: { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
+      'focus-visible': { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
+      active: { text: 'trigger-faint', icon: { fullPath: 'action-text-trigger-faint' } },
+      disabled: { text: 'neutral-subtle', icon: { fullPath: 'action-text-neutral-subtle' } },
     },
 
-    // Plain neutral link text; every state keeps the same neutral expression.
+    // Neutral link: bold at rest, prominent on hover/focus, neutral when pressed.
     neutral: {
       identity: 'neutral',
-      rest: { text: 'neutral-bold' },
-      hover: { text: 'neutral-bold' },
-      'focus-visible': { text: 'neutral-bold' },
-      active: { text: 'neutral-bold' },
+      rest: { text: 'neutral-bold', icon: { fullPath: 'action-text-neutral-bold' } },
+      hover: { text: 'neutral-prominent', icon: { fullPath: 'action-text-neutral-prominent' } },
+      'focus-visible': {
+        text: 'neutral-prominent',
+        icon: { fullPath: 'action-text-neutral-prominent' },
+      },
+      active: { text: 'neutral', icon: { fullPath: 'action-text-neutral' } },
+      disabled: { text: 'neutral-subtle', icon: { fullPath: 'action-text-neutral-subtle' } },
     },
   },
 };
