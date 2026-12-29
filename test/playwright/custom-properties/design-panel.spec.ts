@@ -239,11 +239,11 @@ test('Link panel lists the flat API and overrides the preview', async ({ page })
   await openStory(page, 'components-link--default');
   await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
 
-  // 23 rows = the 9 published color names (5 default + 4 neutral) plus the 14
+  // 30 rows = the 16 published color names (8 default + 8 neutral) plus the 14
   // hand-authored layout rows; the count pins the enumerated API.
   const table = page.locator(`${PANEL} .docblock-argstable:visible`);
   await expect(table).toBeVisible();
-  expect(await table.locator('tbody tr').count()).toBe(23);
+  expect(await table.locator('tbody tr').count()).toBe(30);
 
   const textRow = table
     .locator('tbody tr')
@@ -252,7 +252,11 @@ test('Link panel lists the flat API and overrides the preview', async ({ page })
   const hoverRow = table
     .locator('tbody tr')
     .filter({ has: page.locator('td', { hasText: /^--cdr-link-text-hover$/ }) });
-  await expect(hoverRow.locator('select')).toHaveValue('var(--cdr-action-text-trigger-faint)');
+  await expect(hoverRow.locator('select')).toHaveValue('var(--cdr-action-text-trigger)');
+  const activeRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-link-text-active$/ }) });
+  await expect(activeRow.locator('select')).toHaveValue('var(--cdr-action-text-trigger-faint)');
 
   await textRow.locator('select').selectOption('var(--cdr-action-text-trigger-bold)');
   const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;

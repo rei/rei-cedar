@@ -41,20 +41,36 @@ $link-colors: (
     // ITEM_DOC: Link's icon color. Override with --cdr-link-icon.
     fill: var(--cdr-link-icon, var(--cdr-action-text-trigger)),
     // ITEM_DOC: Link's text color on hover. Override with --cdr-link-text-hover.
-    text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger-faint)),
+    text-hover: var(--cdr-link-text-hover, var(--cdr-action-text-trigger)),
+    // ITEM_DOC: Link's icon color on hover. Override with --cdr-link-icon-hover.
+    fill-hover: var(--cdr-link-icon-hover, var(--cdr-action-text-trigger)),
     // ITEM_DOC: Link's text color on focus. Override with --cdr-link-text-focus.
-    text-focus-visible: var(--cdr-link-text-focus, var(--cdr-action-text-trigger-bold)),
+    text-focus-visible: var(--cdr-link-text-focus, var(--cdr-action-text-trigger)),
+    // ITEM_DOC: Link's icon color on focus. Override with --cdr-link-icon-focus.
+    fill-focus-visible: var(--cdr-link-icon-focus, var(--cdr-action-text-trigger)),
     // ITEM_DOC: Link's text color when active. Override with --cdr-link-text-active.
-    text-active: var(--cdr-link-text-active, var(--cdr-action-text-trigger-bold)),
+    text-active: var(--cdr-link-text-active, var(--cdr-action-text-trigger-faint)),
+    // ITEM_DOC: Link's icon color when active. Override with --cdr-link-icon-active.
+    fill-active: var(--cdr-link-icon-active, var(--cdr-action-text-trigger-faint)),
   ),
   neutral: (
     // ITEM_DOC: Neutral link's text color. Override with --cdr-link-neutral-text.
     text: var(--cdr-link-neutral-text, var(--cdr-action-text-neutral-bold)),
+    // ITEM_DOC: Neutral link's icon color. Override with --cdr-link-neutral-icon.
+    fill: var(--cdr-link-neutral-icon, var(--cdr-action-text-neutral-bold)),
     // ITEM_DOC: Neutral link's text color on hover. Override with --cdr-link-neutral-text-hover.
-    text-hover: var(--cdr-link-neutral-text-hover, var(--cdr-action-text-neutral-bold)),
+    text-hover: var(--cdr-link-neutral-text-hover, var(--cdr-action-text-neutral-prominent)),
+    // ITEM_DOC: Neutral link's icon color on hover. Override with --cdr-link-neutral-icon-hover.
+    fill-hover: var(--cdr-link-neutral-icon-hover, var(--cdr-action-text-neutral-prominent)),
     // ITEM_DOC: Neutral link's text color on focus. Override with --cdr-link-neutral-text-focus.
-    text-focus-visible: var(--cdr-link-neutral-text-focus, var(--cdr-action-text-neutral-bold)),
+    text-focus-visible:
+      var(--cdr-link-neutral-text-focus, var(--cdr-action-text-neutral-prominent)),
+    // ITEM_DOC: Neutral link's icon color on focus. Override with --cdr-link-neutral-icon-focus.
+    fill-focus-visible:
+      var(--cdr-link-neutral-icon-focus, var(--cdr-action-text-neutral-prominent)),
     // ITEM_DOC: Neutral link's text color when active. Override with --cdr-link-neutral-text-active.
-    text-active: var(--cdr-link-neutral-text-active, var(--cdr-action-text-neutral-bold)),
+    text-active: var(--cdr-link-neutral-text-active, var(--cdr-action-text-neutral)),
+    // ITEM_DOC: Neutral link's icon color when active. Override with --cdr-link-neutral-icon-active.
+    fill-active: var(--cdr-link-neutral-icon-active, var(--cdr-action-text-neutral)),
   ),
 );

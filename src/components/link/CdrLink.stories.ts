@@ -76,6 +76,24 @@ export const Standalone: Story = {
   }),
 };
 
+export const Neutral: Story = {
+  args: {
+    modifier: 'neutral',
+  },
+  render: (args) => ({
+    components: { CdrLink, IconArrowRight },
+    setup() {
+      return { args };
+    },
+    template: `
+      <CdrLink v-bind="args" style="gap: var(--cdr-space-half-x)">
+        Neutral link
+        <IconArrowRight inherit-color />
+      </CdrLink>
+    `,
+  }),
+};
+
 export const IconLeft: Story = {
   render: (args) => ({
     components: { CdrLink, IconArrowLeft },

@@ -26,11 +26,13 @@
 
   &:hover {
     color: map.get(maps.$link-colors, default, text-hover);
+    fill: map.get(maps.$link-colors, default, fill-hover);
     text-decoration: var(--cdr-link-text-decoration-hover);
   }
 
   &:focus {
     color: map.get(maps.$link-colors, default, text-focus-visible);
+    fill: map.get(maps.$link-colors, default, fill-focus-visible);
     outline: 2px solid var(--cdr-color-outline, Highlight);
     outline-color: -webkit-focus-ring-color;
     outline-offset: 0;
@@ -38,6 +40,7 @@
 
   &:active {
     color: map.get(maps.$link-colors, default, text-active);
+    fill: map.get(maps.$link-colors, default, fill-active);
   }
 }
 
@@ -61,16 +64,20 @@
 
 @mixin cdr-link-neutral-mixin() {
   color: map.get(maps.$link-colors, neutral, text);
+  fill: map.get(maps.$link-colors, neutral, fill);
 
   &:hover {
     color: map.get(maps.$link-colors, neutral, text-hover);
+    fill: map.get(maps.$link-colors, neutral, fill-hover);
   }
 
   &:focus {
     color: map.get(maps.$link-colors, neutral, text-focus-visible);
+    fill: map.get(maps.$link-colors, neutral, fill-focus-visible);
   }
 
   &:active {
     color: map.get(maps.$link-colors, neutral, text-active);
+    fill: map.get(maps.$link-colors, neutral, fill-active);
   }
 }
