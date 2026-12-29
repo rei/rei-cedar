@@ -262,12 +262,12 @@ retired with it.
 
 ## labelStandalone
 
-| Property | File                                       | Legacy token                    | Hex     | Semantic equivalent |
-| -------- | ------------------------------------------ | ------------------------------- | ------- | ------------------- |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-disabled` | #d5cfc3 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-help`     | #736e65 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-label`    | #4b4a48 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-optional` | #736e65 |                     |
+| Property | File                                       | Legacy token                    | Hex     | Semantic equivalent                    |
+| -------- | ------------------------------------------ | ------------------------------- | ------- | -------------------------------------- |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-disabled` | #d5cfc3 | `--cdr-control-text-neutral-subtle`    |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-help`     | #736e65 |                                        |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-label`    | #4b4a48 | `--cdr-control-text-neutral-prominent` |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-optional` | #736e65 |                                        |
 
 ## labelWrapper
 
