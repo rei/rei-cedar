@@ -52,6 +52,10 @@ $link-colors: (
     text-active: var(--cdr-link-text-active, var(--cdr-action-text-trigger-faint)),
     // ITEM_DOC: Link's icon color when active. Override with --cdr-link-icon-active.
     fill-active: var(--cdr-link-icon-active, var(--cdr-action-text-trigger-faint)),
+    // ITEM_DOC: Link's text color when disabled. Override with --cdr-link-text-disabled.
+    text-disabled: var(--cdr-link-text-disabled, var(--cdr-action-text-neutral-subtle)),
+    // ITEM_DOC: Link's icon color when disabled. Override with --cdr-link-icon-disabled.
+    fill-disabled: var(--cdr-link-icon-disabled, var(--cdr-action-text-neutral-subtle)),
   ),
   neutral: (
     // ITEM_DOC: Neutral link's text color. Override with --cdr-link-neutral-text.
@@ -72,5 +76,9 @@ $link-colors: (
     text-active: var(--cdr-link-neutral-text-active, var(--cdr-action-text-neutral)),
     // ITEM_DOC: Neutral link's icon color when active. Override with --cdr-link-neutral-icon-active.
     fill-active: var(--cdr-link-neutral-icon-active, var(--cdr-action-text-neutral)),
+    // ITEM_DOC: Neutral link's text color when disabled. Override with --cdr-link-neutral-text-disabled.
+    text-disabled: var(--cdr-link-neutral-text-disabled, var(--cdr-action-text-neutral-subtle)),
+    // ITEM_DOC: Neutral link's icon color when disabled. Override with --cdr-link-neutral-icon-disabled.
+    fill-disabled: var(--cdr-link-neutral-icon-disabled, var(--cdr-action-text-neutral-subtle)),
   ),
 );

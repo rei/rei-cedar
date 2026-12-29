@@ -63,13 +63,6 @@ export default meta;
 type Story = StoryObj<typeof CdrLink>;
 
 export const Default: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink href="#">Default Link</CdrLink>`,
-      },
-    },
-  },
   render: (args) => ({
     components: { CdrLink },
     setup() {
@@ -82,11 +75,6 @@ export const Default: Story = {
 export const Standalone: Story = {
   parameters: {
     design: designPanel(linkStandaloneDefaults),
-    docs: {
-      source: {
-        code: `<CdrLink href="#" modifier="standalone">Standalone Link</CdrLink>`,
-      },
-    },
   },
   args: {
     modifier: 'standalone',
@@ -101,16 +89,6 @@ export const Standalone: Story = {
 };
 
 export const Neutral: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink href="#" modifier="neutral" style="gap: var(--cdr-space-half-x)">
-  Neutral link
-  <IconArrowRight inherit-color />
-</CdrLink>`,
-      },
-    },
-  },
   args: {
     modifier: 'neutral',
   },
@@ -129,16 +107,6 @@ export const Neutral: Story = {
 };
 
 export const IconLeft: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink href="#" style="gap: var(--cdr-space-half-x)">
-  <IconArrowLeft inherit-color />
-  Icon on left
-</CdrLink>`,
-      },
-    },
-  },
   render: (args) => ({
     components: { CdrLink, IconArrowLeft },
     setup() {
@@ -154,16 +122,6 @@ export const IconLeft: Story = {
 };
 
 export const IconRight: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink href="#" style="gap: var(--cdr-space-half-x)">
-  Icon on right
-  <IconArrowRight inherit-color />
-</CdrLink>`,
-      },
-    },
-  },
   render: (args) => ({
     components: { CdrLink, IconArrowRight },
     setup() {
@@ -181,19 +139,6 @@ export const IconRight: Story = {
 export const StandaloneWithIcons: Story = {
   parameters: {
     design: designPanel(linkStandaloneDefaults),
-    docs: {
-      source: {
-        code: `<CdrLink href="#" modifier="standalone" style="gap: var(--cdr-space-half-x)">
-  <IconArrowLeft inherit-color />
-  Icon on left
-</CdrLink>
-
-<CdrLink href="#" modifier="standalone" style="gap: var(--cdr-space-half-x)">
-  Icon on right
-  <IconArrowRight inherit-color />
-</CdrLink>`,
-      },
-    },
   },
   args: {
     modifier: 'standalone',
@@ -219,15 +164,6 @@ export const StandaloneWithIcons: Story = {
 };
 
 export const InheritColor: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<p style="color: #b11020;">
-  This text is red and the <CdrLink href="#" inherit-color>link inherits the color</CdrLink>.
-</p>`,
-      },
-    },
-  },
   args: {
     inheritColor: true,
   },
@@ -245,13 +181,6 @@ export const InheritColor: Story = {
 };
 
 export const ExternalLink: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink href="https://www.rei.com" target="_blank">Visit REI.com (opens in new tab)</CdrLink>`,
-      },
-    },
-  },
   args: {
     href: 'https://www.rei.com',
     target: '_blank',
@@ -266,18 +195,6 @@ export const ExternalLink: Story = {
 };
 
 export const InParagraph: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<p>
-  Looking for outdoor gear? Check out our
-  <CdrLink href="#">camping equipment</CdrLink>,
-  <CdrLink href="#">hiking boots</CdrLink>, and
-  <CdrLink href="#">backpacks</CdrLink> for your next adventure.
-</p>`,
-      },
-    },
-  },
   render: () => ({
     components: { CdrLink },
     template: `
@@ -291,14 +208,28 @@ export const InParagraph: Story = {
   }),
 };
 
-export const AsButton: Story = {
-  parameters: {
-    docs: {
-      source: {
-        code: `<CdrLink tag="button">Link styled as button</CdrLink>`,
-      },
-    },
+export const Disabled: Story = {
+  args: {
+    tag: 'button',
   },
+  render: (args) => ({
+    components: { CdrLink, IconArrowRight },
+    setup() {
+      return { args };
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: var(--cdr-space-one-x); align-items: flex-start">
+        <CdrLink v-bind="args" disabled style="gap: var(--cdr-space-half-x)">
+          Disabled link button
+          <IconArrowRight inherit-color />
+        </CdrLink>
+        <CdrLink v-bind="args" disabled modifier="neutral">Disabled neutral link button</CdrLink>
+      </div>
+    `,
+  }),
+};
+
+export const AsButton: Story = {
   args: {
     tag: 'button',
   },

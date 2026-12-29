@@ -30,6 +30,12 @@
   // ITEM_DOC: Link's icon color when active. Override with --cdr-link-icon-active.
   --cdr-link-icon-active: var(--cdr-link-icon-active, var(--cdr-action-text-trigger-faint));
 
+  // ITEM_DOC: Link's text color when disabled. Override with --cdr-link-text-disabled.
+  --cdr-link-text-disabled: var(--cdr-link-text-disabled, var(--cdr-action-text-neutral-subtle));
+
+  // ITEM_DOC: Link's icon color when disabled. Override with --cdr-link-icon-disabled.
+  --cdr-link-icon-disabled: var(--cdr-link-icon-disabled, var(--cdr-action-text-neutral-subtle));
+
   // ITEM_DOC: Neutral link's text color. Override with --cdr-link-neutral-text.
   --cdr-link-neutral-text: var(--cdr-link-neutral-text, var(--cdr-action-text-neutral-bold));
 
@@ -70,5 +76,17 @@
   --cdr-link-neutral-icon-active: var(
     --cdr-link-neutral-icon-active,
     var(--cdr-action-text-neutral)
+  );
+
+  // ITEM_DOC: Neutral link's text color when disabled. Override with --cdr-link-neutral-text-disabled.
+  --cdr-link-neutral-text-disabled: var(
+    --cdr-link-neutral-text-disabled,
+    var(--cdr-action-text-neutral-subtle)
+  );
+
+  // ITEM_DOC: Neutral link's icon color when disabled. Override with --cdr-link-neutral-icon-disabled.
+  --cdr-link-neutral-icon-disabled: var(
+    --cdr-link-neutral-icon-disabled,
+    var(--cdr-action-text-neutral-subtle)
   );
 }

@@ -58,6 +58,10 @@ describe('CdrLink token contract', () => {
       text: 'trigger-faint',
       icon: { fullPath: 'action-text-trigger-faint' },
     });
+    expect(defaultScope.disabled).toEqual({
+      text: 'neutral-subtle',
+      icon: { fullPath: 'action-text-neutral-subtle' },
+    });
 
     expect(neutral.identity).toBe('neutral');
     expect(neutral.rest).toEqual({
@@ -75,6 +79,10 @@ describe('CdrLink token contract', () => {
     expect(neutral.active).toEqual({
       text: 'neutral',
       icon: { fullPath: 'action-text-neutral' },
+    });
+    expect(neutral.disabled).toEqual({
+      text: 'neutral-subtle',
+      icon: { fullPath: 'action-text-neutral-subtle' },
     });
   });
 });

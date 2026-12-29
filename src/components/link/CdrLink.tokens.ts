@@ -17,7 +17,8 @@ import { literal } from '../../../build/component-tokens/types';
  * token via fullPath — declared explicitly, not mirrored.
  *
  * The `neutral` scope is the plain neutral link: neutral-bold at rest,
- * neutral-prominent on hover/focus and neutral when pressed.
+ * neutral-prominent on hover/focus and neutral when pressed. Both scopes use
+ * neutral-subtle when a button-tag link is `disabled`.
  * The `standalone` and `inherit-color` modifiers stay structural (decoration
  * and inherited paint); they carry no palette entries.
  *
@@ -69,6 +70,7 @@ const contract: ComponentTokenContract = {
       hover: { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
       'focus-visible': { text: 'trigger', icon: { fullPath: 'action-text-trigger' } },
       active: { text: 'trigger-faint', icon: { fullPath: 'action-text-trigger-faint' } },
+      disabled: { text: 'neutral-subtle', icon: { fullPath: 'action-text-neutral-subtle' } },
     },
 
     // Neutral link: bold at rest, prominent on hover/focus, neutral when pressed.
@@ -81,6 +83,7 @@ const contract: ComponentTokenContract = {
         icon: { fullPath: 'action-text-neutral-prominent' },
       },
       active: { text: 'neutral', icon: { fullPath: 'action-text-neutral' } },
+      disabled: { text: 'neutral-subtle', icon: { fullPath: 'action-text-neutral-subtle' } },
     },
   },
 };

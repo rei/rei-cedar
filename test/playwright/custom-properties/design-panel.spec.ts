@@ -239,11 +239,11 @@ test('Link panel lists the flat API and overrides the preview', async ({ page })
   await openStory(page, 'components-link--default');
   await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
 
-  // 30 rows = the 16 published color names (8 default + 8 neutral) plus the 14
+  // 34 rows = the 20 published color names (10 default + 10 neutral) plus the 14
   // hand-authored layout rows; the count pins the enumerated API.
   const table = page.locator(`${PANEL} .docblock-argstable:visible`);
   await expect(table).toBeVisible();
-  expect(await table.locator('tbody tr').count()).toBe(30);
+  expect(await table.locator('tbody tr').count()).toBe(34);
 
   const textRow = table
     .locator('tbody tr')
