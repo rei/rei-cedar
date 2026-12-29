@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/vue3';
 import CdrLink from './CdrLink.vue';
+import IconArrowLeft from '../icon/comps/arrow-left.vue';
+import IconArrowRight from '../icon/comps/arrow-right.vue';
 import { linkModifierOptions, linkTagOptions } from '../../types/componentOptions';
 import { designParameters } from '../../../.storybook/docs/designParameters';
 import { linkLayoutRows, linkStandaloneDefaults } from './CdrLink.design';
@@ -71,6 +73,61 @@ export const Standalone: Story = {
       return { args };
     },
     template: '<CdrLink v-bind="args">Standalone Link</CdrLink>',
+  }),
+};
+
+export const IconLeft: Story = {
+  render: (args) => ({
+    components: { CdrLink, IconArrowLeft },
+    setup() {
+      return { args };
+    },
+    template: `
+      <CdrLink v-bind="args" style="gap: var(--cdr-space-half-x)">
+        <IconArrowLeft inherit-color />
+        Icon on left
+      </CdrLink>
+    `,
+  }),
+};
+
+export const IconRight: Story = {
+  render: (args) => ({
+    components: { CdrLink, IconArrowRight },
+    setup() {
+      return { args };
+    },
+    template: `
+      <CdrLink v-bind="args" style="gap: var(--cdr-space-half-x)">
+        Icon on right
+        <IconArrowRight inherit-color />
+      </CdrLink>
+    `,
+  }),
+};
+
+export const StandaloneWithIcons: Story = {
+  parameters: { design: designPanel(linkStandaloneDefaults) },
+  args: {
+    modifier: 'standalone',
+  },
+  render: (args) => ({
+    components: { CdrLink, IconArrowLeft, IconArrowRight },
+    setup() {
+      return { args };
+    },
+    template: `
+      <div style="display: flex; flex-direction: column; gap: var(--cdr-space-one-x); align-items: flex-start">
+        <CdrLink v-bind="args" style="gap: var(--cdr-space-half-x)">
+          <IconArrowLeft inherit-color />
+          Icon on left
+        </CdrLink>
+        <CdrLink v-bind="args" style="gap: var(--cdr-space-half-x)">
+          Icon on right
+          <IconArrowRight inherit-color />
+        </CdrLink>
+      </div>
+    `,
   }),
 };
 
