@@ -231,28 +231,28 @@ retired with it.
 
 ## input
 
-| Property           | File                             | Legacy token                                  | Hex                       | Semantic equivalent                                                                      |
-| ------------------ | -------------------------------- | --------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------- |
-| `background-color` | `styles/CdrInput.module.scss`    | `cdr-color-background-input-default-active`   | #fafbf9                   | `--cdr-control-surface-neutral-faint`                                                    |
-| `background-color` | `styles/CdrInput.module.scss`    | `cdr-color-border-input-default`              | #958e83                   | `--cdr-control-border-neutral`                                                           |
-| `box-shadow`       | `styles/CdrInput.module.scss`    | `cdr-color-border-input-default-focus`        | #2e2e2b                   | `--cdr-control-border-neutral-intense` (nearest; visibly darker)                         |
-| `fill`             | `styles/CdrInput.module.scss`    | `cdr-color-icon-default`                      | #958e83                   | `--cdr-control-icon-neutral-prominent`                                                   |
-| `fill`             | `styles/CdrInput.module.scss`    | `cdr-color-text-primary`                      | #4b4a48                   | `--cdr-control-icon-neutral-intense`                                                     |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default-active`   | #fafbf9                   | `--cdr-control-surface-neutral-faint`                                                    |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default-disabled` | #fafbf9                   | `--cdr-control-surface-neutral-faint`                                                    |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default`          | rgba(247, 245, 243, 0.15) | `--cdr-control-surface-neutral-faint` (translucent legacy flattens to an opaque surface) |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-error`            | rgba(255, 242, 242, 0.75) | `--cdr-feedback-surface-error-trace` (translucent legacy flattens to an opaque surface)  |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-secondary-active` | #ffffff                   | `--cdr-control-surface-neutral-trace`                                                    |
-| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-secondary`        | rgba(255, 255, 255, 0.85) | `--cdr-control-surface-neutral-trace` (translucent legacy flattens to an opaque surface) |
-| `box-shadow`       | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default`              | #958e83                   | `--cdr-control-border-neutral`                                                           |
-| `box-shadow`       | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-error`                | #b33322                   | `--cdr-feedback-border-error`                                                            |
-| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-default`                | #2e2e2b                   | `--cdr-control-text-neutral-bold` (nearest; visibly darker)                              |
-| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-disabled`               | #d5cfc3                   | `--cdr-control-text-neutral-faint`                                                       |
-| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-help`                   | #736e65                   | `--cdr-control-text-neutral`                                                             |
-| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-placeholder`            | #736e65                   | `--cdr-control-text-neutral`                                                             |
-| `fill`             | `styles/vars/CdrInput.vars.scss` | `cdr-color-icon-default`                      | #958e83                   | `--cdr-control-icon-neutral-prominent`                                                   |
-| —                  | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default-disabled`     | #d5cfc3                   | `--cdr-control-border-neutral-faint`                                                     |
-| —                  | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default-focus`        | #2e2e2b                   | `--cdr-control-border-neutral-intense` (nearest; visibly darker)                         |
+| Property           | File                             | Legacy token                                  | Hex                       | Semantic equivalent                                                                         |
+| ------------------ | -------------------------------- | --------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `background-color` | `styles/CdrInput.module.scss`    | `cdr-color-background-input-default-active`   | #fafbf9                   | `--cdr-control-surface-neutral-subtle` (focus surface, #F7F7F5)                             |
+| `background-color` | `styles/CdrInput.module.scss`    | `cdr-color-border-input-default`              | #958e83                   | `--cdr-control-border-neutral`                                                              |
+| `box-shadow`       | `styles/CdrInput.module.scss`    | `cdr-color-border-input-default-focus`        | #2e2e2b                   | `--cdr-control-border-neutral-intense` (nearest; visibly darker)                            |
+| `fill`             | `styles/CdrInput.module.scss`    | `cdr-color-icon-default`                      | #958e83                   | `--cdr-control-icon-neutral-prominent`                                                      |
+| `fill`             | `styles/CdrInput.module.scss`    | `cdr-color-text-primary`                      | #4b4a48                   | `--cdr-control-icon-neutral-intense`                                                        |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default-active`   | #fafbf9                   | `--cdr-control-surface-neutral-subtle` (focus surface, #F7F7F5)                             |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default-disabled` | #fafbf9                   | `--cdr-control-surface-neutral-faint` (Figma aliases the disabled surface to warm-grey-010) |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-default`          | rgba(247, 245, 243, 0.15) | `--cdr-control-surface-natural-faint` (#F4F0E6 at 15%, keeps the legacy translucency)       |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-error`            | rgba(255, 242, 242, 0.75) | `--cdr-feedback-surface-error-trace` (translucent legacy flattens to an opaque surface)     |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-secondary-active` | #ffffff                   | `--cdr-control-surface-neutral-trace`                                                       |
+| `background-color` | `styles/vars/CdrInput.vars.scss` | `cdr-color-background-input-secondary`        | rgba(255, 255, 255, 0.85) | `--cdr-control-surface-neutral-faint` (secondary rest)                                      |
+| `box-shadow`       | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default`              | #958e83                   | `--cdr-control-border-neutral`                                                              |
+| `box-shadow`       | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-error`                | #b33322                   | `--cdr-feedback-border-error`                                                               |
+| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-default`                | #2e2e2b                   | `--cdr-control-text-neutral-bold` (nearest; visibly darker)                                 |
+| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-disabled`               | #d5cfc3                   | `--cdr-control-text-neutral-subtle` (disabled value text #B4AFA6)                           |
+| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-help`                   | #736e65                   | `--cdr-control-text-neutral`                                                                |
+| `color`            | `styles/vars/CdrInput.vars.scss` | `cdr-color-text-input-placeholder`            | #736e65                   | `--cdr-control-text-neutral`                                                                |
+| `fill`             | `styles/vars/CdrInput.vars.scss` | `cdr-color-icon-default`                      | #958e83                   | `--cdr-control-icon-neutral-prominent`                                                      |
+| —                  | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default-disabled`     | #d5cfc3                   | `--cdr-control-border-neutral-faint`                                                        |
+| —                  | `styles/vars/CdrInput.vars.scss` | `cdr-color-border-input-default-focus`        | #2e2e2b                   | `--cdr-control-border-neutral-intense` (nearest; visibly darker)                            |
 
 ## kicker
 
@@ -262,12 +262,12 @@ retired with it.
 
 ## labelStandalone
 
-| Property | File                                       | Legacy token                    | Hex     | Semantic equivalent |
-| -------- | ------------------------------------------ | ------------------------------- | ------- | ------------------- |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-disabled` | #d5cfc3 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-help`     | #736e65 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-label`    | #4b4a48 |                     |
-| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-optional` | #736e65 |                     |
+| Property | File                                       | Legacy token                    | Hex     | Semantic equivalent                    |
+| -------- | ------------------------------------------ | ------------------------------- | ------- | -------------------------------------- |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-disabled` | #d5cfc3 | `--cdr-control-text-neutral-subtle`    |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-help`     | #736e65 |                                        |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-label`    | #4b4a48 | `--cdr-control-text-neutral-prominent` |
+| `color`  | `styles/vars/CdrLabelStandalone.vars.scss` | `cdr-color-text-input-optional` | #736e65 |                                        |
 
 ## labelWrapper
 

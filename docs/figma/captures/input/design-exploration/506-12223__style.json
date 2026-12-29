@@ -1,0 +1,61 @@
+{
+  "id": "506:12223",
+  "name": "Frame 2617",
+  "json": {
+    "document": {
+      "id": "506:12223",
+      "name": "Frame 2617",
+      "type": "FRAME",
+      "children": [
+        {
+          "id": "506:12224",
+          "name": "Frame 1477",
+          "type": "FRAME",
+          "children": [
+            { "id": "506:12225", "name": "Frame 1445", "type": "FRAME" },
+            {
+              "id": "506:12226",
+              "name": "color.control.text.neutral.bold",
+              "type": "TEXT",
+              "characters": "color.control.text.neutral.bold",
+              "style": {
+                "fontFamily": "Google Sans Code",
+                "fontPostScriptName": "GoogleSansCode-Regular",
+                "fontStyle": "Regular",
+                "fontWeight": 400,
+                "textAutoResize": "WIDTH_AND_HEIGHT",
+                "fontSize": 16,
+                "textAlignHorizontal": "LEFT",
+                "textAlignVertical": "TOP",
+                "letterSpacing": -0.07999999821186066,
+                "lineHeightPx": 20.031999588012695,
+                "lineHeightPercent": 100,
+                "lineHeightUnit": "INTRINSIC_%"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {}
+  },
+  "styles": { "display": "flex", "align-items": "center", "gap": "12px" },
+  "childrenStyles": {
+    "506:12224": { "display": "flex", "align-items": "center", "gap": "12px" },
+    "506:12225": {
+      "width": "35px",
+      "height": "33px",
+      "border": "0.3px solid #000",
+      "background": "var(--warm-grey-1500, #171613)"
+    },
+    "506:12226": {
+      "color": "#000",
+      "font-family": "\"Google Sans Code\"",
+      "font-size": "16px",
+      "font-style": "normal",
+      "font-weight": "400",
+      "line-height": "normal",
+      "letter-spacing": "-0.08px"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "506:12582",
+  "name": "color.action.text.trigger.xx",
+  "json": {
+    "document": {
+      "id": "506:12582",
+      "name": "color.action.text.trigger.xx",
+      "type": "TEXT",
+      "characters": "color.action.text.trigger.xx",
+      "style": {
+        "fontFamily": "Google Sans Code",
+        "fontPostScriptName": "GoogleSansCode-Italic",
+        "fontStyle": "Italic",
+        "italic": true,
+        "fontWeight": 400,
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "fontSize": 12,
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "letterSpacing": -0.07999999821186066,
+        "lineHeightPx": 15.02400016784668,
+        "lineHeightPercent": 100,
+        "lineHeightUnit": "INTRINSIC_%"
+      }
+    },
+    "styles": {}
+  },
+  "styles": {
+    "color": "var(--blue-spruce-green-1000, #3B8F70)",
+    "font-family": "\"Google Sans Code\"",
+    "font-size": "12px",
+    "font-style": "italic",
+    "font-weight": "400",
+    "line-height": "normal",
+    "letter-spacing": "-0.08px"
+  },
+  "childrenStyles": {}
+}

@@ -4,19 +4,13 @@
   @include tokens.cdr-text-utility-sans-200;
 
   // ITEM_DOC: Text color of a standalone label
-  color: var(
-    --cdr-label-standalone-text-color,
-    var(--cdr-color-text-input-label, #{tokens.$cdr-color-text-input-label})
-  );
+  color: var(--cdr-label-standalone-text-color, var(--cdr-control-text-neutral-prominent));
   margin: 0;
 }
 
 @mixin cdr-label-standalone-disabled-mixin() {
   // ITEM_DOC: Text color of a standalone label when disabled
-  color: var(
-    --cdr-label-standalone-disabled-text-color,
-    var(--cdr-color-text-input-disabled, #{tokens.$cdr-color-text-input-disabled})
-  );
+  color: var(--cdr-label-standalone-disabled-text-color, var(--cdr-control-text-neutral-subtle));
 }
 
 @mixin cdr-label-standalone-optional-mixin() {

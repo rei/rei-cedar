@@ -28,13 +28,14 @@ for (const [story, label] of [
   ['components-caption--default', 'Caption'],
   ['components-chip--default', 'Chip'],
   ['components-card--product-card', 'Card'],
+  ['components-input--default', 'Input'],
   ['components-accordion--default', 'a story without parameters.design'],
 ] as const) {
   test(`Design tab is present on ${label}`, async ({ page }) => {
     await openStory(page, story);
     const design = page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' });
     await expect(design).toHaveCount(
-      /^components-(button|banner|caption|chip|card)/.test(story) ? 1 : 0,
+      /^components-(button|banner|caption|chip|card|input)/.test(story) ? 1 : 0,
     );
   });
 }
@@ -232,4 +233,29 @@ test('Card panel lists the flat API and overrides the preview', async ({ page })
       frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
     )
     .toContain('--cdr-card-surface: var(--cdr-surface-brand)');
+});
+
+test('Input panel lists the flat API and overrides the preview', async ({ page }) => {
+  await openStory(page, 'components-input--default');
+  await page.locator(`${PANEL} [role="tab"]`, { hasText: 'Design' }).click();
+
+  // 33 rows = the 30 published color names (18 for the field, 12 for the in-field buttons)
+  // plus the 3 hand-authored shape rows
+  // (radius, height, large height); the count pins the enumerated API.
+  const table = page.locator(`${PANEL} .docblock-argstable:visible`);
+  await expect(table).toBeVisible();
+  expect(await table.locator('tbody tr').count()).toBe(33);
+
+  const textRow = table
+    .locator('tbody tr')
+    .filter({ has: page.locator('td', { hasText: /^--cdr-input-text$/ }) });
+  await expect(textRow.locator('select')).toHaveValue('var(--cdr-control-text-neutral-bold)');
+
+  await textRow.locator('select').selectOption('var(--cdr-control-text-neutral-prominent)');
+  const frame = page.frames().find((f) => f.url().includes('iframe.html'))!;
+  await expect
+    .poll(async () =>
+      frame.evaluate(() => document.getElementById('cedar-design-overrides')?.textContent ?? ''),
+    )
+    .toContain('--cdr-input-text: var(--cdr-control-text-neutral-prominent)');
 });
